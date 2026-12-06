@@ -19,7 +19,7 @@
 │  ├── BROADCST L/R ─── DM7 Omni 1/2 (MT3/MT4) XLR → SE-3200         │
 │  ├── FOYER ─────────── Omni XLR Out ───── Crown CDi 1000 (70V)    │
 │  ├── SptfyOnl L/R ──── (patches to Foyer/BCast in preservice)     │
-│  ├── STAGEMON Matrix 4 → DM7 TX 132 → Rio RX 16 → active Meyer      │
+│  ├── STAGEMON Matrix 5 → DM7 TX 132 → Rio RX 16 → active Meyer      │
 │  ├── REFMONL/R ─────── (Reference monitors at FOH position)       │
 │  ├── ProP SPK ──────── (ProPresenter confidence speaker)           │
 │  ├── IEM System ────── KLANG-IEM ──────── 12× AVIO-DAO2 ── IEMs  │
@@ -69,14 +69,14 @@
 
 | Parameter | Value |
 |-----------|-------|
-| **Console Bus** | STAGEMON (Matrix 4) |
+| **Console Bus** | STAGEMON (Matrix 5) |
 | **DM7 Channel** | 152 — Orange (2026-05-24 historical map) |
 | **Dante TX/RX** | DM7 TX 132 → Rio3224 RX 16 |
 | **Physical Output** | Rio3224 output 16 → active Meyer speaker |
 | **Open endpoint details** | Exact Rio/output connector, active speaker model, and cabinet count pending onsite label check |
 | **Purpose** | Separate stage monitor mix (potentially drum fill or side fill) |
 
-User-confirmed and December 6-correlated path: Matrix 4 `STAGEMON` → DM7 Dante TX 132 → Rio3224 RX/output 16 → an active Meyer speaker. No separate amplifier is inferred. The active speaker model, cabinet count, exact Rio/output connector labeling, and Matrix 4 contribution list remain onsite checks.
+User-confirmed and December 6-correlated path: Matrix 5 `STAGEMON` → DM7 Dante TX 132 → Rio3224 RX/output 16 → an active Meyer speaker. No separate amplifier is inferred. Saved Matrix 5 contributions are documented in [DM7 Channel Map](dm7-channel-map.md). The active speaker model, cabinet count, and exact Rio/output connector labeling remain onsite checks.
 
 ---
 
@@ -164,6 +164,7 @@ SDI Program Output → Livestream Encoder
 | Parameter | Value |
 |-----------|-------|
 | **Console Bus** | BROADCST (Matrix bus, stereo) |
+| **Saved Matrix slots** | Matrix 3 = BROADCST; Matrix 4 = BROADCST; Matrix 5 = STAGEMON |
 | **DM7 Channel** | 150–151 (Orange) |
 | **Current Physical Output** | DM7 Omni 1 (MT3) = Broadcast Left; Omni 2 (MT4) = Broadcast Right |
 | **Connection** | Analog XLR → SE-3200 audio input |
@@ -356,7 +357,7 @@ flowchart TD
 	subgraph Stage["Choir Monitors"]
 		MONA["Mon A/B"] --> RIO_MON["Rio3224 Analog Out 3-4"] --> BLU_MON["BLU-100<br/>Mon A/B Chains"]
 		BLU_MON --> ALTO["2× Alto TX410<br/>Portable Choir Monitors"]
-		STAGEMON["STAGEMON Matrix 4"] --> RIO_MEYER["DM7 TX 132 → Rio3224 RX 16"] --> MEYER["Active Meyer Speaker<br/>Model/connector pending"]
+		STAGEMON["STAGEMON Matrix 5"] --> RIO_MEYER["DM7 TX 132 → Rio3224 RX 16"] --> MEYER["Active Meyer Speaker<br/>Model/connector pending"]
 	end
 
 	subgraph IEM["In-Ear Monitors"]

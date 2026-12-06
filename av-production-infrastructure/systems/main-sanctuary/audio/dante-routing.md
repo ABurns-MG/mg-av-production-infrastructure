@@ -90,7 +90,7 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 | 66 | Instrument Bus R | Instrument group bus R | KLANG (RX56) |
 | 73 | Vox Harmonics Group D Out | Vocal harmonics group direct out | MG-AVL-Ableton RX 29 |
 | 74 | Vox Reverb Group D Out | Vocal reverb group direct out | MG-AVL-Ableton RX 30 |
-| 132 | STAGEMON / Matrix 4 output | Meyer active-speaker feed | Rio3224 RX 16 |
+| 132 | STAGEMON / Matrix 5 output | Meyer active-speaker feed | Rio3224 RX 16 |
 | 135 | ST A L | Stereo A Left (FOH main) | Rio3224 (RX1) |
 | 136 | ST A R | Stereo A Right (FOH main) | Rio3224 (RX2) |
 | 137 | T Click D(O) | Click direct out | KLANG (RX49) |
@@ -375,7 +375,7 @@ The current export has 48 RX entries: 20 sourced from the DM7, 18 from the Rio s
 | 2 | ST A R | DM7 | TX 136 - ST A R | Analog output 2 → BLU-100 Card A Main Right |
 | 3 | Mon A Stage | DM7 | TX 143 - Mon A Stage | Analog output 3 → BLU-100 Card A Mon. A → Alto TX410 |
 | 4 | Mon B Stage | DM7 | TX 144 - Mon B Stage | Analog output 4 → BLU-100 Card A Mon. B → Alto TX410 |
-| 16 | — | DM7 | TX 132 - STAGEMON / Matrix 4 | Active Meyer speaker output; connector/model pending |
+| 16 | — | DM7 | TX 132 - STAGEMON / Matrix 5 | Active Meyer speaker output; connector/model pending |
 
 > **Evidence boundary:** The Dante XML confirms network subscriptions from the DM7 into Rio3224 RX 1–4. The analog XLR continuation into the BLU-100 is confirmed separately by the user; the Dante export cannot represent that analog connection.
 

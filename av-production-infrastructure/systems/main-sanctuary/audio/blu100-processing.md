@@ -23,7 +23,7 @@ Six BLU-100 output zones are active:
 |----------------|-------------------|
 | **File/export confirmed** | BLU-100 card layout, six zone chains, filter frequencies, PEQ values, compressor/limiter values, gain, delay, and L/R combiner topology from the BSS Audio Architect project export |
 | **Dante export confirmed** | `dante-20261206.xml` confirms DM7 TX 135–136 and 143–144 subscribed to Rio3224 RX 1–4, plus the current Ableton/Dante source and return maps; device name `Y001-Yamaha-Rio3224-D2-25e264` |
-| **User confirmed** | Analog XLR route from Rio3224 outputs 1–4 into BLU-100 Card A; JBL VRX932LAP / VRX918SP and Alto TX410 physical destinations; temporary choir use case; `STAGEMON` Matrix 4 → DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker |
+| **User confirmed** | Analog XLR route from Rio3224 outputs 1–4 into BLU-100 Card A; JBL VRX932LAP / VRX918SP and Alto TX410 physical destinations; temporary choir use case; `STAGEMON` Matrix 5 → DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker |
 | **Repository statement superseded** | Prior descriptions of Rio outputs 1–2 feeding the Main PA directly and outputs 3–4 feeding generic wedges |
 | **Unresolved** | Exact BSS filter-family/slope names; active Meyer model, cabinet count, and exact connector labeling; not the other BLU-100 chain parameters |
 
@@ -134,7 +134,7 @@ flowchart TD
 		PROGRAM["DM7 Omni 1/2 (MT3/MT4)<br/>Analog XLR → SE-3200"]
 		ROOM["Dante TX 63/64 → AVIO-DAO2<br/>00:1D:C1:54:69:92 → Apollo Twin<br/>→ Yamaha HS7 Broadcast Room"]
 		FOYER["70V Foyer speakers<br/>Existing documented branch"]
-		MEYER["STAGEMON Matrix 4<br/>DM7 TX 132 → Rio RX/output 16<br/>Active Meyer speaker"]
+		MEYER["STAGEMON Matrix 5<br/>DM7 TX 132 → Rio RX/output 16<br/>Active Meyer speaker"]
 		RIO_OUT["Rio3224-D2 analog outputs"]
 	end
 
@@ -221,7 +221,7 @@ The BLU-100 receives analog audio only on this path. Its 10.0.250.98 address is 
 ## Open Items
 
 1. **Filter topology and state:** The BLU-100 project file is currently on another computer and was not independently re-inspected during the 2026-12-06 snapshot update. Earlier external-file analysis found numeric Filter Type and Slope Type codes without a confirmed filter-family mapping. Exact HPF/LPF topology (Bessel, Butterworth, Linkwitz-Riley, or other), slope/order, and active/bypass behavior must be verified in BSS Audio Architect. The configured 20 kHz LPF values are retained as prior file evidence; no bypass or attenuation conclusion is documented until filter state and topology are confirmed.
-2. **Meyer Sound stage-speaker route:** The user-confirmed 2026-12-06 path is DM7 Matrix 4 `STAGEMON` → DM7 Dante TX 132 → Rio3224 RX/output 16 → an active Meyer speaker. Do not infer a separate amplifier. Active-speaker model, cabinet count, exact connector labeling, and Matrix 4 contributions remain onsite items. This branch is separate from the BLU-100 Main PA and choir-monitor paths.
+2. **Meyer Sound stage-speaker route:** The user-confirmed 2026-12-06 path is DM7 Matrix 5 `STAGEMON` → DM7 Dante TX 132 → Rio3224 RX/output 16 → an active Meyer speaker. Do not infer a separate amplifier. The saved offline Matrix 5 contributions are documented in [DM7 Channel Map](dm7-channel-map.md); active-speaker model, cabinet count, and exact connector labeling remain onsite items. This branch is separate from the BLU-100 Main PA and choir-monitor paths.
 
 No other BLU-100 DSP-chain parameters in the confirmed six zones are open or uncertain, except for filter-family/slope/state as stated above.
 

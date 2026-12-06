@@ -17,7 +17,7 @@
 | Main right | ST A R | DM7 TX 136 → Rio3224 RX 2 |
 | Choir Monitor A | Mon A Stage / Matrix Mon A | DM7 TX 143 → Rio3224 RX 3 |
 | Choir Monitor B | Mon B Stage / Matrix Mon B | DM7 TX 144 → Rio3224 RX 4 |
-| Stage monitor branch | STAGEMON, Matrix 4 | User-confirmed: DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker; model/connector pending |
+| Stage monitor branch | STAGEMON, Matrix 5 | User-confirmed: DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker; model/connector pending |
 | Broadcast pre | DM7 TX 61/62, “Pre BCast Audio L/R” | MG-AVL-Ableton RX 47/48 |
 | Broadcast return | Snapshot channels 57/58, `BCastRet` | Ableton TX 47/48 → DM7 RX 81/82 |
 | Broadcast post | BROADCST matrix double-patched | Omni 1/2 (MT3/MT4) analog XLR → SE-3200; parallel Dante TX 63/64 → AVIO MAC 00:1D:C1:54:69:92 → Apollo Twin → HS7 |
@@ -31,7 +31,7 @@ The DMXF also exposes console source/output labels for `P FL1 Vx` through `P FL7
 ### DMXF parser/live-app limitations
 
 - The DMXF MBDF binary was safely decoded for readable names, project structure, and selected correlation, but numeric patch parameters, matrix contribution assignments, delay values, and polarity states were not safely recoverable.
-- Matrix 4 is confirmed as `STAGEMON`, with user-confirmed Dante/output path DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker. Its contribution list, speaker model, cabinet count, and connector labeling remain onsite items.
+- Saved Matrix names in the December 6 DMXF are Matrix 3 = `BROADCST`, Matrix 4 = `BROADCST`, and Matrix 5 = `STAGEMON`. STAGEMON's user-confirmed Dante/output path is DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker. Speaker model, cabinet count, and connector labeling remain onsite items.
 - DM7 Editor was reported running, but `%LOCALAPPDATA%\Yamaha\DM7 Editor` was unavailable on this execution host. No live-cache values are claimed from `CurrentBackupFile.bup` or `SetupBackupFile.bup`.
 - Consequently, the detailed 2026-05-24 table below remains a historical reference where it conflicts with the December 6 selected correlation above.
 
@@ -290,6 +290,60 @@ The DMXF also exposes console source/output labels for `P FL1 Vx` through `P FL7
 | 157 | Mon B | Orange | Rio3224 RX 4 → BLU-100 Card A → Card E → Alto TX410 | Choir Monitor B |
 | 158 | REFMONL | Orange | (TBD) | Reference monitor left |
 | 159 | REFMONR | Orange | (TBD) | Reference monitor right |
+
+### STAGEMON Matrix 5 – Saved Offline Contributions
+
+These values were decoded from `MG-Yamaha-DM7-20261206.dmxf` as saved offline MBDF state at 0.01 dB resolution. They are configuration values, not live meter readings. Signed levels are little-endian `int16` / 100; `-32768` is documented as `-∞`.
+
+| DM7 Ch | Source | Saved send to STAGEMON |
+|--------|--------|------------------------|
+| 15 | EG 1 L | -30.60 dB |
+| 16 | EG1 R | -30.60 dB |
+| 19 | ACOUSTIC | -23.60 dB |
+| 20 | KEYS L | +0.75 dB |
+| 21 | KEYS R | +0.75 dB |
+| 22 | AUXKEY L | -36.80 dB |
+| 23 | AUXKEY R | -36.80 dB |
+| 25 | LV | 0.00 dB |
+| 26 | FL1 | -5.25 dB |
+| 27 | FL2 | -5.90 dB |
+| 28 | FL3 | -4.95 dB |
+| 29 | FL4 | -4.55 dB |
+| 30 | JD VOX | -5.80 dB |
+| 32 | HDST 2 | -3.80 dB |
+| 33 | PASTOR | -0.80 dB |
+| 34 | FL5 | -4.35 dB |
+| 35 | SPOTIFY | -1.00 dB |
+| 36 | SPOTIFY | -1.00 dB |
+| 37 | PROPRES | -35.00 dB |
+| 38 | PROPRES | -35.00 dB |
+| 39 | FL6 | -4.40 dB |
+| 40 | FL7 | -3.60 dB |
+| 59 | TRACKS L | -18.80 dB |
+| 60 | TRACKS R | -18.80 dB |
+| 70 | Keys LP | -9.10 dB |
+| 71 | Keys RP | -9.10 dB |
+| 106 | P FL1 Vx | -36.10 dB |
+| 107 | P FL2 Vx | -37.30 dB |
+| 108 | P FL3 Vx | -38.80 dB |
+| 109 | P FL4 Vx | -37.90 dB |
+| 110 | P MD Vox | -38.80 dB |
+| 111 | P FL5 Vx | -38.80 dB |
+| 112 | P FL6 Vx | -39.80 dB |
+| 113 | P FL7 Vx | -38.20 dB |
+
+All other Input rows are saved at `-∞`: channels 1–14, 17–18, 24, 31, 41–58, 61–69, 72–105, and 114–120.
+
+Matrix 5 Mix sends 1–48 are all `-∞`. Saved Stereo contributions are:
+
+| Source strip | Saved level to STAGEMON |
+|--------------|-------------------------|
+| ST A | -7.75 dB |
+| ST A R | +1.25 dB |
+| ST B | -4.70 dB |
+| ST B R | -∞ |
+
+The current DM7 offline display for SENDS ON FADER should target `MATRIX 5`; the destination strip label is `STAGEMON`.
 
 ---
 
