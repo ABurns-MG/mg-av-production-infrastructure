@@ -54,7 +54,7 @@ The Main Sanctuary Dante network is a large-scale audio transport system carryin
 
 | # | Device Name | Model | Role | Source |
 |---|-------------|-------|------|--------|
-| 17 | BCast-Audio | AVIO-DAO2 | Broadcast audio output to SE-3200 | DM7 TX63-64 (Post BCast L/R) |
+| 17 | BCast-Audio | AVIO-DAO2, MAC 00:1D:C1:54:69:92 | Broadcast Room monitor endpoint | DM7 TX 63/64 → Apollo Twin → HS7; parallel to Omni/SE-3200 |
 
 ### Wireless Microphone Receivers (Shure)
 
@@ -109,7 +109,7 @@ Rio3224  Rio1608  KLANG   Shure   AVIO-DAO2s      Workstations
 | Choir/Crowd | Rio3224 | Choir L/C/R, Crowd L |
 | Playback | Rio3224 | Tracks L/R, Click |
 | Wireless Mics | ULXD4Q ×2 | FL1-7, HDST-1, HDST-2 (8 channels total) |
-| Processed Returns | MG-AVL-Ableton | 22+ channels (drums, instruments, vocals, FX, broadcast) |
+| Processed Returns | MG-AVL-Ableton | 27 active subscriptions (drums, instruments, vocals, FX, choir/crowd, broadcast) |
 | Multitrack | JD-MG-MacBook-Pro | 30 channels (stems) |
 | Multitrack 2 | MultiTrack-Playback-mini | 30 channels (stems) |
 | Resolume Audio | Resolume-Mac-Studio | 2 channels |
@@ -122,8 +122,8 @@ Rio3224  Rio1608  KLANG   Shure   AVIO-DAO2s      Workstations
 | Main PA | Rio3224 RX 1-2 | ST A L/R (TX 135-136) | Analog XLR 1-2 → BLU-100 → JBL VRX932LAP / VRX918SP |
 | Choir Monitors | Rio3224 RX 3-4 | Mon A/B Stage (TX 143-144) | Analog XLR 3-4 → BLU-100 → 2× Alto TX410 |
 | IEM Processing | KLANG-IEM | 49+ channels | Personal monitor mixes |
-| Broadcast Output | BCast-Audio AVIO | 2 ch (TX 63-64) | Post-processed broadcast to SE-3200 |
-| Ableton Processing | MG-AVL-Ableton | 24 DM7 Outboard plugin sends; 27 active return subscriptions confirmed | Exact per-channel DM7 Outboard mapping pending console export |
+| Broadcast Output | DM7 Omni 1/2 (MT3/MT4) | 2 ch analog XLR | User-confirmed current SE-3200 path |
+| Ableton Processing | MG-AVL-Ableton | 48 RX entries: 39 subscribed (20 DM7, 18 Rio, 1 ULXD) and 9 unassigned; 27 active returns | Exact channel map from `dante-20261206.xml` is documented in `dante-routing.md` |
 | Allen & Heath | AllenHth-2182fc | 40 channels | Secondary console/recording |
 
 ---
@@ -132,7 +132,8 @@ Rio3224  Rio1608  KLANG   Shure   AVIO-DAO2s      Workstations
 
 | File | Description | Date |
 |------|-------------|------|
-| Dante-config-20260524.xml | Full network export (all devices + subscriptions) | 2026-05-24 |
+| Dante-config-20260524.xml | Historical full network export | 2026-05-24 |
+| `dante-20261206.xml` (external current snapshot) | Current subscriptions and device latency fields; not copied into repo | 2026-12-06 |
 | MGC-LC-Ableton Dante Channel Names.xml | Legacy Ableton DVS channel labels | Previous |
 
 ## Related Documents

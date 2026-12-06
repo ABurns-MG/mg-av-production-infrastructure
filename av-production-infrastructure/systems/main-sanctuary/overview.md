@@ -19,7 +19,7 @@ Primary worship space with live IMAG and broadcast (livestream) feed. This is th
 DM7 Broadcast Bus → Dante → Ableton (processing) → Dante → DM7 → SE-3200 → Stream
 ```
 
-Current calculated audio latency: ≈203 ms using the DM7 path's configured 5 ms Dante values, historical 10.7 ms/181 ms Ableton runtime readings, and an estimated ~1 ms DM7 component. This is not a newly measured end-to-end result.
+The 2026-12-06 Dante snapshot exposes 5 ms for DM7 receive, while MG-AVL-Ableton has no exported latency field. The user confirms the current SE-3200 path is DM7 Omni 1/2 analog XLR and its user delay control is 0 ms. The known audio subtotal is ≈197.7 ms plus unknown DVS receive latency and unknown SE-3200 internal processing; this is not an end-to-end result.
 
 ### Video Path
 
@@ -31,7 +31,7 @@ Estimated video latency: ≈150–160 ms
 
 ### Sync Compensation
 
-The 2025 empirical test established a 46 ms SE-3200 audio delay. A current mixed-provenance calculation yields approximately 43–53 ms audio-later, depending on the 150–160 ms video estimate, so onsite A/V revalidation remains open.
+The 2025 test historically established 46 ms, but the current user delay control is 0 ms. Internal SE-3200 delay and control polarity are unknown, so onsite A/V revalidation remains open.
 
 ## Key Devices
 
@@ -39,7 +39,7 @@ The 2025 empirical test established a 46 ms SE-3200 audio delay. A current mixed
 |--------|------|-------------|-------|
 | Yamaha DM7 | FOH + Broadcast mixing | 192.168.10.138 | 144 ch, Dante clock master |
 | MG-AVL-Ableton (Mac Mini) | Ableton Live / Waves processing | 192.168.10.10 | 32 GB system; 181 ms historical runtime reading |
-| Datavideo SE-3200 | Video switcher + stream output | 192.168.0.101 | 46 ms audio delay applied |
+| Datavideo SE-3200 | Video switcher + stream output | 192.168.0.101 | User audio delay 0 ms; internal delay/polarity unmeasured |
 | Panasonic AW-RP150 | PTZ camera controller | 192.168.0.9 | Controls 4 cameras via VISCA/IP |
 | Obsidian Onyx NX4 | Lighting console | 10.0.250.49 | DMX-512, 20+ fixture types |
 | KLANG-IEM | IEM processor | 10.10.20.232 (mgmt) | 12 musicians, Dante I/O |
@@ -47,7 +47,7 @@ The 2025 empirical test established a 46 ms SE-3200 audio delay. A current mixed
 | Yamaha Rio1608-D2 | Stage box | 192.168.10.238 | 16 in / 8 out, Dante |
 | NovaStar | LED wall processor | 10.0.250.26 | IMAG display processing |
 | ATEM 2M/E | LED wall super source | 10.0.250.87 | Blackmagic compositing |
-| BCast-Audio (AVIO) | Broadcast DA converter | DHCP | Dante → analog → SE-3200 |
+| BCast-Audio (AVIO) | Broadcast Room monitoring | DHCP | MAC 00:1D:C1:54:69:92 → Apollo Twin → HS7; parallel to Omni/SE-3200 branch |
 | BSS Soundweb London BLU-100 | Main PA + choir DSP | 10.0.250.98 | Analog crossover, EQ, dynamics, delay, and limiting |
 | Crown CDi 1000 | Foyer amplifier | — | 70V distributed |
 | Biamp Tesira | Hallway DSP | — | Zone routing from SDI de-embed |
@@ -57,9 +57,9 @@ The 2025 empirical test established a 46 ms SE-3200 audio delay. A current mixed
 
 | Path | Latency | Notes |
 |------|---------|-------|
-| Broadcast audio chain | ≈203 ms calculated | 5 ms configured DM7 Dante path values + historical Ableton readings + estimated DM7 value |
+| Broadcast audio chain | ≈197.7 ms + unknown | Historical Ableton readings + configured DM7 receiver + estimated DM7 processing; excludes unknown DVS and SE-3200 internal delays |
 | Video pipeline | ≈150–160 ms estimated | Camera → SE-3200 PGM; not a current direct measurement |
-| SE-3200 audio delay | 46 ms last measured | 2025-01-15 empirical setting; onsite revalidation pending |
+| SE-3200 user audio delay | 0 ms current | User-confirmed 2026-12-06; internal processing delay/polarity pending |
 | Net sync error | <5 ms historically measured | 2025-01-15 cross-check; not a current remeasurement |
 
 ## Known Issues

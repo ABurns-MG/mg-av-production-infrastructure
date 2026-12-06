@@ -16,10 +16,10 @@
 │  OUTPUTS:                                                           │
 │  ├── ST A L/R ─── Rio3224 RX 1-2 ─── BLU-100 ── JBL Arrays/Subs    │
 │  ├── Mon A/B ──── Rio3224 RX 3-4 ─── BLU-100 ── Alto TX410 Choir   │
-│  ├── BROADCST L/R ──── BCast-Audio AVIO ── SE-3200 (+46ms) ── LSS │
+│  ├── BROADCST L/R ─── DM7 Omni 1/2 (MT3/MT4) XLR → SE-3200         │
 │  ├── FOYER ─────────── Omni XLR Out ───── Crown CDi 1000 (70V)    │
 │  ├── SptfyOnl L/R ──── (patches to Foyer/BCast in preservice)     │
-│  ├── STAGEMON Matrix ─ Meyer stage speakers (path/model pending)   │
+│  ├── STAGEMON Matrix 4 → DM7 TX 132 → Rio RX 16 → active Meyer      │
 │  ├── REFMONL/R ─────── (Reference monitors at FOH position)       │
 │  ├── ProP SPK ──────── (ProPresenter confidence speaker)           │
 │  ├── IEM System ────── KLANG-IEM ──────── 12× AVIO-DAO2 ── IEMs  │
@@ -69,12 +69,14 @@
 
 | Parameter | Value |
 |-----------|-------|
-| **Console Bus** | STAGEMON (Mix bus) |
-| **DM7 Channel** | 152 — Orange |
-| **Physical Output** | Meyer Sound stage-speaker branch; downstream transport, amplifier, and speaker model pending onsite documentation |
+| **Console Bus** | STAGEMON (Matrix 4) |
+| **DM7 Channel** | 152 — Orange (2026-05-24 historical map) |
+| **Dante TX/RX** | DM7 TX 132 → Rio3224 RX 16 |
+| **Physical Output** | Rio3224 output 16 → active Meyer speaker |
+| **Open endpoint details** | Exact Rio/output connector, active speaker model, and cabinet count pending onsite label check |
 | **Purpose** | Separate stage monitor mix (potentially drum fill or side fill) |
 
-The DM7's Matrix bus `STAGEMON` feeds the Meyer Sound stage-speaker branch. The physical transport, amplifier, and speaker model remain unconfirmed; this branch is separate from BLU-100 Mon A / Mon B.
+User-confirmed and December 6-correlated path: Matrix 4 `STAGEMON` → DM7 Dante TX 132 → Rio3224 RX/output 16 → an active Meyer speaker. No separate amplifier is inferred. The active speaker model, cabinet count, exact Rio/output connector labeling, and Matrix 4 contribution list remain onsite checks.
 
 ---
 
@@ -133,15 +135,21 @@ The DM7's Matrix bus `STAGEMON` feeds the Meyer Sound stage-speaker branch. The 
 ```
 DM7 BROADCST Bus (Ch 150-151)
 	│
-	├── DM7 TX 63 "Post BCast L"
-	├── DM7 TX 64 "Post BCast R"
+	├── DM7 Omni 1 / MT3 = Broadcast Left
+	│   DM7 Omni 2 / MT4 = Broadcast Right
+	│   │ Analog XLR
+	│   ▼
+	│   Datavideo SE-3200 Video Switcher
 	│
-	▼
-BCast-Audio (AVIO-DAO2)
-	│ Analog XLR output
-	▼
-Datavideo SE-3200 Video Switcher
-	│ +46 ms audio delay applied here
+	└── DM7 Dante TX 63/64
+	    ▼
+	    AVIO-DAO2 MAC 00:1D:C1:54:69:92
+	    ▼
+	    Universal Audio Apollo Twin
+	    │ XLR
+	    ▼
+	    Yamaha HS7 Broadcast Room monitors
+	│ User audio-delay control: 0 ms; internal processing delay unknown
 	│ Audio embedded into program output
 	▼
 SDI Program Output → Livestream Encoder
@@ -157,11 +165,19 @@ SDI Program Output → Livestream Encoder
 |-----------|-------|
 | **Console Bus** | BROADCST (Matrix bus, stereo) |
 | **DM7 Channel** | 150–151 (Orange) |
-| **Dante TX** | DM7 TX 63 (Post BCast L), TX 64 (Post BCast R) |
-| **Dante RX** | BCast-Audio RX 1–2 |
-| **AVIO Output** | Analog XLR → SE-3200 audio input |
-| **Delay Compensation** | +46 ms in SE-3200 (audio slower than video by this amount) |
+| **Current Physical Output** | DM7 Omni 1 (MT3) = Broadcast Left; Omni 2 (MT4) = Broadcast Right |
+| **Connection** | Analog XLR → SE-3200 audio input |
+| **SE-3200 user delay** | 0 ms user-confirmed 2026-12-06; internal processing delay/polarity unknown |
 | **Remote Mix** | Available via iPad in AVL Workroom (broadcast room) |
+
+### Parallel Broadcast Room Monitor Feed
+
+| Parameter | Value |
+|-----------|-------|
+| **Dante TX** | DM7 TX 63/64, Broadcast L/R |
+| **Receiver** | BCast-Audio AVIO-DAO2, MAC `00:1D:C1:54:69:92`, RX 1/2 |
+| **Analog path** | AVIO-DAO2 → Universal Audio Apollo Twin → XLR → Yamaha HS7 monitors |
+| **Purpose** | Broadcast Room monitoring; separate from the SE-3200 program feed |
 
 ### Broadcast Processing Chain (via Ableton)
 
@@ -169,10 +185,16 @@ SDI Program Output → Livestream Encoder
 DM7 TX 61-62 "Pre BCast Audio L/R"
 	→ MG-AVL-Ableton (processing: limiting, EQ, loudness)
 	→ Ableton TX 47-48 "Broad L/R Processed"
-	→ DM7 RX 81-82 "BCastRet" (Ch 51-52)
+	→ DM7 RX 81-82 "BCastRet" (DMXF snapshot channels 57-58)
 	→ Mixed into BROADCST matrix bus
-	→ DM7 TX 63-64 "Post BCast L/R"
-	→ BCast-Audio AVIO
+	→ BROADCST matrix → DM7 Omni 1/2 (MT3/MT4)
+	→ Analog XLR → SE-3200
+
+Parallel:
+BROADCST matrix → DM7 Dante TX 63/64
+	→ AVIO-DAO2 MAC 00:1D:C1:54:69:92
+	→ Universal Audio Apollo Twin
+	→ XLR → Yamaha HS7 Broadcast Room monitors
 ```
 
 ---
@@ -311,7 +333,8 @@ The DM7 Omni port handles both input and output:
 |----------|---------|---------------------|------|
 | 135–136 | ST A L/R | Rio3224 analog 1–2 → BLU-100 → JBL VRX932LAP / VRX918SP | House |
 | 143–144 | Mon A/B | Rio3224 analog 3–4 → BLU-100 → 2× Alto TX410 | Stage / Choir |
-| 63–64 | BROADCST | BCast-Audio AVIO → SE-3200 | Broadcast/Hallways |
+| 132 | STAGEMON | Rio3224 RX/output 16 → active Meyer speaker | Stage / Meyer |
+| — (Omni 1/2 MT3/MT4) | BROADCST L/R | DM7 analog XLR → SE-3200 | Broadcast |
 | 1–30+ | Direct outs | AllenHth → ME-1 IEM | Backup IEM |
 | Various | Mix sends | KLANG-IEM → 12× AVIO | Primary IEM |
 | 65–66 | Inst Bus L/R | KLANG RX 55-56 | IEM (instrument bus) |
@@ -333,7 +356,7 @@ flowchart TD
 	subgraph Stage["Choir Monitors"]
 		MONA["Mon A/B"] --> RIO_MON["Rio3224 Analog Out 3-4"] --> BLU_MON["BLU-100<br/>Mon A/B Chains"]
 		BLU_MON --> ALTO["2× Alto TX410<br/>Portable Choir Monitors"]
-		STAGEMON["STAGEMON Matrix"] --> MEYER["Meyer Sound Stage Speakers<br/>Physical path/model pending"]
+		STAGEMON["STAGEMON Matrix 4"] --> RIO_MEYER["DM7 TX 132 → Rio3224 RX 16"] --> MEYER["Active Meyer Speaker<br/>Model/connector pending"]
 	end
 
 	subgraph IEM["In-Ear Monitors"]
@@ -342,8 +365,10 @@ flowchart TD
 	end
 
 	subgraph Broadcast["Broadcast + Hallways"]
-		BCAST["BROADCST Bus"] --> AVIO_BC["BCast-Audio AVIO"]
-		AVIO_BC --> SE3200["SE-3200 (+46ms)"]
+		BCAST["BROADCST Bus"] --> OMNI_BC["DM7 Omni 1/2<br/>MT3/MT4"]
+		OMNI_BC -->|"Analog XLR"| SE3200["SE-3200<br/>User delay 0 ms; internal unknown"]
+		BCAST -->|"Dante TX 63/64"| AVIO_BC["AVIO-DAO2<br/>00:1D:C1:54:69:92"]
+		AVIO_BC --> APOLLO["Apollo Twin"] --> HS7["Yamaha HS7<br/>Broadcast Room"]
 		SE3200 --> STREAM["Livestream"]
 		SE3200 --> BM["Blackmagic 40×40"]
 		BM --> TERANEX["Teranex Mini"]
@@ -371,5 +396,5 @@ flowchart TD
 - [DM7 Channel Map](dm7-channel-map.md) — Full 144-channel list with sources
 - [BLU-100 Processing](blu100-processing.md) — Hardware layout, six-zone DSP parameters, and end-to-end diagram
 - [Dante Routing](dante-routing.md) — Network-level subscriptions
-- [Broadcast Sync](../broadcast/sync.md) — 46 ms delay compensation details
+- [Broadcast Sync](../broadcast/sync.md) — Current 0 ms user setting, historical 46 ms test, and open polarity/internal-delay validation
 - [Dante Full Topology](../../../diagrams/mermaid/dante-full-topology.md) — Network diagram

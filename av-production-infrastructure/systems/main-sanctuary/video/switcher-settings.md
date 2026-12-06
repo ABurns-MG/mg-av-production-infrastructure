@@ -12,7 +12,7 @@
 | 2 | Remote Stream Camera 2 | SDI | 192.168.0.13 | PTZ via AW-RP150 |
 | 3 | Remote Stream Camera 3 | SDI | 192.168.0.14 | PTZ via AW-RP150 |
 | 4 | Camera 4 (Booth) | SDI | 192.168.0.15 | PTZ via AW-RP150 |
-| Audio | BCast-Audio (AVIO-DAO2) | Analog | — | DM7 TX 63-64 (Broadcast L/R) |
+| Audio | DM7 Omni 1/2 (MT3/MT4) | Analog XLR | — | Broadcast L/R directly to SE-3200 |
 
 ## Output Configuration
 
@@ -32,12 +32,12 @@
 
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| Audio Delay | **46 ms** | Last measured 2025-01-15 setting; current revalidation pending |
-| Historical fine-tuning range | 42–50 ms | Use only as historical test context; verify with a fresh transient test |
+| User Audio Delay | **0 ms** | User-confirmed 2026-12-06 |
+| Historical Audio Delay | 46 ms | Last measured 2025-01-15; not the current control setting |
 
-The approximately 203 ms audio path is calculated from configured DM7-path Dante values, historical Ableton runtime readings, and an estimated DM7 component. The approximately 150–160 ms video path is estimated. The 46 ms delay is the last empirical setting from 2025-01-15; revalidate onsite before changing it.
+The active feed is DM7 Omni 1/2 over analog XLR. The current Dante snapshot exposes 5 ms for DM7 receive but no MG-AVL-Ableton/DVS latency field. The known audio subtotal is approximately 197.7 ms plus unknown DVS/SE-3200 internal delay; the 150–160 ms video path is estimated. The user delay is 0 ms; determine internal delay and control polarity onsite.
 
-**⚠️ If plugin chain changes in Ableton, this value must be re-measured.** See [Broadcast Sync](../broadcast/sync.md).
+**⚠️ If the plugin chain or switcher setting changes, remeasure the full path and delay polarity.** See [Broadcast Sync](../broadcast/sync.md).
 
 ## Video Processing Latency
 

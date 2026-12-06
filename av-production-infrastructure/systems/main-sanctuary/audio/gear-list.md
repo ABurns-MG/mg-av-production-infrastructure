@@ -33,7 +33,7 @@
 |------|-------|----------|-----|-------|
 | IEM Processor | KLANG (DiGiCo DMI DANTE 64@96z) | AVL rack | DHCP (Dante), 10.10.20.232 (Mgmt) | 64 TX/RX, personalized stereo mixes |
 | IEM Adapters (×12) | Audinate AVIO-DAO2 | Stage / musician positions | DHCP | Stereo receive-only from KLANG |
-| Broadcast Output | Audinate AVIO-DAO2 | AVL rack | DHCP | Analog out to SE-3200 |
+| Broadcast Room Monitor Output | Audinate AVIO-DAO2 (BCast-Audio), MAC 00:1D:C1:54:69:92 | AVL room path | DHCP | DM7 Dante 63/64 → Universal Audio Apollo Twin → XLR → Yamaha HS7 monitors |
 
 ## Workstations (Dante Virtual Soundcard)
 

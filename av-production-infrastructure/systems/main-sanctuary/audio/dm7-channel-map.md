@@ -1,8 +1,39 @@
 # DM7 Console Channel Map – Main Sanctuary
 
-> **Source:** DM7 Editor AppData (`CurrentBackupFile.bup`) — extracted 2026-05-24  
-> **Console:** Yamaha DM7 | **Scene:** Current (live production)  
+> **Historical source:** DM7 Editor AppData (`CurrentBackupFile.bup`) — extracted 2026-05-24
+> **Current snapshot:** `MG-Yamaha-DM7-20261206.dmxf` — user-supplied 2026-12-06 project export
+> **Console:** Yamaha DM7 | **Firmware:** V1.73
 > **Total Active Channels:** 144 input + buses + DCAs
+
+---
+
+## December 6 DMXF Correlation
+
+`MG-Yamaha-DM7-20261206.dmxf` is a 115,688-byte Yamaha `MBDFProjectFile` for the DM7. Its embedded MBDF files were decoded read-only in memory; the source file was not copied or modified. The following subset is independently correlated to `dante-20261206.xml` and `MG-20261206.als`.
+
+| Console Item | DMXF Name / Number | Current Dante Evidence |
+|--------------|--------------------|------------------------|
+| Main left | ST A L | DM7 TX 135 → Rio3224 RX 1 |
+| Main right | ST A R | DM7 TX 136 → Rio3224 RX 2 |
+| Choir Monitor A | Mon A Stage / Matrix Mon A | DM7 TX 143 → Rio3224 RX 3 |
+| Choir Monitor B | Mon B Stage / Matrix Mon B | DM7 TX 144 → Rio3224 RX 4 |
+| Stage monitor branch | STAGEMON, Matrix 4 | User-confirmed: DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker; model/connector pending |
+| Broadcast pre | DM7 TX 61/62, “Pre BCast Audio L/R” | MG-AVL-Ableton RX 47/48 |
+| Broadcast return | Snapshot channels 57/58, `BCastRet` | Ableton TX 47/48 → DM7 RX 81/82 |
+| Broadcast post | BROADCST matrix double-patched | Omni 1/2 (MT3/MT4) analog XLR → SE-3200; parallel Dante TX 63/64 → AVIO MAC 00:1D:C1:54:69:92 → Apollo Twin → HS7 |
+| EG2 processed | Snapshot channels 61/62, `EG2 L/R P` | Ableton TX 17/18 → DM7 RX 61/62 |
+| Drum processed | Snapshot channels 63–69 | Ableton TX 1–6/42 → DM7 RX 1–6/9 |
+| Vocal processed | Snapshot channels 106–113 | Ableton TX 9–15/23 → DM7 RX 64–70/74 |
+| Choir/crowd processed | Snapshot channels 117–120 | Ableton TX 29–32 → DM7 RX 45–46/79–80 |
+
+The DMXF also exposes console source/output labels for `P FL1 Vx` through `P FL7 Vx`, `P MD Vx`, `P EG2 L/R`, `P Bass`, `P EG1 L/R`, `P Acoustic`, and `P Keys L/R`. The Dante snapshot subscribes Ableton RX to FL1–FL7, EG2 L/R, and MD Vox Outboard outputs, but does **not** subscribe any receiver to the P Choir, P Bass, P EG1 L/R, P Acoustic, or P Keys L/R labeled DM7 outputs. A label or console output is therefore not treated as proof of a live Dante route.
+
+### DMXF parser/live-app limitations
+
+- The DMXF MBDF binary was safely decoded for readable names, project structure, and selected correlation, but numeric patch parameters, matrix contribution assignments, delay values, and polarity states were not safely recoverable.
+- Matrix 4 is confirmed as `STAGEMON`, with user-confirmed Dante/output path DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker. Its contribution list, speaker model, cabinet count, and connector labeling remain onsite items.
+- DM7 Editor was reported running, but `%LOCALAPPDATA%\Yamaha\DM7 Editor` was unavailable on this execution host. No live-cache values are claimed from `CurrentBackupFile.bup` or `SetupBackupFile.bup`.
+- Consequently, the detailed 2026-05-24 table below remains a historical reference where it conflicts with the December 6 selected correlation above.
 
 ---
 
@@ -249,9 +280,9 @@
 |----|------|-------|-------------|--------|
 | 137–148 | MX37–MX48 | Orange | (Unassigned matrix) | Spare matrix buses |
 | 149 | FOYER | Orange | Crown CDi 1000 Ch A (70V) via Omni XLR | Foyer zone audio |
-| 150 | BROADCST | Orange | BCast-Audio AVIO → SE-3200 | Broadcast left |
-| 151 | BROADCST | Orange | BCast-Audio AVIO → SE-3200 | Broadcast right |
-| 152 | STAGEMON | Orange | Meyer Sound stage-speaker branch; downstream path/model pending | Confirmed Matrix source for Meyer speakers; not a BLU-100 Mon A/B output |
+| 150 | BROADCST | Orange | DM7 Omni 1 / MT3 → SE-3200 analog XLR | Broadcast left |
+| 151 | BROADCST | Orange | DM7 Omni 2 / MT4 → SE-3200 analog XLR | Broadcast right |
+| 152 | STAGEMON | Orange | DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker | 2026-12-06 user-confirmed path; model/connector pending |
 | 153 | ProP SPK | Orange | (TBD) | ProPresenter speaker feed |
 | 154 | SptfyOnl | Orange | Foyer + Broadcast (preservice mode) | Spotify-only left |
 | 155 | SptfyOnl | Orange | Foyer + Broadcast (preservice mode) | Spotify-only right |
@@ -319,7 +350,7 @@ Based on channel naming patterns, these channels are likely stereo-linked:
 | TRACKS | 53–54 | Playback tracks L/R |
 | FA Aux | 55–56 | Foldback aux L/R |
 | All multitrack | 69–96 (paired) | Stem pairs |
-| BCastRet | 51–52 | Broadcast return L/R |
+| BCastRet | 51–52 historical; 57–58 in 2026-12-06 DMXF | Broadcast return L/R |
 | Crowd L/P | 111–112 | Processed crowd L/R |
 | Choir L/P | 113–114 | Processed choir L/R |
 | FX returns | 115–124 (paired) | FX L/R pairs |

@@ -8,21 +8,19 @@ All audio signal paths for the Main Sanctuary including Dante network audio, ana
 
 ### Summary
 
-User confirmation establishes the current 24-channel insert topology: Yamaha DM7 Outboard plugin outputs go over Dante into MG-AVL-Ableton, and Ableton monitoring outputs return over those Dante ports into Yamaha DM7 Outboard plugin inputs. The DM7 controls the Rio head amps and routes the same source channels through this loop; Ableton does not receive the stage boxes directly. The saved Ableton files expose its external-port assignments, while the 2026-05-24 Dante export confirms 27 active Ableton return channels. Exact per-channel DM7 Outboard routing is not recoverable from the export. Full current return mappings are in [Dante Routing](dante-routing.md).
+The authoritative `dante-20261206.xml` snapshot resolves the Ableton mapping. MG-AVL-Ableton has 48 RX entries: 39 subscribed and 9 unassigned. Its subscriptions include 20 DM7-sourced channels, 18 Rio stage-box channels, and 1 ULXD channel. Ableton therefore does receive selected Rio and wireless channels directly as well as DM7 Outboard/group/direct outputs. Ableton TX returns 27 active channels to the DM7. The exact current subscriptions are in [Dante Routing](dante-routing.md).
 
-### DM7 → Ableton (Current 24-channel Outboard plugin path)
+### Current Sources → Ableton
 
-| Category | Channels | Signals |
-|----------|----------|---------|
-| Drums | RX 1-5 | Kick, Snare, Rack 1, Rack 2, Floor Tom |
-| Keys | RX 6-7, 13-14 | Keys 2 L/R, Keys L/R |
-| Instruments | RX 9, 11-12, 15 | Bass, EG 1, EG 2, Acoustic |
-| Vocals | RX 16-20 | FL1, FL2, FL3, FL4, FL5 |
-| Speech | RX 21-22 | MC1, Pastor |
-| Ambient | RX 23-24 | Crowd 1, Crowd 2 |
-| Utility | RX 8 | Click |
+| Source group | Ableton RX | Count | Notes |
+|--------------|-------------|-------|-------|
+| Rio1608 | 1–10, 42 | 11 | Drums and hi-hat subscribe directly from the stage box |
+| Rio3224 | 11–12, 31–33, 45–46 | 7 | Bass, acoustic, choir, and keys subscribe directly |
+| DM7 | 13–19, 21–24, 29–30, 35–36, 40, 43–44, 47–48 | 20 | Outboard vocals/guitars plus LV, groups, crowd, measurement, click/guide, and pre-broadcast |
+| ULXD4Q | 26 | 1 | Pastor headset |
+| Unassigned | 20, 25, 27–28, 34, 37–39, 41 | 9 | RX 20 is the gap in the 1–24 range; RX 10 is active OH L, not spare |
 
-### Ableton → DM7 (27 active channels in the 2026-05-24 Dante export)
+### Ableton → DM7 (27 active channels in the 2026-12-06 Dante snapshot)
 
 | Category | Channels | Signals |
 |----------|----------|---------|
@@ -31,15 +29,18 @@ User confirmation establishes the current 24-channel insert topology: Yamaha DM7
 | Vocals | TX 9-15, 23 | FL1-7 and processed pastor vocal |
 | FX | TX 19-20 | Vocal harmonics and reverb |
 | Ambient/Choir | TX 29-32 | Choir L/R and crowd L/R |
+| EG2 | TX 17-18 | Processed Electric Guitar 2 L/R |
 | Broadcast | TX 47-48 | Broad L/R processed |
 
 ### Broadcast Audio Path
 
 | Channel | Source | Destination | Notes |
 |---------|--------|-------------|-------|
-| 24 Outboard plugin sends | DM7 Outboard plugin outputs | MG-AVL-Ableton | Current topology confirmed by user; saved Ableton port labels below |
-| Active processed/monitoring returns (27 subscriptions) | MG-AVL-Ableton | DM7 Outboard plugin inputs / return inputs | Dante return mappings confirmed by 2026-05-24 export |
-| Broadcast Bus | DM7 | SE-3200 Audio Input | Final broadcast feed |
+| DM7-sourced channels (20 subscriptions) | DM7 Outboard/group/direct outputs | MG-AVL-Ableton | Exact source channel mapping in `dante-20261206.xml` |
+| Rio/ULXD channels (19 subscriptions) | Rio1608, Rio3224, ULXD4Q | MG-AVL-Ableton | Direct stage-box/wireless subscriptions; not DM7 Outboard sends |
+| Active processed/monitoring returns (27 subscriptions) | MG-AVL-Ableton | DM7 RX channels | Exact return mappings in `dante-20261206.xml` |
+| Broadcast program | DM7 BROADCST | Omni 1/2 (MT3/MT4) → SE-3200 | Direct analog XLR; current user delay 0 ms |
+| Broadcast Room monitor | DM7 BROADCST | Dante TX 63/64 → AVIO MAC 00:1D:C1:54:69:92 → Apollo Twin → HS7 | Parallel monitoring branch |
 
 ### FOH Audio Path
 
@@ -72,11 +73,12 @@ DM7 selected channels / pre-broadcast L-R
         → Plugin processing (181 ms chain)
     → Dante In → DM7 processed return channels
         → BROADCST matrix bus
-        → DM7 TX 63-64 → BCast-Audio AVIO
+        → DM7 Omni 1 / MT3 (Broadcast L)
+        → DM7 Omni 2 / MT4 (Broadcast R)
         → analog XLR → SE-3200 Audio Input
 ```
 
-**Current calculated insert latency:** ≈203 ms using the represented DM7 path's export/user-confirmed 5 ms Dante setting, historical Ableton runtime readings, and an estimated DM7 component; see [Audio Latency](latency.md)
+**Current end-to-end latency:** not fully calculable. DM7 has a 5 ms receiver field, but MG-AVL-Ableton has no exported latency value and SE-3200 internal delay is unknown. The active physical feed is DM7 Omni 1/2 analog XLR. See [Audio Latency](latency.md).
 
 ## Clock Source
 

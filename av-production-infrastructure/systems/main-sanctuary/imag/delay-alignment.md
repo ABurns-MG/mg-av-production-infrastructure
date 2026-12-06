@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Ensure IMAG displays are time-aligned with live audio for the in-room audience. Unlike broadcast (which uses the SE-3200's 46 ms audio delay), IMAG sync depends on the video pipeline latency relative to the speed of sound from the PA.
+Ensure IMAG displays are time-aligned with live audio for the in-room audience. Unlike broadcast (SE-3200 user delay is currently 0 ms, with internal delay/polarity unmeasured), IMAG sync depends on the video pipeline latency relative to the speed of sound from the PA.
 
 ## Video Pipeline Latency (Estimated)
 

@@ -124,7 +124,7 @@ The Dante Audio Darknet (VLAN 130, 192.168.10.0/24) is the dedicated isolated ne
 | Rio3224-D2 | 192.168.10.x | MG Dante Audio |
 | Rio1608-D2 | 192.168.10.x | MG Dante Audio |
 | KLANG-IEM | 192.168.10.x | MG Dante Audio |
-| BCast-Audio (AVIO) | 192.168.10.x | MG Dante Audio |
+| BCast-Audio (AVIO, MAC 00:1D:C1:54:69:92) | 192.168.10.x | DM7 Dante 63/64 Broadcast Room monitor path |
 | Allen & Heath | 192.168.10.22 | MG Dante Audio |
 | MG-AVL-Ableton | 192.168.10.x | MG Dante Audio |
 | Resolume-Mac-Studio | 192.168.10.x | MG Dante Audio |
@@ -171,6 +171,6 @@ flowchart TD
 
 ## Related Documents
 
-- [Dante Routing](../systems/main-sanctuary/audio/dante-routing.md) — VLAN 130 device subscriptions
-- [Output Zones](../systems/main-sanctuary/audio/output-zones.md) — Signal flow to rooms
-- [Dante Full Topology](../diagrams/mermaid/dante-full-topology.md) — Audio network diagram
+- [Dante Routing](../../systems/main-sanctuary/audio/dante-routing.md) — VLAN 130 device subscriptions
+- [Output Zones](../../systems/main-sanctuary/audio/output-zones.md) — Signal flow to rooms
+- [Dante Full Topology](../../diagrams/mermaid/dante-full-topology.md) — Audio network diagram

@@ -32,7 +32,7 @@ These are the unnamed Audinate devices — likely the 12 IEM AVIO-DAO2 adapters 
 | MAC | Likely Device |
 |-----|--------------|
 | 00:1d:c1:55:13:ae | AVIO adapter |
-| 00:1d:c1:54:69:92 | AVIO adapter |
+| 00:1d:c1:54:69:92 | BCast-Audio AVIO-DAO2 — DM7 Dante 63/64 → Apollo Twin → HS7 Broadcast Room monitors |
 | 00:1d:c1:55:13:be | AVIO adapter |
 | 00:1d:c1:55:13:b7 | AVIO adapter |
 | 00:1d:c1:54:6f:41 | AVIO adapter |

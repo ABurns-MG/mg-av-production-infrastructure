@@ -1,7 +1,7 @@
 # Dante Network Topology – Main Sanctuary
 
-> **Current source:** `Dante-config-20260524.xml` + user-confirmed Outboard insert topology
-> **Represented DM7 path unicast setting:** 5 ms, from `Dante-config-20260524.xml` and user confirmation; not a network-wide measured default
+> **Current source:** `dante-20261206.xml` + `MG-20261206.als`
+> **Latency scope:** DM7/Rio receiver field 5 ms; BCast-Audio 1 ms as inventory-only snapshot data; MG-AVL-Ableton has no exported latency field
 
 ## Device Topology
 
@@ -28,26 +28,37 @@ flowchart TD
 	end
 
 	subgraph OUTPUT["Physical Audio Destinations"]
-		BCAST["BCast-Audio AVIO"]
+		BCAST["BCast-Audio AVIO<br/>MAC 00:1D:C1:54:69:92"]
+		APOLLO["Universal Audio<br/>Apollo Twin"]
+		HS7["Yamaha HS7<br/>Broadcast Room"]
+		SE["SE-3200<br/>User delay 0 ms"]
 		BLU["BLU-100 analog DSP"]
 		JBL["JBL VRX932LAP / VRX918SP"]
 		ALTO["2× Alto TX410"]
-		MEYER["Meyer Sound Stage Speakers<br/>STAGEMON Matrix source"]
+		MEYER["Active Meyer Speaker<br/>Model/connector pending"]
+		RIO_MEYER["Rio3224 RX/output 16"]
 	end
 
 	RIO32 -->|"Dante inputs"| DM7
 	RIO16 -->|"Dante inputs"| DM7
 	ULXD -->|"Dante inputs"| DM7
 	PLAY -->|"Dante playback"| DM7
-	DM7 -->|"24 Outboard plugin sends"| ABL
-	ABL -->|"Monitoring returns; 27 active subscriptions"| DM7
+	DM7 -->|"20 subscribed DM7 feeds"| ABL
+	RIO32 -->|"7 Rio3224 feeds"| ABL
+	RIO16 -->|"11 Rio1608 feeds"| ABL
+	ULXD -->|"1 wireless feed"| ABL
+	ABL -->|"27 active TX-to-DM7 subscriptions"| DM7
 
 	DM7 -->|"TX 135-136 / 143-144"| RIO32
 	RIO32 -->|"Analog XLR 1-4"| BLU
 	BLU --> JBL
 	BLU --> ALTO
-	DM7 -->|"TX 63-64"| BCAST
-	DM7 -->|"STAGEMON; physical path pending"| MEYER
+	DM7 -->|"TX 63-64<br/>Broadcast Room monitor"| BCAST
+	BCAST --> APOLLO
+	APOLLO -->|"XLR"| HS7
+	DM7 -->|"Omni 1/2 MT3/MT4<br/>Broadcast L/R analog XLR"| SE
+	DM7 -->|"STAGEMON TX 132"| RIO_MEYER
+	RIO_MEYER --> MEYER
 
 	RIO32 --> KLANG
 	RIO16 --> KLANG
@@ -61,27 +72,27 @@ flowchart TD
 ```mermaid
 flowchart LR
 	subgraph DM7["DM7"]
-		DM7_TX["Outboard plugin outputs<br/>24 current channels"]
-		DM7_RX["Outboard plugin inputs / returns<br/>27 active subscriptions in export"]
+		DM7_TX["20 current DM7-sourced RX subscriptions"]
+		DM7_RX["27 active Ableton TX→DM7 subscriptions"]
 	end
 
 	subgraph ABL["MG-AVL-Ableton"]
-		ABL_RX["DVS RX<br/>24 saved external-port labels"]
+		ABL_RX["DVS RX 1-48<br/>39 subscribed; 9 unassigned"]
 		ABL_PLUGIN["Ableton + Waves processing"]
 		ABL_TX["DVS TX<br/>Monitoring returns"]
 	end
 
-	DM7_TX -->|"Dante; configured DM7 path value 5 ms"| ABL_RX
+	DM7_TX -->|"Dante; MG-AVL receiver latency not exported"| ABL_RX
 	ABL_RX --> ABL_PLUGIN
 	ABL_PLUGIN --> ABL_TX
-	ABL_TX -->|"Dante; configured DM7 path value 5 ms"| DM7_RX
+	ABL_TX -->|"Dante; DM7 receiver setting 5 ms"| DM7_RX
 ```
 
 ## Notes
 
 - The DM7 is the preferred Dante clock master at 48 kHz.
 - The BLU-100 is shown as an analog continuation, not a Dante endpoint.
-- Ableton receives the current 24-channel feed from DM7 Outboard plugin outputs, not directly from the Rio stage boxes.
-- The 27 MG-AVL-Ableton→DM7 return routes are confirmed by the 2026-05-24 Dante export.
-- The exact per-channel DM7 Outboard source/destination mapping is pending a current console/Dante export.
-- The 5 ms labels describe the DM7 unicast setting in the export; they are not per-hop measurements.
+- Ableton RX 1–48 contains 20 DM7 feeds, 18 direct Rio feeds, 1 ULXD feed, and 9 unassigned slots.
+- RX 10 is subscribed to Rio1608 OH L. RX 20 is the unassigned slot in the 1–24 range.
+- The 27 MG-AVL-Ableton→DM7 return routes are confirmed by the 2026-12-06 Dante export.
+- The 5 ms value is a DM7 receiver/device field; MG-AVL-Ableton has no `<unicast_latency>` field in the export.

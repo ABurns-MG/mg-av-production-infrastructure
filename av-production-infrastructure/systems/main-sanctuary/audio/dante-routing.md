@@ -1,7 +1,8 @@
 # Main Sanctuary – Complete Dante Routing
 
-> **Source:** `Dante-config-20260524.xml` — Full network export with all subscriptions  
-> **Date:** 2026-05-24; endpoint corrections added 2026-12-05
+> **Current source:** `dante-20261206.xml` — read-only user-supplied network snapshot
+> **Snapshot date:** 2026-12-06
+> **Historical source:** `Dante-config-20260524.xml` — retained as prior evidence, not current routing authority
 > **Total Devices:** 25 | **Active Subscriptions:** 200+
 
 ---
@@ -22,7 +23,7 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 | MG-AVL-Ableton | 14:98:77:83:07:1d | 192.168.10.10 | — | Apple (Mac Mini) |
 | ProPresenter-MacMini | 20:a5:cb:ca:81:6a | 192.168.10.79 | — | Apple |
 | Resolume-Mac-Studio | 9c:76:0e:3a:58:5f | DHCP | — | Apple |
-| BCast-Audio | 00:1d:c1:xx:xx:xx | DHCP | — | Audinate (AVIO-DAO2) |
+| BCast-Audio | 00:1d:c1:54:69:92 | DHCP | — | Audinate (AVIO-DAO2); Broadcast Room monitor path |
 | IEM AVIO Adapters (×12) | 00:1d:c1:54/55:xx:xx | DHCP | — | Audinate (AVIO-DAO2) |
 
 > **Note:** The DLive C3500 (`192.168.10.5` / `10.0.250.8`, MAC `00:04:c4:09:0f:68`) appears in UniFi as a saved fixed address but has been **relocated to MercyGate League City**. It is not part of the active Main Sanctuary Dante network.
@@ -50,38 +51,46 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 
 **Model:** Yamaha DM7 (V1.73) | **Capacity:** 144 TX / 144 RX | **Role:** ★ Clock Master, FOH + Broadcast Console  
 **Dante IP:** 192.168.10.138 | **Console Net IP:** 10.0.250.31  
-**Preferred Master:** Yes | **External Word Clock:** Yes | **Encoding:** 32-bit | **Unicast Latency:** 5 ms
+**Preferred Master:** Yes | **External Word Clock:** Yes | **Encoding:** 32-bit | **Configured Unicast Latency:** 5 ms (receiver/device field)
 
 ### DM7 Transmit Channels (Key Outputs)
 
 | TX Ch | Label | Signal | Destination(s) |
 |-------|-------|--------|----------------|
-| 1-30 | 01-30 | Direct outs / bus outputs | AllenHth-2182fc, KLANG-IEM |
-| 31 | FL1 D out | Front Line 1 direct out | AllenHth, KLANG |
-| 32 | FL2 D out | Front Line 2 direct out | AllenHth, KLANG |
-| 33 | FL3 D out | Front Line 3 direct out | KLANG |
-| 34 | FL4 D out | Front Line 4 direct out | KLANG |
-| 35 | MD Vox D out | Music Director vocal direct out | AllenHth, KLANG |
+| 1-30 | 01-30 | Direct outs / bus outputs | Current subscriptions vary; see device-specific tables |
+| 5 | P Choir | Choir Outboard label | No receiver in 2026-12-06 snapshot |
+| 13 | P Bass Outboard | Bass Outboard label | No receiver in 2026-12-06 snapshot |
+| 14–15 | P EG1 L/R Outboard | Electric Guitar 1 Outboard pair | No receiver in 2026-12-06 snapshot |
+| 16–17 | P EG2 L/R Outboard | Electric Guitar 2 Outboard pair | MG-AVL-Ableton RX 21–22 |
+| 18 | P Acoustic Outboard | Acoustic Outboard label | No receiver in 2026-12-06 snapshot |
+| 19–20 | P Keys L/R Outboard | Keys Outboard pair | No receiver in 2026-12-06 snapshot |
+| 31 | P FL1 Vx Outboard | Front Line 1 Outboard | MG-AVL-Ableton RX 13 |
+| 32 | P FL2 Vx Outboard | Front Line 2 Outboard | MG-AVL-Ableton RX 14 |
+| 33 | P FL3 Vx Outboard | Front Line 3 Outboard | MG-AVL-Ableton RX 15 |
+| 34 | P FL4 Vx Outboard | Front Line 4 Outboard | MG-AVL-Ableton RX 16 |
+| 35 | P MD Vx Outboard | Music Director vocal Outboard | MG-AVL-Ableton RX 23, KLANG RX 35 |
 | 36 | (unnamed) | MD Mic | AllenHth |
 | 37 | Talkback D out | Talkback mic direct out | AllenHth, KLANG |
-| 38-40 | (unnamed) | Various | AllenHth, KLANG |
+| 38 | 38 | Various | — |
+| 39–40 | 39 / 40 | Crowd L / Crowd R | MG-AVL-Ableton RX 35–36 |
 | 41-43 | (unnamed) | Choir L/C/R (from DM7 processing) | KLANG |
 | 44 | LV1 D out | Lavelier mic 1 direct out | KLANG |
 | 45 | HDST-1 D out | Headset 1 (Pastor) direct out | — |
 | 46 | Tracks Group L | Tracks group bus L | KLANG |
 | 47 | Tracks Group R | Tracks group bus R | KLANG |
 | 50 | Room Measurement Mic | Measurement reference | — |
-| 51 | FL5 D out | Front Line 5 direct out | KLANG |
-| 52 | FL6 D out | Front Line 6 direct out | KLANG |
-| 53 | FL7 D out | Front Line 7 direct out | KLANG |
-| 61 | Pre BCast Audio L | Pre-processed broadcast L | — |
-| 62 | Pre BCast Audio R | Pre-processed broadcast R | — |
-| 63 | Post BCast L | **Post-processed broadcast L** | **BCast-Audio (RX1)** |
-| 64 | Pose BCast R | **Post-processed broadcast R** | **BCast-Audio (RX2)** |
+| 51 | P FL5 Vx Outboard | Front Line 5 Outboard | MG-AVL-Ableton RX 17 |
+| 52 | P FL6 Vx Outboard | Front Line 6 Outboard | MG-AVL-Ableton RX 18 |
+| 53 | P FL7 Vx Outboard | Front Line 7 Outboard | MG-AVL-Ableton RX 19 |
+| 61 | Pre BCast Audio L | Pre-processed broadcast L | MG-AVL-Ableton RX 47 |
+| 62 | Pre BCast Audio R | Pre-processed broadcast R | MG-AVL-Ableton RX 48 |
+| 63 | Post BCast L | Post-processed broadcast L | BCast-Audio RX1; parallel Broadcast Room monitor feed |
+| 64 | Pose BCast R | Post-processed broadcast R | BCast-Audio RX2; parallel Broadcast Room monitor feed |
 | 65 | Instrument Bus L | Instrument group bus L | KLANG (RX55) |
 | 66 | Instrument Bus R | Instrument group bus R | KLANG (RX56) |
-| 77 | VOX Harmonics | Vocal harmonics FX send | KLANG |
-| 78 | VOX Reverb | Vocal reverb FX send | KLANG |
+| 73 | Vox Harmonics Group D Out | Vocal harmonics group direct out | MG-AVL-Ableton RX 29 |
+| 74 | Vox Reverb Group D Out | Vocal reverb group direct out | MG-AVL-Ableton RX 30 |
+| 132 | STAGEMON / Matrix 4 output | Meyer active-speaker feed | Rio3224 RX 16 |
 | 135 | ST A L | Stereo A Left (FOH main) | Rio3224 (RX1) |
 | 136 | ST A R | Stereo A Right (FOH main) | Rio3224 (RX2) |
 | 137 | T Click D(O) | Click direct out | KLANG (RX49) |
@@ -108,6 +117,8 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 | 32 | Keys R Processed | 22 - Keys R Processed | Keys processing |
 | 45 | Choir L Processed | 29 - Choir L | Choir processing |
 | 46 | Choir R Processed | 30 - Choir R | Choir processing |
+| 61 | EG2L Processed | 17 - EG2 L Processed | Electric Guitar 2 L |
+| 62 | EG2R Processed | 18 - EG2 R Processed | Electric Guitar 2 R |
 | 64 | FL1 Processed | 09 - FL1 Processed | Vocal processing |
 | 65 | FL2 Processed | 10 - FL2 Processed | Vocal processing |
 | 66 | FL3 Processed | 11 - FL3 Processed | Vocal processing |
@@ -234,7 +245,63 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 
 **Model:** Dante Virtual Soundcard (macOS) v4.5.1 | **Hardware:** Mac Mini | **Encoding:** 32-bit  
 **Dante IP:** 192.168.10.10  
-**Role:** Primary audio processing — receives raw channels, returns processed audio to DM7
+**Role:** Primary audio processing — receives 39 active subscriptions, returns 27 active channels to the DM7
+**Configured device latency:** Not present in `dante-20261206.xml`; absence is not zero or a known latency
+
+### Ableton RX Channels (Current 2026-12-06 Subscriptions)
+
+The current export has 48 RX entries: 20 sourced from the DM7, 18 from the Rio stage boxes, 1 from ULXD, and 9 unassigned. Within RX 1–24, RX 20 is the unassigned slot; RX 10 is active Rio1608 OH L, not a spare.
+
+| RX Ch | Exact RX Label | Subscribed Device | Source TX / Label |
+|-------|----------------|-------------------|-------------------|
+| 1 | 01 - Kick In | Y002-Yamaha-Rio1608-D2-28589c | Kick in |
+| 2 | 02 - Kick Out | Y002-Yamaha-Rio1608-D2-28589c | Kick Out |
+| 3 | 03 - Snare Top | Y002-Yamaha-Rio1608-D2-28589c | Snare Top |
+| 4 | 04 - Snare Bottom | Y002-Yamaha-Rio1608-D2-28589c | Snare Bottom |
+| 5 | 05 - Tom 8" | Y002-Yamaha-Rio1608-D2-28589c | Rack 1 |
+| 6 | 06 - Tom 10" | Y002-Yamaha-Rio1608-D2-28589c | Rack 2 |
+| 7 | 07 - Tom 12" | Y002-Yamaha-Rio1608-D2-28589c | Floor 1 |
+| 8 | 08 - Tom 16" | Y002-Yamaha-Rio1608-D2-28589c | Floor 2 |
+| 9 | 09 - OH R | Y002-Yamaha-Rio1608-D2-28589c | OH R |
+| 10 | 10 - OH L | Y002-Yamaha-Rio1608-D2-28589c | OH L |
+| 11 | 11 - Bass | Y001-Yamaha-Rio3224-D2-25e264 | SB26 - Bass |
+| 12 | 12 - Acoustic | Y001-Yamaha-Rio3224-D2-25e264 | 19 - Acoustic |
+| 13 | 13 - FL1 | Y001-Yamaha-DM7-c9a984 | 31 - P FL1 Vx Outboard |
+| 14 | 14 - FL2 | Y001-Yamaha-DM7-c9a984 | 32 - P FL2 Vx Outboard |
+| 15 | 15 - FL3 | Y001-Yamaha-DM7-c9a984 | 33 - P FL3 Vx Outboard |
+| 16 | 16 - FL4 | Y001-Yamaha-DM7-c9a984 | 34 - P FL4 Vx Outboard |
+| 17 | 17 - FL5 | Y001-Yamaha-DM7-c9a984 | 51 - P FL5 Vx Outboard |
+| 18 | 18 - FL6 | Y001-Yamaha-DM7-c9a984 | 52 - P FL6 Vx Outboard |
+| 19 | 19 - FL7 | Y001-Yamaha-DM7-c9a984 | 53 - P FL7 Vx Outboard |
+| 20 | 20 | — | Unassigned |
+| 21 | 21 - EG2 L | Y001-Yamaha-DM7-c9a984 | 16 - P EG2 L Outboard |
+| 22 | 22 - EG2 R | Y001-Yamaha-DM7-c9a984 | 17 - P EG2 R Outboard |
+| 23 | 23 - JD Vox | Y001-Yamaha-DM7-c9a984 | 35 - P MD Vx Outboard |
+| 24 | 24 - LV | Y001-Yamaha-DM7-c9a984 | 44 - LV1 D out |
+| 25 | 25 - HDST 2 | — | Unassigned |
+| 26 | 26 - Pastor | ULXD4Q-eacb78 | HDST-1 |
+| 27 | 27 - | — | Unassigned |
+| 28 | 28 - | — | Unassigned |
+| 29 | 29 - VOX Harmonics | Y001-Yamaha-DM7-c9a984 | 73 - Vox Harmonics Group D Out |
+| 30 | 30 - VOX Reverb | Y001-Yamaha-DM7-c9a984 | 74 - Vox Reverb Group D Out |
+| 31 | 31 - Choir L | Y001-Yamaha-Rio3224-D2-25e264 | SB12 - Choir L |
+| 32 | 32 - Choir C | Y001-Yamaha-Rio3224-D2-25e264 | SB13 - Choir C |
+| 33 | 33 - Choir R | Y001-Yamaha-Rio3224-D2-25e264 | SB10 - Choir R |
+| 34 | 34 | — | Unassigned |
+| 35 | 35 - Crowd L | Y001-Yamaha-DM7-c9a984 | 39 |
+| 36 | 36 - Crowd R | Y001-Yamaha-DM7-c9a984 | 40 |
+| 37 | 37 - EG1 L | — | Unassigned |
+| 38 | 38 - EG1 R | — | Unassigned |
+| 39 | 39 | — | Unassigned |
+| 40 | 40 - Room Measure | Y001-Yamaha-DM7-c9a984 | Room Measurement Mic |
+| 41 | 41 | — | Unassigned |
+| 42 | 42 - HiHat | Y002-Yamaha-Rio1608-D2-28589c | HiHat |
+| 43 | 43 - Click | Y001-Yamaha-DM7-c9a984 | 137-T Click D(O) |
+| 44 | 44 - Guide | Y001-Yamaha-DM7-c9a984 | 138-T Guide D(O) |
+| 45 | 45 - Keys L | Y001-Yamaha-Rio3224-D2-25e264 | SB27 - Keys L |
+| 46 | 46 - Keys R | Y001-Yamaha-Rio3224-D2-25e264 | SB28 - Keys R |
+| 47 | 47 - Broadcast L | Y001-Yamaha-DM7-c9a984 | 61 - Pre BCast Audio L |
+| 48 | 48 - Broadcast R | Y001-Yamaha-DM7-c9a984 | 62 - Pre BCast Audio R |
 
 ### Ableton TX Channels (Processed Returns → DM7)
 
@@ -255,6 +322,8 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 | 13 | FL5 Processed | RX 68 | Processed Front Line 5 |
 | 14 | FL6 Processed | RX 69 | Processed Front Line 6 |
 | 15 | FL7 Processed | RX 70 | Processed Front Line 7 |
+| 17 | EG2 L Processed | RX 61 | Processed Electric Guitar 2 L |
+| 18 | EG2 R Processed | RX 62 | Processed Electric Guitar 2 R |
 | 19 | Vox Harmonics RT | RX 77 | Vocal harmonics effect |
 | 20 | Vox Reverb RT | RX 78 | Vocal reverb effect |
 | 21 | Keys L Processed | RX 31 | Processed keys L |
@@ -306,7 +375,7 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 | 2 | ST A R | DM7 | TX 136 - ST A R | Analog output 2 → BLU-100 Card A Main Right |
 | 3 | Mon A Stage | DM7 | TX 143 - Mon A Stage | Analog output 3 → BLU-100 Card A Mon. A → Alto TX410 |
 | 4 | Mon B Stage | DM7 | TX 144 - Mon B Stage | Analog output 4 → BLU-100 Card A Mon. B → Alto TX410 |
-| 16 | — | DM7 | TX 132 | (Spare output) |
+| 16 | — | DM7 | TX 132 - STAGEMON / Matrix 4 | Active Meyer speaker output; connector/model pending |
 
 > **Evidence boundary:** The Dante XML confirms network subscriptions from the DM7 into Rio3224 RX 1–4. The analog XLR continuation into the BLU-100 is confirmed separately by the user; the Dante export cannot represent that analog connection.
 
@@ -421,14 +490,17 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 
 ## BCast-Audio
 
-**Model:** Audinate AVIO-DAO2 | **Role:** Broadcast audio output (analog out to SE-3200 switcher)
+**Model:** Audinate AVIO-DAO2 | **MAC:** `00:1D:C1:54:69:92`
+**Current role:** DM7 Dante TX 63/64 → Universal Audio Apollo Twin → XLR → Yamaha HS7 Broadcast Room monitors
+**Program path distinction:** The SE-3200 receives DM7 Broadcast L/R over Omni 1/2 (MT3/MT4) analog XLR in parallel; BCast-Audio is not that program leg.
+**Configured device latency:** 1 ms in `dante-20261206.xml`
 
 | RX Ch | Name | Source Device | Source Ch | Signal |
 |-------|------|--------------|-----------|--------|
-| 1 | CH1 - BCastL | Y001-Yamaha-DM7-c9a984 | 63 - Post BCast L | **Broadcast Left** |
-| 2 | CH2 - BCastR | Y001-Yamaha-DM7-c9a984 | 64 - Pose BCast R | **Broadcast Right** |
+| 1 | CH1 - BCastL | Y001-Yamaha-DM7-c9a984 | 63 - Post BCast L | Broadcast Room L → Apollo Twin/HS7 path |
+| 2 | CH2 - BCastR | Y001-Yamaha-DM7-c9a984 | 64 - Pose BCast R | Broadcast Room R → Apollo Twin/HS7 path |
 
-> This is the final audio output to the Datavideo SE-3200 switcher for livestream. The 46 ms audio delay is the last empirically measured setting from 2025-01-15 and remains pending revalidation under the current configuration.
+> The BROADCST bus is double-patched: Omni 1/2 (MT3/MT4) feeds the SE-3200, while DM7 Dante 63/64 feeds this AVIO/Apollo/HS7 room-monitor path. The SE-3200 user delay is 0 ms; internal processing delay and polarity remain onsite verification items.
 
 ---
 

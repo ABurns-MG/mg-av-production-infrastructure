@@ -99,13 +99,14 @@
 
 ### Ableton / Waves Template Evidence
 
-Read-only inspection of both supplied 2026 Ableton templates found the same 7 GroupTracks, 42 AudioTracks, 2 ReturnTracks, plugin order, preset labels, external-port labels, and recoverable bypass states. Key saved Waves chains include:
+Read-only inspection of `MG-20261206.als` found 7 GroupTracks, 42 AudioTracks, 2 ReturnTracks, and 0 MidiTracks. The saved project exposes these serialized plugin chains:
 
-- FL1–FL7 and JD Vox: Waves Tune Real-Time — `Tight Correction C Major` → StudioVerse Audio Effects — `MercyGate Church Female Vox`
-- VOX Harmonics: Waves Harmony — `Stereo Double Tracking`
-- Broadcast Master: Abbey Road TG Mastering Chain — `MG Abbey Mastering Default` → L4 Ultramaximizer — `Smooth Impact` → WLM — `YouTube`
+- FL1–FL6: Waves Tune Real-Time Mono → StudioVerse Audio Effects Mono/Stereo → IDX LIVE Intelligent Dynamics Mono
+- FL7 and JD Vox: Waves Tune Real-Time Mono → StudioVerse Audio Effects Mono/Stereo
+- VOX Harmonics: Waves Harmony Mono/Stereo
+- Broadcast Master: Abbey Road TG Mastering Live Stereo → L4 Ultramaximizer Stereo → WLM Plus Stereo
 
-The two files differ only in generated VST3 preset IDs and three relative preset-path strings. User clarification identifies `MG Default 2026.als` as the live configuration and `MG 2026 Default Template.als` as the reusable template; the saved processing is functionally equivalent. See [Ableton Template Analysis](ableton-template-analysis.md) for the complete track/device inventory, saved off states, port labels, and verification limits.
+The new snapshot's preset-name fields are empty, so earlier readable preset labels are retained only as historical comparison evidence, not current project metadata. The only saved-off plugin states exposed in the new file are TRACT and Feedback Hunter on Stereo A, Stagemon, Monitor A, and Foyer; runtime loading and audible bypass still require Ableton/Waves verification. See [Ableton Processing Snapshot](ableton-template-analysis.md).
 
 ### FX Returns (Ch 115–124)
 

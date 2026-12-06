@@ -48,7 +48,7 @@ PTZ Cameras (×4, VLAN 110) ──SDI/IP──→ Datavideo SE-3200 ──PGM─
 | PGM | Livestream encoder | SDI | Primary program output |
 | PGM | LED Wall (NovaStar) | SDI/HDMI | IMAG feed to NovaStar processor |
 | AUX | Confidence monitors | SDI | Stage confidence / green room |
-| Audio embed | BCast-Audio (AVIO-DAO2) | Analog from DM7 TX 63-64 | 46 ms delay compensation applied in SE-3200 |
+| Audio embed | DM7 Omni 1/2 (MT3/MT4) | Analog XLR, Broadcast L/R | User delay 0 ms; internal SE-3200 delay/polarity unmeasured |
 
 ---
 
