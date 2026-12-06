@@ -1,79 +1,86 @@
 # Dante Network Topology – Main Sanctuary
 
-## Device Topology (Known Devices)
+> **Current source:** `Dante-config-20260524.xml` + user-confirmed Outboard insert topology
+> **Current Dante unicast latency:** 5 ms
+
+## Device Topology
 
 ```mermaid
 flowchart TD
 	subgraph CLOCK["Clock Domain"]
-		DM7["Y001-Yamaha-DM7-c9a984<br/>Yamaha DM7<br/>★ CLOCK MASTER<br/>FOH + Broadcast Mixing"]
+		DM7["Y001-Yamaha-DM7-c9a984<br/>Yamaha DM7<br/>★ Clock master"]
 	end
 
-	subgraph WORKSTATIONS["Workstations"]
-		ABL["MGC-LC-L-AVL-001<br/>Dante Virtual Soundcard (macOS)<br/>Ableton Live<br/>32 TX / 32 RX"]
+	subgraph STAGE["Stage Inputs and Outputs"]
+		RIO32["Rio3224-D2<br/>32 TX / 24 RX"]
+		RIO16["Rio1608-D2<br/>16 TX / 8 RX"]
+		ULXD["2× Shure ULXD4Q"]
 	end
 
-	subgraph PENDING["Other Devices (20+ pending full export)"]
-		DEV1["Stage Box(es)?"]
-		DEV2["Monitor Console?"]
-		DEV3["Recording PC?"]
-		DEV4["Other I/O?"]
+	subgraph WORKSTATIONS["Dante Workstations"]
+		ABL["MG-AVL-Ableton<br/>Dante Virtual Soundcard<br/>Ableton Live"]
+		PLAY["Playback + Presentation Macs"]
 	end
 
-	subgraph NETWORK["Dante Network Infrastructure"]
-		SW["Network Switch(es)<br/>(Model TBD)"]
+	subgraph MONITOR["Monitoring"]
+		KLANG["KLANG-IEM<br/>Personal mix engine"]
+		AVIO["12× AVIO-DAO2"]
 	end
 
-	DM7 <-->|"Dante<br/>48kHz"| SW
-	ABL <-->|"Dante<br/>48kHz"| SW
-	DEV1 <-->|"Dante"| SW
-	DEV2 <-->|"Dante"| SW
-	DEV3 <-->|"Dante"| SW
-	DEV4 <-->|"Dante"| SW
+	subgraph OUTPUT["Physical Audio Destinations"]
+		BCAST["BCast-Audio AVIO"]
+		BLU["BLU-100 analog DSP"]
+		JBL["JBL VRX932LAP / VRX918SP"]
+		ALTO["2× Alto TX410"]
+		MEYER["Meyer Sound Stage Speakers<br/>STAGEMON Matrix source"]
+	end
 
-	style DM7 fill:#4dabf7,color:#fff
-	style ABL fill:#69db7c,color:#fff
-	style PENDING fill:#ffe066,color:#333
+	RIO32 -->|"Dante inputs"| DM7
+	RIO16 -->|"Dante inputs"| DM7
+	ULXD -->|"Dante inputs"| DM7
+	PLAY -->|"Dante playback"| DM7
+	DM7 -->|"24 Outboard plugin sends"| ABL
+	ABL -->|"Monitoring returns; 27 active subscriptions"| DM7
+
+	DM7 -->|"TX 135-136 / 143-144"| RIO32
+	RIO32 -->|"Analog XLR 1-4"| BLU
+	BLU --> JBL
+	BLU --> ALTO
+	DM7 -->|"TX 63-64"| BCAST
+	DM7 -->|"STAGEMON; physical path pending"| MEYER
+
+	RIO32 --> KLANG
+	RIO16 --> KLANG
+	ULXD --> KLANG
+	DM7 --> KLANG
+	KLANG --> AVIO
 ```
 
-## Audio Flow Between Known Devices
+## Ableton Outboard Loop
 
 ```mermaid
 flowchart LR
-	subgraph DM7["DM7 (Clock Master)"]
-		DM7_TX["TX: 23+ channels<br/>(Direct outs to Ableton)"]
-		DM7_RX["RX: 25+ channels<br/>(Processed returns from Ableton)"]
+	subgraph DM7["DM7"]
+		DM7_TX["Outboard plugin outputs<br/>24 current channels"]
+		DM7_RX["Outboard plugin inputs / returns<br/>27 active subscriptions in export"]
 	end
 
-	subgraph ABL["Ableton DVS"]
-		ABL_RX["RX 1-24: Raw inputs<br/>Drums, Keys, Instruments,<br/>Vocals, Speech, Ambient, Click"]
-		ABL_TX["TX 1-25: Processed returns<br/>+ FX sends"]
+	subgraph ABL["MG-AVL-Ableton"]
+		ABL_RX["DVS RX<br/>24 saved external-port labels"]
+		ABL_PLUGIN["Ableton + Waves processing"]
+		ABL_TX["DVS TX<br/>Monitoring returns"]
 	end
 
-	DM7_TX -->|"24 channels<br/>Direct outs + custom routes"| ABL_RX
-	ABL_TX -->|"25 channels<br/>Processed + FX + Broadcast"| DM7_RX
-```
-
-## Full Network Topology (To Be Completed)
-
-> This diagram will be expanded when the full Dante Controller export (with all 20+ devices and subscriptions) is provided.
-
-```mermaid
-flowchart TD
-	DM7["Y001-Yamaha-DM7-c9a984<br/>★ Clock Master"] --- SW1["Primary Switch"]
-	ABL["MGC-LC-L-AVL-001<br/>Ableton DVS"] --- SW1
-
-	SW1 --- D3["Device 3"]
-	SW1 --- D4["Device 4"]
-	SW1 --- D5["Device 5"]
-	SW1 --- DN["... (20+ devices)"]
-
-	style DM7 fill:#4dabf7,color:#fff
-	style ABL fill:#69db7c,color:#fff
+	DM7_TX -->|"Dante, 5 ms"| ABL_RX
+	ABL_RX --> ABL_PLUGIN
+	ABL_PLUGIN --> ABL_TX
+	ABL_TX -->|"Dante, 5 ms"| DM7_RX
 ```
 
 ## Notes
 
-- DM7 is the preferred clock master for the entire network
-- All devices operate at 48 kHz
-- Default Dante latency: 4 ms per network hop
-- Full topology will be documented once complete preset export is available
+- The DM7 is the preferred Dante clock master at 48 kHz.
+- The BLU-100 is shown as an analog continuation, not a Dante endpoint.
+- Ableton receives the current 24-channel feed from DM7 Outboard plugin outputs, not directly from the Rio stage boxes.
+- The 27 MG-AVL-Ableton→DM7 return routes are confirmed by the 2026-05-24 Dante export.
+- The exact per-channel DM7 Outboard source/destination mapping is pending a current console/Dante export.

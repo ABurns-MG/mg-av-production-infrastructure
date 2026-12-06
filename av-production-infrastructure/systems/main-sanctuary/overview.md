@@ -19,7 +19,7 @@ Primary worship space with live IMAG and broadcast (livestream) feed. This is th
 DM7 Broadcast Bus → Dante → Ableton (processing) → Dante → DM7 → SE-3200 → Stream
 ```
 
-Total latency: ≈200 ms (dominated by 181 ms plugin chain in Ableton)
+Current calculated latency: ≈203 ms with 5 ms Dante hops (dominated by 181 ms plugin chain in Ableton)
 
 ### Video Path
 
@@ -38,7 +38,7 @@ Audio is slower than video by ≈45 ms. SE-3200 audio delay set to **46 ms** to 
 | Device | Role | IP (Primary) | Notes |
 |--------|------|-------------|-------|
 | Yamaha DM7 | FOH + Broadcast mixing | 192.168.10.138 | 144 ch, Dante clock master |
-| Ableton Live (Broadcast PC) | Broadcast audio processing | 192.168.10.10 | 181 ms plugin chain |
+| MG-AVL-Ableton (Mac Mini) | Ableton Live / Waves processing | 192.168.10.10 | 32 GB system; 181 ms measured plugin chain |
 | Datavideo SE-3200 | Video switcher + stream output | 192.168.0.101 | 46 ms audio delay applied |
 | Panasonic AW-RP150 | PTZ camera controller | 192.168.0.9 | Controls 4 cameras via VISCA/IP |
 | Obsidian Onyx NX4 | Lighting console | 10.0.250.49 | DMX-512, 20+ fixture types |
@@ -48,7 +48,7 @@ Audio is slower than video by ≈45 ms. SE-3200 audio delay set to **46 ms** to 
 | NovaStar | LED wall processor | 10.0.250.26 | IMAG display processing |
 | ATEM 2M/E | LED wall super source | 10.0.250.87 | Blackmagic compositing |
 | BCast-Audio (AVIO) | Broadcast DA converter | DHCP | Dante → analog → SE-3200 |
-| BSS London | Zone DSP | 10.0.250.98 | Zone routing (lobby/overflow) |
+| BSS Soundweb London BLU-100 | Main PA + choir DSP | 10.0.250.98 | Analog crossover, EQ, dynamics, delay, and limiting |
 | Crown CDi 1000 | Foyer amplifier | — | 70V distributed |
 | Biamp Tesira | Hallway DSP | — | Zone routing from SDI de-embed |
 | Blackmagic 40×40 | SDI distribution | — | Program to hallways/rooms |
@@ -57,7 +57,7 @@ Audio is slower than video by ≈45 ms. SE-3200 audio delay set to **46 ms** to 
 
 | Path | Latency | Notes |
 |------|---------|-------|
-| Broadcast audio chain | ≈200 ms | DM7 → Dante → Ableton → Dante → DM7 → SE-3200 |
+| Broadcast audio chain | ≈203 ms current calculation | DM7 → Dante (5 ms) → Ableton → Dante (5 ms) → DM7 → SE-3200 |
 | Video pipeline | ≈150–160 ms | Camera → SE-3200 PGM |
 | SE-3200 audio delay | 46 ms | Compensates audio-slower-than-video |
 | Net sync error | <5 ms | Within acceptable range |

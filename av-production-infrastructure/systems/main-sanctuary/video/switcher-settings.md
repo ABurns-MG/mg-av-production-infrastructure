@@ -35,7 +35,7 @@
 | Audio Delay | **46 ms** | Compensates for audio-slower-than-video condition |
 | Acceptable range | 42–50 ms | Fine-tune based on transient test |
 
-This delay exists because the broadcast audio chain (~200 ms total) is slower than the video pipeline (~150–160 ms). The SE-3200 holds audio by 46 ms so it aligns with video at the PGM output.
+This delay exists because the broadcast audio chain (~203 ms in the current 5 ms Dante model) is slower than the video pipeline (~150–160 ms). The SE-3200 delay of 46 ms is the last measured setting; revalidate it onsite before changing the delay.
 
 **⚠️ If plugin chain changes in Ableton, this value must be re-measured.** See [Broadcast Sync](../broadcast/sync.md).
 

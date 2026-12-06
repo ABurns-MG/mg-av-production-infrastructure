@@ -1,7 +1,7 @@
 # Main Sanctuary – Output Zones & Signal Flow
 
 > **Source:** DM7 Editor AppData + Dante Controller export + user clarifications  
-> **Last Updated:** 2026-05-24
+> **Last Updated:** 2026-12-05
 
 ---
 
@@ -14,13 +14,12 @@
 ├─────────────────────────────────────────────────────────────────────┤
 │                                                                     │
 │  OUTPUTS:                                                           │
-│  ├── ST A L/R ──────── Rio3224 RX 1-2 ──── FOH PA (House)         │
-│  ├── Mon A/B ──────── Rio3224 RX 3-4 ──── Stage Wedges            │
+│  ├── ST A L/R ─── Rio3224 RX 1-2 ─── BLU-100 ── JBL Arrays/Subs    │
+│  ├── Mon A/B ──── Rio3224 RX 3-4 ─── BLU-100 ── Alto TX410 Choir   │
 │  ├── BROADCST L/R ──── BCast-Audio AVIO ── SE-3200 (+46ms) ── LSS │
 │  ├── FOYER ─────────── Omni XLR Out ───── Crown CDi 1000 (70V)    │
 │  ├── SptfyOnl L/R ──── (patches to Foyer/BCast in preservice)     │
-│  ├── STAGEMON ──────── Rio3224 RX ──────── Stage monitors          │
-│  ├── Mon A/B Stage ─── Rio3224 RX 3-4 ──── Stage monitor wedges   │
+│  ├── STAGEMON Matrix ─ Meyer stage speakers (path/model pending)   │
 │  ├── REFMONL/R ─────── (Reference monitors at FOH position)       │
 │  ├── ProP SPK ──────── (ProPresenter confidence speaker)           │
 │  ├── IEM System ────── KLANG-IEM ──────── 12× AVIO-DAO2 ── IEMs  │
@@ -40,14 +39,18 @@
 | **DM7 Channel** | 160–161 (Purple) |
 | **Dante TX** | DM7 TX 135 (ST A L), TX 136 (ST A R) |
 | **Dante RX** | Rio3224 RX 1, RX 2 |
-| **Physical Output** | Rio3224-D2 analog outputs 1–2 → Main PA amplifiers |
+| **Physical Output** | Rio3224-D2 analog outputs 1–2 → BSS London BLU-100 Analog Input Card A |
+| **BLU-100 Processing** | Main L/R → -6 dB trims → Left/Right arrays; summed L+R → Center array and Subs |
+| **Speakers** | JBL VRX932LAP triple-hung L/C/R arrays; 2× JBL VRX918SP flown behind center |
 | **Signal** | Full FOH mix — all sources summed via channel faders |
+
+> **Correction:** This supersedes the prior simplified path that showed Rio3224 analog outputs 1–2 going directly to the Main PA amplifiers. The confirmed path includes the BSS London BLU-100 between the Rio3224 and the JBL powered loudspeakers. See [BLU-100 Processing](blu100-processing.md) for the complete filter, EQ, dynamics, delay, and limiter settings.
 
 ---
 
 ## Zone 2: Stage Monitors
 
-### Monitor A & B (Wedges)
+### Choir Monitor A & B
 
 | Parameter | Value |
 |-----------|-------|
@@ -55,8 +58,12 @@
 | **DM7 Channel** | 156 (Mon A), 157 (Mon B) — Orange |
 | **Dante TX** | DM7 TX 143 (Mon A Stage), TX 144 (Mon B Stage) |
 | **Dante RX** | Rio3224 RX 3, RX 4 |
-| **Physical Output** | Rio3224-D2 analog outputs 3–4 → Stage monitor wedges |
-| **Purpose** | For musicians without IEMs or as backup floor monitors |
+| **Physical Output** | Rio3224-D2 analog outputs 3–4 → BLU-100 Analog Input Card A, Mon. A / Mon. B |
+| **BLU-100 Output** | Analog Output Card E → Alto Professional TX410 powered monitors |
+| **Speakers** | 2× Alto TX410 (350 W, 10-inch); portable, identical units |
+| **Purpose** | Choir monitoring; speakers are plugged in only when the choir is singing |
+
+> **Correction:** This supersedes the prior description of outputs 3–4 feeding generic stage-monitor wedges. Mon A and Mon B are processed independently by the BLU-100 and drive portable Alto TX410 choir monitors. The complete chains are documented in [BLU-100 Processing](blu100-processing.md).
 
 ### STAGEMON Bus
 
@@ -64,8 +71,10 @@
 |-----------|-------|
 | **Console Bus** | STAGEMON (Mix bus) |
 | **DM7 Channel** | 152 — Orange |
-| **Physical Output** | Rio3224 RX → stage area |
+| **Physical Output** | Meyer Sound stage-speaker branch; downstream transport, amplifier, and speaker model pending onsite documentation |
 | **Purpose** | Separate stage monitor mix (potentially drum fill or side fill) |
+
+The DM7's Matrix bus `STAGEMON` feeds the Meyer Sound stage-speaker branch. The physical transport, amplifier, and speaker model remain unconfirmed; this branch is separate from BLU-100 Mon A / Mon B.
 
 ---
 
@@ -300,8 +309,8 @@ The DM7 Omni port handles both input and output:
 
 | Dante TX | DM7 Bus | Physical Destination | Zone |
 |----------|---------|---------------------|------|
-| 135–136 | ST A L/R | Rio3224 → FOH PA | House |
-| 143–144 | Mon A/B | Rio3224 → Stage wedges | Stage |
+| 135–136 | ST A L/R | Rio3224 analog 1–2 → BLU-100 → JBL VRX932LAP / VRX918SP | House |
+| 143–144 | Mon A/B | Rio3224 analog 3–4 → BLU-100 → 2× Alto TX410 | Stage / Choir |
 | 63–64 | BROADCST | BCast-Audio AVIO → SE-3200 | Broadcast/Hallways |
 | 1–30+ | Direct outs | AllenHth → ME-1 IEM | Backup IEM |
 | Various | Mix sends | KLANG-IEM → 12× AVIO | Primary IEM |
@@ -317,11 +326,14 @@ flowchart TD
 	DM7["DM7 Console"]
 
 	subgraph House["FOH House PA"]
-		STA["ST A L/R"] --> RIO_OUT["Rio3224 Out 1-2"] --> PA["Main PA"]
+		STA["ST A L/R"] --> RIO_OUT["Rio3224 Analog Out 1-2"] --> BLU_MAIN["BLU-100<br/>L/C/R Arrays + Subs"]
+		BLU_MAIN --> JBL["JBL VRX932LAP Arrays<br/>2× JBL VRX918SP"]
 	end
 
-	subgraph Stage["Stage Monitors"]
-		MONA["Mon A/B"] --> RIO_MON["Rio3224 Out 3-4"] --> WEDGE["Wedges"]
+	subgraph Stage["Choir Monitors"]
+		MONA["Mon A/B"] --> RIO_MON["Rio3224 Analog Out 3-4"] --> BLU_MON["BLU-100<br/>Mon A/B Chains"]
+		BLU_MON --> ALTO["2× Alto TX410<br/>Portable Choir Monitors"]
+		STAGEMON["STAGEMON Matrix"] --> MEYER["Meyer Sound Stage Speakers<br/>Physical path/model pending"]
 	end
 
 	subgraph IEM["In-Ear Monitors"]
@@ -345,6 +357,7 @@ flowchart TD
 
 	DM7 --> STA
 	DM7 --> MONA
+	DM7 --> STAGEMON
 	DM7 --> KLANG
 	DM7 --> AH
 	DM7 --> BCAST
@@ -356,6 +369,7 @@ flowchart TD
 ## Related Documents
 
 - [DM7 Channel Map](dm7-channel-map.md) — Full 144-channel list with sources
+- [BLU-100 Processing](blu100-processing.md) — Hardware layout, six-zone DSP parameters, and end-to-end diagram
 - [Dante Routing](dante-routing.md) — Network-level subscriptions
 - [Broadcast Sync](../broadcast/sync.md) — 46 ms delay compensation details
 - [Dante Full Topology](../../../diagrams/mermaid/dante-full-topology.md) — Network diagram

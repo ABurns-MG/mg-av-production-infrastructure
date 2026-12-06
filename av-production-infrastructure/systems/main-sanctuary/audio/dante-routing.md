@@ -1,7 +1,7 @@
 # Main Sanctuary – Complete Dante Routing
 
 > **Source:** `Dante-config-20260524.xml` — Full network export with all subscriptions  
-> **Date:** 2026-05-24  
+> **Date:** 2026-05-24; endpoint corrections added 2026-12-05
 > **Total Devices:** 25 | **Active Subscriptions:** 200+
 
 ---
@@ -302,11 +302,13 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 
 | RX Ch | Name | Source Device | Source Ch | Purpose |
 |-------|------|--------------|-----------|---------|
-| 1 | ST A L | DM7 | TX 135 - ST A L | **FOH Main L** |
-| 2 | ST A R | DM7 | TX 136 - ST A R | **FOH Main R** |
-| 3 | Mon A Stage | DM7 | TX 143 - Mon A Stage | Stage Monitor A |
-| 4 | Mon B Stage | DM7 | TX 144 - Mon B Stage | Stage Monitor B |
+| 1 | ST A L | DM7 | TX 135 - ST A L | Analog output 1 → BLU-100 Card A Main Left |
+| 2 | ST A R | DM7 | TX 136 - ST A R | Analog output 2 → BLU-100 Card A Main Right |
+| 3 | Mon A Stage | DM7 | TX 143 - Mon A Stage | Analog output 3 → BLU-100 Card A Mon. A → Alto TX410 |
+| 4 | Mon B Stage | DM7 | TX 144 - Mon B Stage | Analog output 4 → BLU-100 Card A Mon. B → Alto TX410 |
 | 16 | — | DM7 | TX 132 | (Spare output) |
+
+> **Evidence boundary:** The Dante XML confirms network subscriptions from the DM7 into Rio3224 RX 1–4. The analog XLR continuation into the BLU-100 is confirmed separately by the user; the Dante export cannot represent that analog connection.
 
 ---
 

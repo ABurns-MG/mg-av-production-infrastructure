@@ -251,12 +251,12 @@
 | 149 | FOYER | Orange | Crown CDi 1000 Ch A (70V) via Omni XLR | Foyer zone audio |
 | 150 | BROADCST | Orange | BCast-Audio AVIO → SE-3200 | Broadcast left |
 | 151 | BROADCST | Orange | BCast-Audio AVIO → SE-3200 | Broadcast right |
-| 152 | STAGEMON | Orange | Rio3224 RX (stage wedges) | Stage monitor bus |
+| 152 | STAGEMON | Orange | Meyer Sound stage-speaker branch; downstream path/model pending | Confirmed Matrix source for Meyer speakers; not a BLU-100 Mon A/B output |
 | 153 | ProP SPK | Orange | (TBD) | ProPresenter speaker feed |
 | 154 | SptfyOnl | Orange | Foyer + Broadcast (preservice mode) | Spotify-only left |
 | 155 | SptfyOnl | Orange | Foyer + Broadcast (preservice mode) | Spotify-only right |
-| 156 | Mon A | Orange | Rio3224 RX 3 → stage | Monitor A |
-| 157 | Mon B | Orange | Rio3224 RX 4 → stage | Monitor B |
+| 156 | Mon A | Orange | Rio3224 RX 3 → BLU-100 Card A → Card E → Alto TX410 | Choir Monitor A |
+| 157 | Mon B | Orange | Rio3224 RX 4 → BLU-100 Card A → Card E → Alto TX410 | Choir Monitor B |
 | 158 | REFMONL | Orange | (TBD) | Reference monitor left |
 | 159 | REFMONR | Orange | (TBD) | Reference monitor right |
 
@@ -266,8 +266,8 @@
 
 | Ch | Name | Color | Destination | Signal |
 |----|------|-------|-------------|--------|
-| 160 | ST A | Purple | Rio3224 RX 1 → FOH Main L | **Main house left** |
-| 161 | ST A | Purple | Rio3224 RX 2 → FOH Main R | **Main house right** |
+| 160 | ST A | Purple | Rio3224 RX 1 → BLU-100 Main Left → JBL array/sub network | **Main house left** |
+| 161 | ST A | Purple | Rio3224 RX 2 → BLU-100 Main Right → JBL array/sub network | **Main house right** |
 | 162 | ST B | Orange | (TBD) | Stereo B left |
 | 163 | ST B | Orange | (TBD) | Stereo B right |
 

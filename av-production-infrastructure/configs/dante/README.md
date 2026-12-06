@@ -119,11 +119,11 @@ Rio3224  Rio1608  KLANG   Shure   AVIO-DAO2s      Workstations
 
 | Destination | Device | Channels | Purpose |
 |-------------|--------|----------|---------|
-| FOH Speakers | Rio3224 RX 1-2 | ST A L/R (TX 135-136) | Main PA |
-| Stage Monitors | Rio3224 RX 3-4 | Mon A/B Stage (TX 143-144) | Wedges |
+| Main PA | Rio3224 RX 1-2 | ST A L/R (TX 135-136) | Analog XLR 1-2 → BLU-100 → JBL VRX932LAP / VRX918SP |
+| Choir Monitors | Rio3224 RX 3-4 | Mon A/B Stage (TX 143-144) | Analog XLR 3-4 → BLU-100 → 2× Alto TX410 |
 | IEM Processing | KLANG-IEM | 49+ channels | Personal monitor mixes |
 | Broadcast Output | BCast-Audio AVIO | 2 ch (TX 63-64) | Post-processed broadcast to SE-3200 |
-| Ableton Processing | MG-AVL-Ableton | Via KLANG routing | Channels for processing |
+| Ableton Processing | MG-AVL-Ableton | 24 DM7 Outboard plugin sends; 27 active return subscriptions confirmed | Exact per-channel DM7 Outboard mapping pending console export |
 | Allen & Heath | AllenHth-2182fc | 40 channels | Secondary console/recording |
 
 ---

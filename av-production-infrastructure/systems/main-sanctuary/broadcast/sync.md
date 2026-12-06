@@ -16,12 +16,12 @@ Document audio/video synchronization for the broadcast (livestream) output from 
 
 | Component | Latency (ms) | Method | Notes |
 |-----------|-------------|--------|-------|
-| Dante send (DM7 → Broadcast PC) | 4 | Dante specs | Network traversal |
+| Dante send (DM7 → MG-AVL-Ableton) | 5 | Current export + user confirmation | Current deployed setting |
 | Ableton overall latency (I/O + buffers) | 10.7 | Ableton status bar | Includes I/O and safety buffers |
 | Ableton plugin chain | 181 | Ableton track delay display | Lookahead limiters, linear-phase EQ |
-| Dante return (Broadcast PC → DM7) | 4 | Dante specs | Network traversal |
+| Dante return (MG-AVL-Ableton → DM7) | 5 | Current export + user confirmation | Current deployed setting |
 | DM7 internal processing | ~1 | Yamaha specs | Console throughput |
-| **Total audio pipeline** | **≈200 ms** | Calculated | Sum of above |
+| **Total audio pipeline** | **≈203 ms** | Calculated | Current 5 ms Dante model |
 | Video pipeline (Camera → SE-3200 PGM) | 150–160 | Estimated | Includes camera + switcher processing |
 | **Audio-video difference** | **≈40–50 ms** | Calculated | Audio arrives later |
 
@@ -36,9 +36,9 @@ Document audio/video synchronization for the broadcast (livestream) output from 
 
 ### Cross-validation
 
-- Calculated model: audio − video ≈ 200 − 155 = **45 ms**
+- Current calculated model: audio − video ≈ 203 − 155 = **48 ms**
 - Empirical test: **46 ms**
-- ✅ Both methods independently agree
+- The historical 2025 empirical result remains useful, but the current 5 ms model is approximately 2 ms higher and requires an onsite recheck.
 
 ## Active Compensation Setting
 
@@ -50,7 +50,7 @@ Document audio/video synchronization for the broadcast (livestream) output from 
 
 ## Sync Method
 
-The SE-3200's built-in audio delay holds the audio output to align with the video processing pipeline. Since audio arrives ~200 ms after source and video arrives ~155 ms after source, the switcher delays audio by only 46 ms (not the full pipeline difference) to achieve sync at output.
+The SE-3200's built-in audio delay holds the audio output to align with the video processing pipeline. The last onsite test established 46 ms; the current 5 ms Dante model calculates ≈203 ms, so the compensation value should be revalidated rather than changed from documentation alone.
 
 ## Fine-Tuning Procedure
 
@@ -88,13 +88,14 @@ Any of these changes require re-measuring and potentially adjusting the 46 ms va
 
 ```
 DM7 Broadcast Bus
-    → Dante (4 ms)
-        → Ableton Live (Broadcast PC)
+    → Dante (5 ms current)
+        → MG-AVL-Ableton (Ableton Live)
             → I/O + Buffers (10.7 ms)
             → Plugin Chain (181 ms)
-        → Dante Return (4 ms)
+        → Dante Return (5 ms current)
     → DM7 (~1 ms)
-        → SE-3200 Audio Input
+        → BROADCST matrix → DM7 TX 63-64
+        → BCast-Audio AVIO, analog XLR → SE-3200 Audio Input
             → Audio Delay (46 ms applied)
             → PGM Output (synced with video)
 ```
@@ -102,3 +103,7 @@ DM7 Broadcast Bus
 ## Last Verified
 
 2025-01-15
+
+## Open Validation Item
+
+The 2026-05-24 Dante export and user confirmation establish 5 ms as the current setting. Re-measure the complete audio/video path onsite and record whether the SE-3200 delay remains 46 ms under the current configuration before updating the compensation baseline.

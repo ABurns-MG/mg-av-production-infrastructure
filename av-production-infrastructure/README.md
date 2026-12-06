@@ -134,7 +134,7 @@ Full details: [UniFi Network](configs/network/unifi-network.md) | [AVL Clients](
 ### DSP & Distribution
 | Device | IP | Role |
 |--------|-----|------|
-| BSS London DSP | 10.0.250.98 | Zone processing |
+| BSS Soundweb London BLU-100 | 10.0.250.98 | Main Sanctuary PA and choir processing |
 | DLive C3500 | 192.168.10.5 / 10.0.250.8 | Allen & Heath console (dual NIC) |
 | Blackmagic Cloud Store | 10.10.20.7 | 20TB media storage |
 

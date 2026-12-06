@@ -60,7 +60,7 @@ Control and management network for AVL devices (non-audio traffic).
 | **NovaStar LED Wall Processor** | 10.0.250.26 | 54:b5:6c:0c:1f:b1 | NovaStar | LED wall processing unit |
 | **LED WALL ATEM 2M/E** | 10.0.250.87 | 7c:2e:0d:a8:5d:a8 | Blackmagic | Super source to LED wall |
 | **MVX LED Wall Controller** | 10.0.250.172 | 18:30:24:00:74:17 | — | LED wall video controller |
-| **London DSP Processor** | 10.0.250.98 | 00:0f:d4:03:7c:28 | Soundcraft | BSS London (zone DSP) |
+| **BSS London BLU-100** | 10.0.250.98 | 00:0f:d4:03:7c:28 | Soundcraft | BSS Soundweb London BLU-100; Main Sanctuary PA and choir DSP |
 | **Allen & Heath IP8 Remote** | 10.0.250.9 | 00:04:c4:05:e5:f0 | Audiotonix | At mixing console; PoE+ only |
 | **Allen & Heath Mix Rack** | 10.0.250.7 | 00:04:c4:06:34:9d | Audiotonix | DLive mix rack |
 | **DLive C3500 Surface** | 10.0.250.8 | 00:04:c4:09:0f:68 | Audiotonix | ⚠️ **Relocated to MercyGate League City** — saved fixed address only |

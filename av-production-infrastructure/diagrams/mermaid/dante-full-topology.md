@@ -47,6 +47,10 @@ flowchart TD
 	subgraph Outputs["Audio Outputs"]
 		BCAST["BCast-Audio<br/>AVIO-DAO2 → SE-3200"]
 		AH["AllenHth-2182fc<br/>192.168.10.22<br/>Allen & Heath (Recorder)"]
+		BLU["BSS Soundweb London BLU-100<br/>Analog processing<br/>10.0.250.98"]
+		JBL["JBL VRX932LAP L/C/R<br/>+ 2× VRX918SP"]
+		ALTO["2× Alto TX410<br/>Choir monitors"]
+		MEYER["Meyer Sound Stage Speakers<br/>STAGEMON source<br/>Physical path pending"]
 	end
 
 	%% Stage inputs to DM7 and KLANG
@@ -68,8 +72,16 @@ flowchart TD
 	DM7 -->|"40 Direct Outs"| AH
 	DM7 -->|"49+ Channels"| KLANG
 
+	%% Rio analog continuation to BLU-100
+	RIO32 -->|"Analog XLR outputs 1-2<br/>Main L/R"| BLU
+	RIO32 -->|"Analog XLR outputs 3-4<br/>Choir Mon A/B"| BLU
+	BLU -->|"Analog outputs Card D"| JBL
+	BLU -->|"Analog outputs Card E"| ALTO
+	DM7 -->|"STAGEMON Matrix"| MEYER
+
 	%% Processing loop
-	DM7 <-->|"27+ Processed Returns"| ABL
+	DM7 -->|"24 Outboard plugin sends<br/>Current topology confirmed"| ABL
+	ABL -->|"Monitoring returns to Outboard inputs<br/>27 active subscriptions in export"| DM7
 
 	%% Playback to DM7
 	JD -->|"30ch Stems"| DM7

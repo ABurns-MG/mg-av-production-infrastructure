@@ -97,6 +97,16 @@
 
 > **Note:** Processed returns from Ableton use default/flat console processing since the heavy lifting (EQ, compression, saturation, FX) is done in Ableton's plugin chain.
 
+### Ableton / Waves Template Evidence
+
+Read-only inspection of both supplied 2026 Ableton templates found the same 7 GroupTracks, 42 AudioTracks, 2 ReturnTracks, plugin order, preset labels, external-port labels, and recoverable bypass states. Key saved Waves chains include:
+
+- FL1–FL7 and JD Vox: Waves Tune Real-Time — `Tight Correction C Major` → StudioVerse Audio Effects — `MercyGate Church Female Vox`
+- VOX Harmonics: Waves Harmony — `Stereo Double Tracking`
+- Broadcast Master: Abbey Road TG Mastering Chain — `MG Abbey Mastering Default` → L4 Ultramaximizer — `Smooth Impact` → WLM — `YouTube`
+
+The two files differ only in generated VST3 preset IDs and three relative preset-path strings. User clarification identifies `MG Default 2026.als` as the live configuration and `MG 2026 Default Template.als` as the reusable template; the saved processing is functionally equivalent. See [Ableton Template Analysis](ableton-template-analysis.md) for the complete track/device inventory, saved off states, port labels, and verification limits.
+
 ### FX Returns (Ch 115–124)
 
 | Ch | Name | EQ | Gate | Compressor | Notes |
@@ -157,3 +167,5 @@ Extracted from Setup file — these are the quick-access mix send views:
 - [DM7 Channel Map](dm7-channel-map.md) — Full channel inventory
 - [Output Zones](output-zones.md) — Physical output destinations
 - [Dante Routing](dante-routing.md) — Network subscriptions
+- [Ableton Template Analysis](ableton-template-analysis.md) — Saved track, plugin, preset, and port inventory
+- [BLU-100 Processing](blu100-processing.md) — House and choir analog DSP
