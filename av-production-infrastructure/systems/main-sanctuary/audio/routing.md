@@ -76,7 +76,7 @@ DM7 selected channels / pre-broadcast L-R
         → analog XLR → SE-3200 Audio Input
 ```
 
-**Current calculated insert latency:** ≈203 ms with the confirmed 5 ms Dante setting; see [Audio Latency](latency.md)
+**Current calculated insert latency:** ≈203 ms using the represented DM7 path's export/user-confirmed 5 ms Dante setting, historical Ableton runtime readings, and an estimated DM7 component; see [Audio Latency](latency.md)
 
 ## Clock Source
 

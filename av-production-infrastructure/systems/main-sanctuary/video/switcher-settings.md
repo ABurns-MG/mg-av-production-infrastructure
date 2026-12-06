@@ -32,10 +32,10 @@
 
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| Audio Delay | **46 ms** | Compensates for audio-slower-than-video condition |
-| Acceptable range | 42–50 ms | Fine-tune based on transient test |
+| Audio Delay | **46 ms** | Last measured 2025-01-15 setting; current revalidation pending |
+| Historical fine-tuning range | 42–50 ms | Use only as historical test context; verify with a fresh transient test |
 
-This delay exists because the broadcast audio chain (~203 ms in the current 5 ms Dante model) is slower than the video pipeline (~150–160 ms). The SE-3200 delay of 46 ms is the last measured setting; revalidate it onsite before changing the delay.
+The approximately 203 ms audio path is calculated from configured DM7-path Dante values, historical Ableton runtime readings, and an estimated DM7 component. The approximately 150–160 ms video path is estimated. The 46 ms delay is the last empirical setting from 2025-01-15; revalidate onsite before changing it.
 
 **⚠️ If plugin chain changes in Ableton, this value must be re-measured.** See [Broadcast Sync](../broadcast/sync.md).
 
@@ -43,7 +43,7 @@ This delay exists because the broadcast audio chain (~203 ms in the current 5 ms
 
 | Measurement | Value | Method | Date |
 |-------------|-------|--------|------|
-| Camera → PGM output | 150–160 ms (estimated) | Calculated | 2025-01-15 |
+| Camera → PGM output | 150–160 ms | Estimated from repository model; not directly remeasured | 2025-01-15 model basis |
 
 ## Related Documents
 

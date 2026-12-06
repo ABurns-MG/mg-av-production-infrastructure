@@ -15,20 +15,20 @@ Document the audio feed path from the DM7 console through Ableton processing to 
 ```
 DM7 pre-broadcast sends (TX 61-62, repo-documented)
     │
-    ├─ Dante send ──────────────────── [5 ms current]
+    ├─ Dante send ──────────────────── [5 ms configured DM7 path value]
     │       │
     │       ▼
     │   MG-AVL-Ableton (Ableton Live)
     │       │
-    │       ├─ I/O + Buffers ────────── [10.7 ms]
-    │       ├─ Plugin Chain ─────────── [181 ms]
+    │       ├─ I/O + Buffers ────────── [10.7 ms historical measurement]
+    │       ├─ Plugin Chain ─────────── [181 ms historical measurement]
     │       │   (Lookahead limiters, linear-phase EQ)
     │       │
     │       ▼
-    ├─ Ableton TX 47-48 → DM7 RX 81-82 [5 ms current]
+    ├─ Ableton TX 47-48 → DM7 RX 81-82 [5 ms configured DM7 path value]
     │       │
     │       ▼
-    │   DM7 Return Channel ──────────── [~1 ms]
+    │   DM7 Return Channel ──────────── [~1 ms specification-derived estimate]
     │       │
     │       ▼
     └─ BROADCST matrix → DM7 TX 63-64
@@ -36,7 +36,7 @@ DM7 pre-broadcast sends (TX 61-62, repo-documented)
             ▼
         SE-3200 Audio Input
             │
-            ├─ Audio Delay ──────────── [46 ms applied]
+            ├─ Audio Delay ──────────── [46 ms last measured 2025-01-15]
             │
             ▼
         PGM Output (synced with video)
@@ -44,13 +44,13 @@ DM7 pre-broadcast sends (TX 61-62, repo-documented)
 
 ## Routing Table
 
-| Segment | Source | Destination | Connection | Latency |
-|---------|--------|-------------|------------|---------|
-| 1 | DM7 pre-broadcast sends TX 61-62 | MG-AVL-Ableton | Dante | 5 ms current |
-| 2 | Ableton input | Plugin chain | Ableton internal | 10.7 ms |
-| 3 | Plugin chain | Ableton output | Ableton internal | 181 ms |
-| 4 | MG-AVL-Ableton TX 47-48 | DM7 RX 81-82 | Dante | 5 ms current |
-| 5 | DM7 BROADCST bus TX 63-64 | SE-3200 | BCast-Audio AVIO, analog XLR | ~1 ms |
+| Segment | Source | Destination | Connection | Latency and provenance |
+|---------|--------|-------------|------------|------------------------|
+| 1 | DM7 pre-broadcast sends TX 61-62 | MG-AVL-Ableton | Dante | 5 ms configured DM7 path value, export/user confirmed |
+| 2 | Ableton input | Plugin chain | Ableton internal | 10.7 ms historical runtime measurement (2025-01-15) |
+| 3 | Plugin chain | Ableton output | Ableton internal | 181 ms historical runtime measurement (2025-01-15) |
+| 4 | MG-AVL-Ableton TX 47-48 | DM7 RX 81-82 | Dante | 5 ms configured DM7 path value, export/user confirmed |
+| 5 | DM7 BROADCST bus TX 63-64 | SE-3200 | BCast-Audio AVIO, analog XLR | ~1 ms specification-derived estimate |
 | **Total** | | | | **≈203 ms calculated** |
 
 ## Processing (Ableton Plugin Chain)
@@ -66,7 +66,7 @@ The broadcast audio is processed through Ableton Live with the following chain:
 
 The `.als` files name this track **Broadcast Master**, with saved external input/output labels `47/48 Broadcast Audio` and `47/48 BCast Processed`. The static files do not prove the live Dante subscription from DM7 TX 61-62, so that receive-side mapping remains pending a live DVS/Dante check. The Ableton TX 47-48 → DM7 RX 81-82 return subscription is confirmed by the 2026-05-24 Dante export.
 
-> **Historical context:** The 2025 measurement model used 4 ms per Dante hop and calculated ≈200 ms. Current Dante unicast latency is 5 ms, producing a ≈203 ms model when the other measured components are unchanged. The SE-3200's 46 ms delay remains the last measured setting and must be revalidated onsite after any full-path retest.
+> **Provenance:** The 2025 historical model used 4 ms Dante values and calculated ≈200 ms. The represented DM7 path is now configured at 5 ms in `Dante-config-20260524.xml` and confirmed by the user, producing a ≈203 ms calculation when the historical 10.7 ms/181 ms readings and estimated ~1 ms DM7 component are retained. The 46 ms SE-3200 delay remains the last empirical setting and requires onsite revalidation.
 
 **⚠️ Critical:** Any change to this plugin chain directly affects broadcast sync. See [Broadcast Sync](sync.md) for re-measurement procedure.
 
@@ -80,9 +80,9 @@ The `.als` files name this track **Broadcast Master**, with saved external input
 
 - **Current calculated path latency:** ≈203 ms
 - **Historical 2025 model:** ≈200 ms with 4 ms Dante hops
-- **Dominant contributor:** Ableton plugin chain (181 ms = 90% of total)
-- **Sync regime:** Audio slower than video
-- **Compensation:** SE-3200 audio delay set to 46 ms
+- **Dominant contributor:** Historical 181 ms Ableton plugin reading
+- **Sync regime:** Audio was slower than video in the 2025 empirical test
+- **Last measured compensation:** SE-3200 audio delay at 46 ms
 
 ## Related Documents
 

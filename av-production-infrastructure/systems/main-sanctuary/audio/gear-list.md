@@ -39,7 +39,7 @@
 
 | Item | Model | Location | IP | Role |
 |------|-------|----------|-----|------|
-| Broadcast Processing | Mac Mini, 32 GB (Ableton Live + Waves) | FOH booth | 192.168.10.10 | Outboard vocal/instrument processing and broadcast path (181 ms measured plugin chain) |
+| Broadcast Processing | Mac Mini, 32 GB (Ableton Live + Waves) | FOH booth | 192.168.10.10 | Outboard vocal/instrument processing and broadcast path (181 ms historical runtime reading) |
 | ProPresenter Audio | Mac Mini | FOH booth | 192.168.10.79 | Presentation audio (2ch) |
 | Resolume Audio | Mac Studio | FOH booth | DHCP | Video playback audio (2ch) |
 | Multitrack Playback | MacBook Pro (JD) | Stage / FOH | — | 30ch stems (worship leader) |

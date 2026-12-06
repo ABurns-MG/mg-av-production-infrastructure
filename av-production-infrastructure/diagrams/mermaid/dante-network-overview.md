@@ -1,7 +1,7 @@
 # Dante Network Topology – Main Sanctuary
 
 > **Current source:** `Dante-config-20260524.xml` + user-confirmed Outboard insert topology
-> **Current Dante unicast latency:** 5 ms
+> **Represented DM7 path unicast setting:** 5 ms, from `Dante-config-20260524.xml` and user confirmation; not a network-wide measured default
 
 ## Device Topology
 
@@ -71,10 +71,10 @@ flowchart LR
 		ABL_TX["DVS TX<br/>Monitoring returns"]
 	end
 
-	DM7_TX -->|"Dante, 5 ms"| ABL_RX
+	DM7_TX -->|"Dante; configured DM7 path value 5 ms"| ABL_RX
 	ABL_RX --> ABL_PLUGIN
 	ABL_PLUGIN --> ABL_TX
-	ABL_TX -->|"Dante, 5 ms"| DM7_RX
+	ABL_TX -->|"Dante; configured DM7 path value 5 ms"| DM7_RX
 ```
 
 ## Notes
@@ -84,3 +84,4 @@ flowchart LR
 - Ableton receives the current 24-channel feed from DM7 Outboard plugin outputs, not directly from the Rio stage boxes.
 - The 27 MG-AVL-Ableton→DM7 return routes are confirmed by the 2026-05-24 Dante export.
 - The exact per-channel DM7 Outboard source/destination mapping is pending a current console/Dante export.
+- The 5 ms labels describe the DM7 unicast setting in the export; they are not per-hop measurements.

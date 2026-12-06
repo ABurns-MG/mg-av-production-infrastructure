@@ -17,15 +17,15 @@ flowchart LR
 		DM7_DOUT[Dante TX<br/>Direct Outs]
 	end
 
-	subgraph DANTE_NET["Dante Network (5 ms current)"]
-		D_SEND[Dante Send<br/>5 ms]
-		D_RETURN[Dante Return<br/>5 ms]
+	subgraph DANTE_NET["Dante: represented DM7 path"]
+		D_SEND["DM7 unicast setting<br/>5 ms — export/user confirmed"]
+		D_RETURN["DM7 unicast setting<br/>5 ms — export/user confirmed"]
 	end
 
 	subgraph ABLETON["MG-AVL-Ableton<br/>Ableton Live (DVS macOS)"]
 		ABL_RX[24 DM7 Outboard plugin sends<br/>Current topology confirmed]
-		ABL_PROC[Plugin Processing<br/>181 ms]
-		ABL_IO[I/O + Buffers<br/>10.7 ms]
+		ABL_PROC["Plugin Processing<br/>181 ms — measured 2025-01-15"]
+		ABL_IO["I/O + Buffers<br/>10.7 ms — measured 2025-01-15"]
 		ABL_TX[27 active TX returns<br/>Confirmed by Dante export]
 	end
 
@@ -36,12 +36,12 @@ flowchart LR
 
 	subgraph SE3200["Datavideo SE-3200"]
 		SE_AUD[Audio Input]
-		SE_DELAY[Audio Delay<br/>46 ms]
+		SE_DELAY["Audio Delay<br/>46 ms — measured/last verified 2025-01-15"]
 		SE_PGM[PGM Output<br/>SYNCED]
 	end
 
-	subgraph VIDEO_PATH["Video Pipeline (150-160 ms)"]
-		CAM[Cameras] --> SE_VID[SE-3200 Video Processing]
+	subgraph VIDEO_PATH["Video Pipeline (estimated 150-160 ms)"]
+		CAM[Cameras] --> SE_VID["SE-3200 Video Processing<br/>Estimated, not directly remeasured"]
 		SE_VID --> SE_PGM
 	end
 
@@ -69,18 +69,18 @@ flowchart LR
 ```mermaid
 flowchart TD
 	subgraph AUDIO["Audio Path (≈203 ms calculated)"]
-		A1["DM7 → Dante Send<br/>5 ms"] --> A2["Ableton I/O + Buffers<br/>10.7 ms"]
-		A2 --> A3["Ableton Plugin Chain<br/>181 ms ⚠️ DOMINANT"]
-		A3 --> A4["Dante Return<br/>5 ms"]
-		A4 --> A5["DM7 Processing<br/>~1 ms"]
+		A1["DM7 path Dante setting<br/>5 ms — file/user confirmed"] --> A2["Ableton I/O + Buffers<br/>10.7 ms — measured 2025-01-15"]
+		A2 --> A3["Ableton Plugin Chain<br/>181 ms — measured 2025-01-15"]
+		A3 --> A4["DM7 path Dante setting<br/>5 ms — file/user confirmed"]
+		A4 --> A5["DM7 Processing<br/>~1 ms — specification-derived"]
 	end
 
-	subgraph VIDEO["Video Path (≈155 ms total)"]
-		V1["Camera Capture"] --> V2["SE-3200 Processing<br/>≈150-160 ms"]
+	subgraph VIDEO["Video Path (150-160 ms estimated)"]
+		V1["Camera Capture<br/>Estimated component"] --> V2["SE-3200 Processing<br/>Total estimate, not remeasured"]
 	end
 
 	subgraph SYNC["Sync Compensation"]
-		A5 --> COMP["SE-3200 Audio Delay<br/>46 ms"]
+		A5 --> COMP["SE-3200 Audio Delay<br/>46 ms — measured/last verified 2025-01-15"]
 		V2 --> PGM["PGM Output"]
 		COMP --> PGM
 	end
@@ -103,7 +103,7 @@ flowchart LR
 		RX_U[Utility: Click<br/>Ch 8]
 	end
 
-	subgraph PROC["Processing (181 ms)"]
+	subgraph PROC["Processing (181 ms measured 2025-01-15)"]
 		P[Lookahead Limiters<br/>Linear-Phase EQ<br/>FX Processing]
 	end
 
@@ -157,6 +157,7 @@ flowchart TD
 ## Notes
 
 - Render these diagrams on GitHub (native Mermaid support) or with any Mermaid-compatible viewer
-- The broadcast audio path is the longest-latency audio chain due to the 181 ms plugin processing
-- All timing values are measured, not estimated (see [Broadcast Sync](../../systems/main-sanctuary/broadcast/sync.md))
-- Current Dante unicast latency is 5 ms, confirmed by the Dante export and user. Older 4 ms statements are historical and no longer represent the deployed setting.
+- The historical 2025 Ableton readings are 10.7 ms I/O/buffer latency and 181 ms plugin delay; these are runtime measurements, not current revalidation.
+- The 5 ms Dante values are the configured DM7 unicast setting confirmed by `Dante-config-20260524.xml` and the user. They are not a network-wide measured default.
+- The approximately 203 ms audio total is calculated from 5 + 10.7 + 181 + 5 + ~1 ms; the 46 ms SE-3200 value is the 2025-01-15 empirical result and remains pending onsite revalidation.
+- The 150–160 ms video path is estimated, not measured in the available evidence. See [Broadcast Sync](../../systems/main-sanctuary/broadcast/sync.md) for provenance and the remeasurement procedure.

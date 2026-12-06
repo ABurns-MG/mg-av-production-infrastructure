@@ -19,7 +19,7 @@ Primary worship space with live IMAG and broadcast (livestream) feed. This is th
 DM7 Broadcast Bus → Dante → Ableton (processing) → Dante → DM7 → SE-3200 → Stream
 ```
 
-Current calculated latency: ≈203 ms with 5 ms Dante hops (dominated by 181 ms plugin chain in Ableton)
+Current calculated audio latency: ≈203 ms using the DM7 path's configured 5 ms Dante values, historical 10.7 ms/181 ms Ableton runtime readings, and an estimated ~1 ms DM7 component. This is not a newly measured end-to-end result.
 
 ### Video Path
 
@@ -27,18 +27,18 @@ Current calculated latency: ≈203 ms with 5 ms Dante hops (dominated by 181 ms 
 Cameras → SE-3200 → PGM Output → Encoder → Stream
 ```
 
-Total latency: ≈150–160 ms
+Estimated video latency: ≈150–160 ms
 
 ### Sync Compensation
 
-Audio is slower than video by ≈45 ms. SE-3200 audio delay set to **46 ms** to align.
+The 2025 empirical test established a 46 ms SE-3200 audio delay. A current mixed-provenance calculation yields approximately 43–53 ms audio-later, depending on the 150–160 ms video estimate, so onsite A/V revalidation remains open.
 
 ## Key Devices
 
 | Device | Role | IP (Primary) | Notes |
 |--------|------|-------------|-------|
 | Yamaha DM7 | FOH + Broadcast mixing | 192.168.10.138 | 144 ch, Dante clock master |
-| MG-AVL-Ableton (Mac Mini) | Ableton Live / Waves processing | 192.168.10.10 | 32 GB system; 181 ms measured plugin chain |
+| MG-AVL-Ableton (Mac Mini) | Ableton Live / Waves processing | 192.168.10.10 | 32 GB system; 181 ms historical runtime reading |
 | Datavideo SE-3200 | Video switcher + stream output | 192.168.0.101 | 46 ms audio delay applied |
 | Panasonic AW-RP150 | PTZ camera controller | 192.168.0.9 | Controls 4 cameras via VISCA/IP |
 | Obsidian Onyx NX4 | Lighting console | 10.0.250.49 | DMX-512, 20+ fixture types |
@@ -57,10 +57,10 @@ Audio is slower than video by ≈45 ms. SE-3200 audio delay set to **46 ms** to 
 
 | Path | Latency | Notes |
 |------|---------|-------|
-| Broadcast audio chain | ≈203 ms current calculation | DM7 → Dante (5 ms) → Ableton → Dante (5 ms) → DM7 → SE-3200 |
-| Video pipeline | ≈150–160 ms | Camera → SE-3200 PGM |
-| SE-3200 audio delay | 46 ms | Compensates audio-slower-than-video |
-| Net sync error | <5 ms | Within acceptable range |
+| Broadcast audio chain | ≈203 ms calculated | 5 ms configured DM7 Dante path values + historical Ableton readings + estimated DM7 value |
+| Video pipeline | ≈150–160 ms estimated | Camera → SE-3200 PGM; not a current direct measurement |
+| SE-3200 audio delay | 46 ms last measured | 2025-01-15 empirical setting; onsite revalidation pending |
+| Net sync error | <5 ms historically measured | 2025-01-15 cross-check; not a current remeasurement |
 
 ## Known Issues
 

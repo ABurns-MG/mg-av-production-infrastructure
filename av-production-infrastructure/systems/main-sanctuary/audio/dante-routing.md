@@ -428,7 +428,7 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 | 1 | CH1 - BCastL | Y001-Yamaha-DM7-c9a984 | 63 - Post BCast L | **Broadcast Left** |
 | 2 | CH2 - BCastR | Y001-Yamaha-DM7-c9a984 | 64 - Pose BCast R | **Broadcast Right** |
 
-> This is the final audio output to the Datavideo SE-3200 switcher for livestream. The 46 ms audio delay is applied in the SE-3200.
+> This is the final audio output to the Datavideo SE-3200 switcher for livestream. The 46 ms audio delay is the last empirically measured setting from 2025-01-15 and remains pending revalidation under the current configuration.
 
 ---
 

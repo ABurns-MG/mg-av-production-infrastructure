@@ -85,9 +85,9 @@ Analog input
 
 | Zone | Input / Source | Output | HPF | LPF | PEQ | Compressor | Gain | Delay | Limiter |
 |------|----------------|--------|-----|-----|-----|------------|------|-------|---------|
-| Left Array | Main Left, after -6 dB trim | Card D / Left Array | 90 Hz | 20 kHz (effectively off) | 7 bands: +4 dB @ 100 Hz; -7 dB @ 175 Hz; -5 dB @ 340 Hz; -3 dB @ 630 Hz; -3 dB @ 1.5 kHz; -2 dB @ 2.69 kHz; -3 dB @ 13 kHz | 3.01:1 ratio; 0 dB threshold | -2 dB | 0.255 ms | +10 dB threshold |
-| Center Array | Mains combiner (L+R) | Card D / Center Array | 90 Hz | 20 kHz (effectively off) | 7 bands: +4 dB @ 100 Hz; -7 dB @ 175 Hz; -5 dB @ 340 Hz; -3 dB @ 630 Hz; -3 dB @ 1.5 kHz; -2 dB @ 2.69 kHz; -3 dB @ 13 kHz | 3.01:1 ratio; 0 dB threshold | 0 dB | 0.255 ms | +10 dB threshold |
-| Right Array | Main Right, after -6 dB trim | Card D / Right Array | 90 Hz | 20 kHz (effectively off) | 7 bands: +4 dB @ 100 Hz; -7 dB @ 175 Hz; -5 dB @ 340 Hz; -3 dB @ 630 Hz; -3 dB @ 1.5 kHz; -2 dB @ 2.69 kHz; -3 dB @ 13 kHz | 3.01:1 ratio; 0 dB threshold | -2 dB | 0.255 ms | +10 dB threshold |
+| Left Array | Main Left, after -6 dB trim | Card D / Left Array | 90 Hz | 20 kHz (configured value; behavior unverified) | 7 bands: +4 dB @ 100 Hz; -7 dB @ 175 Hz; -5 dB @ 340 Hz; -3 dB @ 630 Hz; -3 dB @ 1.5 kHz; -2 dB @ 2.69 kHz; -3 dB @ 13 kHz | 3.01:1 ratio; 0 dB threshold | -2 dB | 0.255 ms | +10 dB threshold |
+| Center Array | Mains combiner (L+R) | Card D / Center Array | 90 Hz | 20 kHz (configured value; behavior unverified) | 7 bands: +4 dB @ 100 Hz; -7 dB @ 175 Hz; -5 dB @ 340 Hz; -3 dB @ 630 Hz; -3 dB @ 1.5 kHz; -2 dB @ 2.69 kHz; -3 dB @ 13 kHz | 3.01:1 ratio; 0 dB threshold | 0 dB | 0.255 ms | +10 dB threshold |
+| Right Array | Main Right, after -6 dB trim | Card D / Right Array | 90 Hz | 20 kHz (configured value; behavior unverified) | 7 bands: +4 dB @ 100 Hz; -7 dB @ 175 Hz; -5 dB @ 340 Hz; -3 dB @ 630 Hz; -3 dB @ 1.5 kHz; -2 dB @ 2.69 kHz; -3 dB @ 13 kHz | 3.01:1 ratio; 0 dB threshold | -2 dB | 0.255 ms | +10 dB threshold |
 | Subs | Mains combiner (L+R) | Card D / Subs | 40 Hz | 90 Hz | 3 bands: -4 dB @ 40 Hz; -4 dB @ 58 Hz; +3 dB @ 75 Hz | 3.01:1 ratio; 0 dB threshold | 0 dB | 0 ms | +10 dB threshold |
 | Mon. A | Card A / Mon. A | Card E / Mon. A | 50 Hz | 20 kHz | Flat; no PEQ cuts | 3.01:1 ratio; 0 dB threshold | 0 dB | 0 ms | +10 dB threshold |
 | Mon. B | Card A / Mon. B | Card E / Mon. B | 50 Hz | 20 kHz | Flat; no PEQ cuts | 3.01:1 ratio; 0 dB threshold | 0 dB | 0 ms | +10 dB threshold |
@@ -212,10 +212,10 @@ The BLU-100 receives analog audio only on this path. Its 10.0.250.98 address is 
 
 ## Open Items
 
-1. **Filter topology:** The raw project values contain numeric Filter Type and Slope Type codes, but those codes do not map to a confirmed filter-family name. Exact HPF/LPF topology (Bessel, Butterworth, Linkwitz-Riley, or other) must be verified by opening the project in BSS Audio Architect software. Frequency settings are confirmed; filter-family names and slopes above are intentionally not guessed.
+1. **Filter topology and state:** The raw project values contain numeric Filter Type and Slope Type codes, but those codes do not map to a confirmed filter-family name. Exact HPF/LPF topology (Bessel, Butterworth, Linkwitz-Riley, or other), slope/order, and active/bypass behavior must be verified in BSS Audio Architect. The configured 20 kHz LPF values are retained as file evidence; no bypass or attenuation conclusion is documented until filter state and topology are confirmed.
 2. **Meyer Sound stage-speaker route:** The DM7 Matrix bus `STAGEMON` feeds the Meyer Sound stage speakers. The downstream transport, amplifier, and speaker models are not available in the repository or source exports and require onsite documentation. This branch is separate from the BLU-100 Main PA and choir-monitor paths.
 
-No other BLU-100 DSP-chain parameters in the confirmed six zones are open or uncertain.
+No other BLU-100 DSP-chain parameters in the confirmed six zones are open or uncertain, except for filter-family/slope/state as stated above.
 
 ---
 

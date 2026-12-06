@@ -6,23 +6,23 @@ Document audio/video synchronization for the broadcast (livestream) output from 
 
 ## System Regime
 
-**Audio is slower than video.** The Ableton plugin chain (~181 ms) dominates the audio path, making audio arrive later than video at the SE-3200 output. This means:
+**Audio was slower than video in the last empirical test (2025-01-15).** The historically measured Ableton plugin delay (181 ms) dominated that path. The current 5 ms DM7 Dante configuration is incorporated into a calculation but has not replaced the onsite measurement.
 
 - We cannot "advance" audio — only reduce added video delay
 - The SE-3200 audio delay compensates by holding video to let audio catch up
 - The delay value must be the **minimum** needed to align, not a zero-latency target
 
-## Measured Latency
+## Latency Provenance Model
 
-| Component | Latency (ms) | Method | Notes |
-|-----------|-------------|--------|-------|
-| Dante send (DM7 → MG-AVL-Ableton) | 5 | Current export + user confirmation | Current deployed setting |
-| Ableton overall latency (I/O + buffers) | 10.7 | Ableton status bar | Includes I/O and safety buffers |
-| Ableton plugin chain | 181 | Ableton track delay display | Lookahead limiters, linear-phase EQ |
-| Dante return (MG-AVL-Ableton → DM7) | 5 | Current export + user confirmation | Current deployed setting |
-| DM7 internal processing | ~1 | Yamaha specs | Console throughput |
-| **Total audio pipeline** | **≈203 ms** | Calculated | Current 5 ms Dante model |
-| Video pipeline (Camera → SE-3200 PGM) | 150–160 | Estimated | Includes camera + switcher processing |
+| Component | Latency (ms) | Classification | Provenance |
+|-----------|-------------|----------------|------------|
+| Dante send (DM7 → MG-AVL-Ableton) | 5 | Configured value | `Dante-config-20260524.xml` + user confirmation; not a measured network hop |
+| Ableton overall latency (I/O + buffers) | 10.7 | Historical measured runtime reading | Ableton status bar, 2025-01-15 |
+| Ableton plugin chain | 181 | Historical measured runtime reading | Ableton track delay display, 2025-01-15 |
+| Dante return (MG-AVL-Ableton → DM7) | 5 | Configured value | `Dante-config-20260524.xml` + user confirmation; not a measured network hop |
+| DM7 internal processing | ~1 | Specification-derived estimate | Yamaha specification |
+| **Total audio pipeline** | **≈203 ms** | Calculated | Sum of mixed-provenance components |
+| Video pipeline (Camera → SE-3200 PGM) | 150–160 | Estimated | Repository estimate; not directly measured here |
 | **Audio-video difference** | **≈40–50 ms** | Calculated | Audio arrives later |
 
 ## Empirical Validation (VLC Method)
@@ -46,7 +46,7 @@ Document audio/video synchronization for the broadcast (livestream) output from 
 |--------|-----------|-------|--------|
 | Datavideo SE-3200 | Audio Delay | **46 ms** | ✅ Active |
 
-**Acceptable fine-tuning range:** 42–50 ms
+The 42–50 ms range and 46 ms active value are based on the 2025 empirical test and are not a substitute for current end-to-end measurement.
 
 ## Sync Method
 
@@ -88,15 +88,15 @@ Any of these changes require re-measuring and potentially adjusting the 46 ms va
 
 ```
 DM7 Broadcast Bus
-    → Dante (5 ms current)
+    → Dante (5 ms configured DM7 path value)
         → MG-AVL-Ableton (Ableton Live)
-            → I/O + Buffers (10.7 ms)
-            → Plugin Chain (181 ms)
-        → Dante Return (5 ms current)
-    → DM7 (~1 ms)
+            → I/O + Buffers (10.7 ms historical measurement)
+            → Plugin Chain (181 ms historical measurement)
+        → Dante Return (5 ms configured DM7 path value)
+    → DM7 (~1 ms specification-derived estimate)
         → BROADCST matrix → DM7 TX 63-64
         → BCast-Audio AVIO, analog XLR → SE-3200 Audio Input
-            → Audio Delay (46 ms applied)
+            → Audio Delay (46 ms last measured 2025-01-15)
             → PGM Output (synced with video)
 ```
 
@@ -106,4 +106,4 @@ DM7 Broadcast Bus
 
 ## Open Validation Item
 
-The 2026-05-24 Dante export and user confirmation establish 5 ms as the current setting. Re-measure the complete audio/video path onsite and record whether the SE-3200 delay remains 46 ms under the current configuration before updating the compensation baseline.
+The 2026-05-24 Dante export and user confirmation establish 5 ms as the configured value for the represented DM7 path, not as a network-wide measured latency. Re-measure the complete audio/video path onsite before updating the 46 ms compensation baseline.

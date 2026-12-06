@@ -10,10 +10,10 @@
 
 | Parameter | Value |
 |-----------|-------|
-| Audio chain latency | ≈203 ms current calculation (5 ms Dante hops) |
-| Video pipeline latency | ≈150–160 ms |
-| SE-3200 audio delay | 46 ms |
-| Dominant latency source | Ableton plugin chain (181 ms) |
+| Audio chain latency | ≈203 ms calculated from mixed-provenance components |
+| Video pipeline latency | ≈150–160 ms estimated |
+| SE-3200 audio delay | 46 ms last measured 2025-01-15 |
+| Dominant latency source | Ableton plugin chain, 181 ms historical runtime reading |
 
 If sync is off, something changed from these baseline values.
 

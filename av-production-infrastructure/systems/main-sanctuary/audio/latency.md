@@ -2,18 +2,18 @@
 
 ## Broadcast Audio Chain (DM7 → Ableton → DM7 → SE-3200)
 
-This is the primary measured audio path for livestream output.
+This document labels each component by provenance. It combines historical runtime measurements, a file/user-confirmed Dante setting, and a specification-derived DM7 value; the total is calculated rather than newly measured end to end.
 
 ### Component Breakdown
 
-| Segment | Device/Path | Latency (ms) | Method | Date |
-|---------|-------------|-------------|--------|------|
-| 1 | Dante send (DM7 → MG-AVL-Ableton) | 5 | Current user-confirmed Dante setting | 2026-12-05 |
-| 2 | Ableton overall latency (I/O + buffers) | 10.7 | Ableton status bar | 2025-01-15 |
-| 3 | Ableton plugin chain | 181 | Ableton track delay display | 2025-01-15 |
-| 4 | Dante return (MG-AVL-Ableton → DM7) | 5 | Current user-confirmed Dante setting | 2026-12-05 |
-| 5 | DM7 internal processing | ~1 | Yamaha specs | 2025-01-15 |
-| **Total** | **Full broadcast audio chain** | **≈203 ms** | **Calculated using 5 ms Dante hops and unchanged Ableton/DM7 components** | **2026-12-05 model** |
+| Segment | Device/Path | Latency (ms) | Classification and provenance | Date/source |
+|---------|-------------|-------------|-------------------------------|-------------|
+| 1 | Dante send (DM7 → MG-AVL-Ableton) | 5 | Configured value from DM7 export + user confirmation; not a measured network hop | `Dante-config-20260524.xml`, confirmed 2026-12-05 |
+| 2 | Ableton overall latency (I/O + buffers) | 10.7 | Historical measured runtime reading | Ableton status bar, 2025-01-15 |
+| 3 | Ableton plugin chain | 181 | Historical measured runtime reading | Ableton track delay display, 2025-01-15 |
+| 4 | Dante return (MG-AVL-Ableton → DM7) | 5 | Configured value from DM7 export + user confirmation; not a measured network hop | `Dante-config-20260524.xml`, confirmed 2026-12-05 |
+| 5 | DM7 internal processing | ~1 | Specification-derived estimate | Yamaha specification, cited 2025-01-15 |
+| **Total** | **Full broadcast audio chain** | **≈203 ms** | **Calculated from configured DM7-path Dante values, historical Ableton readings, and estimated DM7 value** | **2026-12-05 model** |
 
 ### Important Note on Ableton Latency Reporting
 
@@ -33,7 +33,7 @@ DM7 Broadcast Bus → [5 ms] → Dante Network → [10.7 ms] → Ableton I/O
 - Sample Rate: 48 kHz
 - Buffer Size: (as reported by Ableton overall latency)
 - Plugin Chain: Lookahead limiters, linear-phase EQ (total 181 ms reported delay)
-- Dante Unicast Latency: 5 ms (5000 µs), current as confirmed by export and user
+- Dante unicast latency: 5 ms (5000 µs) for the represented DM7 path, confirmed by export and user. This is a configured value, not a network-wide measured default.
 
 ## FOH Audio Chain
 
@@ -51,7 +51,7 @@ DM7 Broadcast Bus → [5 ms] → Dante Network → [10.7 ms] → Ableton I/O
 
 ## Key Insight
 
-The Ableton plugin chain (181 ms) is the dominant latency contributor in the broadcast audio path. This creates an "audio slower than video" condition at the SE-3200, requiring only 46 ms of audio delay compensation on the switcher (not the full pipeline difference).
+The historically measured 181 ms plugin delay is the dominant component in the current calculation. The 46 ms SE-3200 delay was empirically established on 2025-01-15 and requires onsite revalidation under the currently configured 5 ms DM7 Dante path.
 
 ## Notes
 
