@@ -1,7 +1,7 @@
 # BSS London BLU-100 Processing – Main Sanctuary
 
-> **Source:** BSS Audio Architect project export + user-confirmed physical routing  
-> **Project:** Newburns Mercy Gate Sanctuary 20221030  
+> **Current evidence:** 2026-12-06 Dante/DM7 snapshots + user-confirmed physical routing
+> **Detailed DSP provenance:** External historical BSS Audio Architect transcription from `Newburns Mercy Gate Sanctuary 20221030.audioarchitect` (2022 project; not in repo)
 > **DSP Address:** 10.0.250.98  
 > **Last Updated:** 2026-12-05
 
@@ -11,7 +11,7 @@
 
 The BSS Soundweb London BLU-100 is the analog processing stage between the Yamaha Rio3224-D2 outputs and the Main Sanctuary house arrays, subwoofers, and portable choir monitors. It is not connected to the Dante or AES audio path: the DM7 sends the required buses over Dante to the Rio3224, and the Rio3224 converts those channels to analog XLR outputs for the BLU-100.
 
-Six BLU-100 output zones are active:
+Six BLU-100 output zones were described by the external 2022 project transcription:
 
 - Three full-range array zones: Left, Center, and Right
 - One subwoofer zone: Subs
@@ -21,15 +21,17 @@ Six BLU-100 output zones are active:
 
 | Classification | Confirmed evidence |
 |----------------|-------------------|
-| **File/export confirmed** | BLU-100 card layout, six zone chains, filter frequencies, PEQ values, compressor/limiter values, gain, delay, and L/R combiner topology from the BSS Audio Architect project export |
+| **External historical transcription** | BLU-100 card layout, six-zone block order, filter frequencies, PEQ values, compressor/limiter values, gain, delay, and L/R combiner topology transcribed from the external 2022 BSS Audio Architect project; this is not independently current repo evidence |
 | **Dante export confirmed** | `dante-20261206.xml` confirms DM7 TX 135–136 and 143–144 subscribed to Rio3224 RX 1–4, plus the current Ableton/Dante source and return maps; device name `Y001-Yamaha-Rio3224-D2-25e264` |
 | **User confirmed** | Analog XLR route from Rio3224 outputs 1–4 into BLU-100 Card A; JBL VRX932LAP / VRX918SP and Alto TX410 physical destinations; temporary choir use case; `STAGEMON` Matrix 5 → DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker |
 | **Repository statement superseded** | Prior descriptions of Rio outputs 1–2 feeding the Main PA directly and outputs 3–4 feeding generic wedges |
 | **Unresolved** | Exact BSS filter-family/slope names; active Meyer model, cabinet count, and exact connector labeling; not the other BLU-100 chain parameters |
 
+> **Provenance limitation:** The external `.audioarchitect` file was 142,821 bytes at the last metadata read, but its OneDrive cloud placeholder could not be content-hashed in this environment. No copy or sanitized DSP export was added to the repository. Therefore the detailed 2022 DSP values below are an attributed historical transcription, while the current physical/Dante path is separately supported by current evidence. Revalidate in BSS Audio Architect before treating a DSP parameter as live/current.
+
 ---
 
-## Hardware Card Layout
+## Historical 2022 Hardware Card Layout
 
 | Slot | Card | Channels | Use |
 |------|------|----------|-----|
@@ -81,7 +83,7 @@ Analog input
   → Analog output card
 ```
 
-## Per-Zone Parameters
+## Per-Zone Parameters – External Historical 2022 Transcription
 
 | Zone | Input / Source | Output | HPF | LPF | PEQ | Compressor | Gain | Delay | Limiter |
 |------|----------------|--------|-----|-----|-----|------------|------|-------|---------|
@@ -108,6 +110,8 @@ The Alto TX410 speakers are temporary choir monitors. They are plugged in only w
 ---
 
 ## End-to-End Main Sanctuary Audio Diagram
+
+The physical/Dante paths and destinations in this diagram are supported by 2026-12-06 evidence and user confirmation. The BLU-100 processing-node details are derived from the external 2022 historical transcription described above; they are not independent evidence of the currently loaded DSP configuration.
 
 ```mermaid
 flowchart TD
@@ -220,10 +224,10 @@ The BLU-100 receives analog audio only on this path. Its 10.0.250.98 address is 
 
 ## Open Items
 
-1. **Filter topology and state:** The BLU-100 project file is currently on another computer and was not independently re-inspected during the 2026-12-06 snapshot update. Earlier external-file analysis found numeric Filter Type and Slope Type codes without a confirmed filter-family mapping. Exact HPF/LPF topology (Bessel, Butterworth, Linkwitz-Riley, or other), slope/order, and active/bypass behavior must be verified in BSS Audio Architect. The configured 20 kHz LPF values are retained as prior file evidence; no bypass or attenuation conclusion is documented until filter state and topology are confirmed.
+1. **Filter topology and state:** The BLU-100 project file was not available in the December 2026 snapshot environment. Earlier external-file analysis of the 2022 project found numeric Filter Type and Slope Type codes without a confirmed filter-family mapping. Exact HPF/LPF topology (Bessel, Butterworth, Linkwitz-Riley, or other), slope/order, and active/bypass behavior must be verified in BSS Audio Architect. The configured 20 kHz LPF values are retained only as historical transcription; no bypass or attenuation conclusion is documented.
 2. **Meyer Sound stage-speaker route:** The user-confirmed 2026-12-06 path is DM7 Matrix 5 `STAGEMON` → DM7 Dante TX 132 → Rio3224 RX/output 16 → an active Meyer speaker. Do not infer a separate amplifier. The saved offline Matrix 5 contributions are documented in [DM7 Channel Map](dm7-channel-map.md); active-speaker model, cabinet count, and exact connector labeling remain onsite items. This branch is separate from the BLU-100 Main PA and choir-monitor paths.
 
-No other BLU-100 DSP-chain parameters in the confirmed six zones are open or uncertain, except for filter-family/slope/state as stated above.
+The physical Rio3224→BLU-100→JBL/Alto path is current/user-supported. The detailed card layout and six-zone DSP settings above remain historical 2022 transcription pending an independent current Audio Architect check; filter-family/slope/state are additionally unresolved.
 
 ---
 

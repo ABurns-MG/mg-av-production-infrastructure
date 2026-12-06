@@ -44,7 +44,7 @@ DM7 pre-broadcast sends (TX 61-62, repo-documented)
             ├─ User Audio Delay ────── [0 ms current; internal delay unknown]
             │
             ▼
-        PGM Output (synced with video)
+        PGM Output (current sync pending measurement)
 ```
 
 ## Routing Table
@@ -57,7 +57,7 @@ DM7 pre-broadcast sends (TX 61-62, repo-documented)
 | 4 | MG-AVL-Ableton TX 47-48 | DM7 RX 81-82 | Dante | 5 ms configured DM7 receive value |
 | 5 | DM7 BROADCST bus → Omni 1/2 (MT3/MT4) | SE-3200 | Direct analog XLR | DM7 ~1 ms specification-derived estimate; analog cable not separately measured |
 | 6 | SE-3200 internal processing | SE-3200 PGM | Internal | Unknown; not represented by the user delay setting |
-| **Known subtotal** | | | | **≈197.7 ms + unknown MG-AVL receive latency** |
+| **Historical-components subtotal** | | | | **≈197.7 ms + unknown MG-AVL receive latency; not a current baseline** |
 
 The BROADCST bus is double-patched. The Omni branch is the SE-3200 program path; the Dante 63/64 AVIO/Apollo/HS7 branch is a parallel Broadcast Room monitoring path and is not part of the livestream transport calculation.
 
@@ -67,14 +67,14 @@ The broadcast audio is processed through Ableton Live with the following chain:
 
 | Plugin | Purpose | Added Latency | Notes |
 |--------|---------|---------------|-------|
-| Abbey Road TG Mastering Live Stereo | Mastering tone / control | Part of historical 181 ms | Current device display name; preset name not readable in `MG-20261206.als` |
-| L4 Ultramaximizer Stereo | Lookahead limiting | Part of historical 181 ms | Current device display name; preset name not readable in `MG-20261206.als` |
-| WLM Plus Stereo | Loudness metering / target monitoring | Part of historical 181 ms | Current device display name; preset name not readable in `MG-20261206.als` |
+| Abbey Road TG Mastering Live Stereo | Mastering tone / control | Part of historical 181 ms | Current device; decoded preset `MG Abbey Mastering Default` |
+| L4 Ultramaximizer Stereo | Lookahead limiting | Part of historical 181 ms | Current device; decoded preset `Smooth Impact` |
+| WLM Plus Stereo | Loudness metering / target monitoring | Part of historical 181 ms | Current device; decoded preset `YouTube` |
 | **Total chain** | | **181 ms historical measurement** | 2025-01-15 runtime report; not remeasured in snapshot |
 
 The current `.als` names this track **Broadcast Master**, with saved external input/output labels `47/48 Broadcast Audio` and `47/48 BCast Processed`. `dante-20261206.xml` confirms the DM7 TX 61-62 subscription into Ableton RX 47-48 and the Ableton TX 47-48 → DM7 RX 81-82 return.
 
-> **Provenance:** The 2025 historical model used 4 ms Dante values and a 46 ms SE-3200 user-delay setting. On 2026-12-06 the user confirmed the current physical feed is DM7 Omni 1/2 (MT3/MT4) over analog XLR and the SE-3200 user audio-delay control is 0 ms. The Dante snapshot provides 5 ms for DM7 receive and no MG-AVL-Ableton/DVS latency field. The known subtotal is therefore ≈197.7 ms plus unknown MG-AVL receive and internal SE-3200 delays.
+> **Provenance:** The 2025 historical model used 4 ms Dante values and a 46 ms SE-3200 user-delay setting. On 2026-12-06 the user confirmed the current physical feed is DM7 Omni 1/2 (MT3/MT4) over analog XLR and the SE-3200 user audio-delay control is 0 ms. The Dante snapshot provides 5 ms for DM7 receive and no MG-AVL-Ableton/DVS latency field. Retaining the old 10.7/181 ms Ableton readings gives an illustrative ≈197.7 ms subtotal plus unknown DVS receive and internal SE-3200 delays; it is not a current baseline.
 
 **⚠️ Critical:** Any change to this plugin chain directly affects broadcast sync. See [Broadcast Sync](sync.md) for re-measurement procedure.
 
@@ -86,7 +86,7 @@ The current `.als` names this track **Broadcast Master**, with saved external in
 
 ## Key Characteristics
 
-- **Current known subtotal:** ≈197.7 ms + unknown MG-AVL receive latency
+- **Historical-components subtotal:** ≈197.7 ms + unknown MG-AVL receive latency; current runtime delay must be measured
 - **Historical 2025 model:** ≈200 ms with 4 ms Dante hops
 - **Dominant contributor:** Historical 181 ms Ableton plugin reading
 - **Sync regime:** Audio was slower than video in the 2025 empirical test

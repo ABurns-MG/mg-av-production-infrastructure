@@ -22,7 +22,7 @@ Document audio/video synchronization for the broadcast (livestream) output from 
 | Dante return received by DM7 | 5 | Configured value | `dante-20261206.xml`; DM7 receiver/device field, not an end-to-end measurement |
 | DM7 internal processing | ~1 | Specification-derived estimate | Yamaha specification |
 | SE-3200 internal processing | Unknown | Onsite measurement required | User delay control at 0 ms is not the internal latency |
-| **Known audio subtotal** | **≈197.7 ms + unknown** | Calculated partial model | Excludes unknown MG-AVL-Ableton receive and SE-3200 internal delay |
+| **Historical-components subtotal** | **≈197.7 ms + unknown** | Calculated partial model | Uses 2025 Ableton readings; excludes unknown MG-AVL-Ableton receive and SE-3200 internal delay |
 | Video pipeline (Camera → SE-3200 PGM) | 150–160 | Estimated | Repository estimate; not directly measured here |
 | **Current A/V difference** | Unknown | Onsite measurement required | 2025 historical result was audio late |
 
@@ -37,7 +37,7 @@ Document audio/video synchronization for the broadcast (livestream) output from 
 
 ### Cross-validation
 
-- Current partial model: known components to SE-3200 input ≈197.7 ms + unknown MG-AVL-Ableton receive latency; SE-3200 internal delay is additional and video remains a 150–160 ms estimate.
+- Illustrative partial model: 2025 Ableton readings plus current DM7 fields yield ≈197.7 ms + unknown MG-AVL-Ableton receive latency; SE-3200 internal delay is additional and video remains a 150–160 ms estimate. Current runtime delay is unmeasured.
 - Empirical test: **46 ms**
 - The historical 2025 empirical result remains useful, but the current audio total cannot be completed from the snapshot and requires an onsite recheck.
 

@@ -24,8 +24,8 @@ flowchart LR
 
 	subgraph ABLETON["MG-AVL-Ableton<br/>Ableton Live (DVS macOS)"]
 		ABL_RX["39 subscribed RX<br/>20 DM7 + 18 Rio + 1 ULXD"]
-		ABL_PROC["Plugin Processing<br/>181 ms — measured 2025-01-15"]
-		ABL_IO["I/O + Buffers<br/>10.7 ms — measured 2025-01-15"]
+		ABL_PROC["Old plugin set<br/>181 ms — historical 2025-01-15"]
+		ABL_IO["Old runtime<br/>10.7 ms — historical 2025-01-15"]
 		ABL_TX[27 active TX-to-DM7 returns<br/>Confirmed by current export]
 	end
 
@@ -76,7 +76,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-	subgraph AUDIO["Known subtotal ≈197.7 ms + unknown MG-AVL receive"]
+	subgraph AUDIO["Historical-components subtotal ≈197.7 ms + unknown"]
 		A1["MG-AVL receive latency<br/>not exported"] --> A2["Ableton I/O + Buffers<br/>10.7 ms — measured 2025-01-15"]
 		A2 --> A3["Ableton Plugin Chain<br/>181 ms — measured 2025-01-15"]
 		A3 --> A4["DM7 receive setting<br/>5 ms — configured"]
@@ -109,13 +109,12 @@ flowchart LR
 	RX_EMPTY["Unassigned<br/>9 slots; RX 20 is gap in 1-24"]
 	end
 
-	subgraph PROC["Processing (181 ms measured 2025-01-15)"]
+	subgraph PROC["Old-set processing reference (181 ms historical 2025-01-15)"]
 		P["Current saved device chains<br/>See MG-20261206.als"]
 	end
 
 	subgraph TX["Ableton TX (TO DM7)"]
 		TX_D[Drums: Kick, Snare,<br/>Toms, Overheads, HiHat<br/>TX 1-6, 42]
-		TX_K[Keys L/R<br/>TX 21-22]
 		TX_I[Bass, Acoustic<br/>TX 7-8]
 		TX_V[Vocals: FL1-7<br/>TX 9-15]
 		TX_S[Pastor<br/>TX 23]
@@ -129,7 +128,6 @@ flowchart LR
 	RX_U --> P
 	RX_DM7 --> P
 	P --> TX_D
-	P --> TX_K
 	P --> TX_I
 	P --> TX_V
 	P --> TX_S
@@ -162,5 +160,5 @@ flowchart TD
 - Render these diagrams on GitHub (native Mermaid support) or with any Mermaid-compatible viewer
 - The historical 2025 Ableton readings are 10.7 ms I/O/buffer latency and 181 ms plugin delay; these are runtime measurements, not current revalidation.
 - `dante-20261206.xml` supplies 5 ms for DM7/Rios, while MG-AVL-Ableton has no exported `<unicast_latency>` field. A BCast-Audio 1 ms field is inventory evidence only because the current SE-3200 path is direct DM7 Omni XLR.
-- The known subtotal is 10.7 + 181 + 5 + ~1 ≈197.7 ms plus unknown MG-AVL receive latency. The current SE-3200 user delay control is 0 ms; 46 ms is only the historical 2025 empirical result. Internal SE-3200 processing delay and polarity remain unmeasured.
+- The 10.7 + 181 + 5 + ~1 ≈197.7 ms subtotal uses historical 2025 Ableton readings and is illustrative, not a current baseline. MG-AVL receive and SE-3200 internal delay remain unknown; 0 ms is the current user control and 46 ms is historical.
 - The 150–160 ms video path is estimated, not measured in the available evidence. See [Broadcast Sync](../../systems/main-sanctuary/broadcast/sync.md) for provenance and the remeasurement procedure.

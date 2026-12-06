@@ -30,7 +30,7 @@ The DMXF also exposes console source/output labels for `P FL1 Vx` through `P FL7
 
 ### DMXF parser/live-app limitations
 
-- The DMXF MBDF binary was safely decoded for readable names, project structure, and selected correlation, but numeric patch parameters, matrix contribution assignments, delay values, and polarity states were not safely recoverable.
+- The DMXF MBDF binary was decoded for readable names/project structure and, through a schema-aware `ToMatrix` parser, the STAGEMON Matrix 5 level array. The parser used record 1785 at offset `0x67F`, 7-byte Input items, signed little-endian `int16` level at item offset +1, scale 100, and `-32768 = -∞`. DM7 delay/polarity and non-Matrix-5 numeric fields were not safely recovered.
 - Saved Matrix names in the December 6 DMXF are Matrix 3 = `BROADCST`, Matrix 4 = `BROADCST`, and Matrix 5 = `STAGEMON`. STAGEMON's user-confirmed Dante/output path is DM7 TX 132 → Rio3224 RX/output 16 → active Meyer speaker. Speaker model, cabinet count, and connector labeling remain onsite items.
 - DM7 Editor was reported running, but `%LOCALAPPDATA%\Yamaha\DM7 Editor` was unavailable on this execution host. No live-cache values are claimed from `CurrentBackupFile.bup` or `SetupBackupFile.bup`.
 - Consequently, the detailed 2026-05-24 table below remains a historical reference where it conflicts with the December 6 selected correlation above.
@@ -154,8 +154,8 @@ The DMXF also exposes console source/output labels for `P FL1 Vx` through `P FL7
 | 61 | Ovhd L P | Purple | Cymbal | TX 05 | Processed overhead left |
 | 62 | Ovhd R P | Purple | Cymbal | TX 06 | Processed overhead right |
 | 63 | HiHat P | Purple | — | TX 42 | Processed hi-hat |
-| 64 | Keys LP | Purple | Keyboard | TX 21 | Processed keys left |
-| 65 | Keys RP | Purple | Keyboard | TX 22 | Processed keys right |
+| 64 | Keys LP | Purple | Keyboard | 2026-05-24 historical Ableton TX 21 | Current 2026-12-06 DM7 RX 31 is Rio3224 raw Keys L |
+| 65 | Keys RP | Purple | Keyboard | 2026-05-24 historical Ableton TX 22 | Current 2026-12-06 DM7 RX 32 is Rio3224 raw Keys R |
 | 66 | Bass P | Purple | E.Bass | TX 07 | Processed bass |
 | 67 | Akustc P | Purple | A.Guitar | TX 08 | Processed acoustic |
 
@@ -291,9 +291,9 @@ The DMXF also exposes console source/output labels for `P FL1 Vx` through `P FL7
 | 158 | REFMONL | Orange | (TBD) | Reference monitor left |
 | 159 | REFMONR | Orange | (TBD) | Reference monitor right |
 
-### STAGEMON Matrix 5 – Saved Offline Contributions
+### STAGEMON Matrix 5 – Provisional Offline DMXF Contributions
 
-These values were decoded from `MG-Yamaha-DM7-20261206.dmxf` as saved offline MBDF state at 0.01 dB resolution. They are configuration values, not live meter readings. Signed levels are little-endian `int16` / 100; `-32768` is documented as `-∞`.
+These values come from a schema-aware, reverse-engineered decode of `MG-Yamaha-DM7-20261206.dmxf`. They are saved-file values at 0.01 dB resolution, not live meter readings. The Matrix 5 / `STAGEMON` association and record structure are schema-backed; console channel-number association is inferred from `InputChannel[i]` as Ch `i+1`. The signed level pair is reverse-engineered as little-endian `int16` / 100, with `-32768` treated as `-∞`. Treat the table as provisional forensic evidence until the same rows and values are confirmed in offline DM7 Editor SENDS ON FADER; do not use it to change faders.
 
 | DM7 Ch | Source | Saved send to STAGEMON |
 |--------|--------|------------------------|
@@ -343,7 +343,7 @@ Matrix 5 Mix sends 1–48 are all `-∞`. Saved Stereo contributions are:
 | ST B | -4.70 dB |
 | ST B R | -∞ |
 
-The current DM7 offline display for SENDS ON FADER should target `MATRIX 5`; the destination strip label is `STAGEMON`.
+For visual confirmation without connecting online, keep DM7 Editor in OFFLINE, target `MATRIX 5 / STAGEMON`, enter SENDS ON FADER, and capture the displayed values. The user has now confirmed that the saved Matrix 5/STAGEMON identity is correct.
 
 ---
 

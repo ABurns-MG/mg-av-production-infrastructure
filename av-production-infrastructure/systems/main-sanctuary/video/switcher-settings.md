@@ -35,7 +35,7 @@
 | User Audio Delay | **0 ms** | User-confirmed 2026-12-06 |
 | Historical Audio Delay | 46 ms | Last measured 2025-01-15; not the current control setting |
 
-The active feed is DM7 Omni 1/2 over analog XLR. The current Dante snapshot exposes 5 ms for DM7 receive but no MG-AVL-Ableton/DVS latency field. The known audio subtotal is approximately 197.7 ms plus unknown DVS/SE-3200 internal delay; the 150–160 ms video path is estimated. The user delay is 0 ms; determine internal delay and control polarity onsite.
+The active feed is DM7 Omni 1/2 over analog XLR. The current Dante snapshot exposes 5 ms for DM7 receive but no MG-AVL-Ableton/DVS latency field. Retaining the historical 2025 Ableton readings produces an illustrative approximately 197.7 ms subtotal, not a current baseline; the 150–160 ms video path is also estimated. The user delay is 0 ms; measure current runtime delay, SE-3200 internal delay, and control polarity onsite.
 
 **⚠️ If the plugin chain or switcher setting changes, remeasure the full path and delay polarity.** See [Broadcast Sync](../broadcast/sync.md).
 

@@ -14,7 +14,7 @@ This document labels each component by provenance. It combines historical runtim
 | 4 | Dante return received by DM7 | 5 | Configured DM7 receiver/device value; not a measured end-to-end hop | `dante-20261206.xml` |
 | 5 | DM7 internal processing | ~1 | Specification-derived estimate | Yamaha specification, cited 2025-01-15 |
 | 6 | SE-3200 internal processing delay | Unknown | User confirms only the user delay control is 0 ms; internal processing amount is not measured | User-confirmed 2026-12-06 |
-| **Known subtotal** | **Full audio path to SE-3200 input except MG-AVL-Ableton receive latency** | **≈197.7 ms + unknown** | 10.7 + 181 + 5 + ~1 ms; excludes unknown DVS receive and SE-3200 internal processing | 2026-12-06 mixed-provenance calculation |
+| **Historical-components subtotal** | **Illustrative path to SE-3200 input using the 2025 Ableton readings** | **≈197.7 ms + unknown** | 10.7 + 181 + 5 + ~1 ms; not a current baseline; excludes unknown DVS receive and SE-3200 internal processing | 2026-12-06 mixed-provenance calculation |
 
 ### Important Note on Ableton Latency Reporting
 
@@ -27,7 +27,7 @@ DM7 Broadcast Bus → [MG-AVL receive latency unknown] → [10.7 ms] → Ableton
     → [181 ms] → Plugin Chain     → [5 ms configured DM7 receive] → [~1 ms] → DM7
     → Omni 1/2 (MT3/MT4), analog XLR → SE-3200
     ─────────────────────────────────────────────────────────────────────
-    Known subtotal: ≈197.7 ms + unknown MG-AVL-Ableton receive latency
+    Historical-components subtotal: ≈197.7 ms + unknown MG-AVL-Ableton receive latency
     SE-3200 internal processing delay is additional and unknown.
 ```
 
@@ -54,7 +54,7 @@ DM7 Broadcast Bus → [MG-AVL receive latency unknown] → [10.7 ms] → Ableton
 
 ## Key Insight
 
-The historically measured 181 ms plugin delay dominates the known subtotal. No current end-to-end total can be claimed while MG-AVL-Ableton receiver latency is unknown. The 46 ms SE-3200 delay was empirically established on 2025-01-15 and requires onsite revalidation.
+The historically measured 181 ms plugin delay dominates the illustrative historical-components subtotal. No current end-to-end total can be claimed while the current Ableton delay and MG-AVL-Ableton receiver latency are unknown. The 46 ms SE-3200 delay was empirically established on 2025-01-15 and is not the current user setting.
 
 ## Notes
 

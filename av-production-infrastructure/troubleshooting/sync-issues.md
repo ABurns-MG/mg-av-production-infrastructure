@@ -6,16 +6,16 @@
 - IMAG appears delayed compared to live sound
 - Lip-sync issues on broadcast output
 
-## Current Baseline (Main Sanctuary Broadcast)
+## Historical Reference and Current Unknowns
 
 | Parameter | Value |
 |-----------|-------|
-| Audio chain latency | ≈197.7 ms known subtotal + unknown MG-AVL/SE-3200 internal latency |
+| Historical-components subtotal | ≈197.7 ms illustration using 2025 Ableton readings + configured DM7 value; not a current baseline |
 | Video pipeline latency | ≈150–160 ms estimated |
 | SE-3200 user audio delay | 0 ms current (2026-12-06); internal delay/polarity unknown |
 | Dominant latency source | Ableton plugin chain, 181 ms historical runtime reading |
 
-If sync is off, something changed from these baseline values.
+Current Ableton/DVS and complete SE-3200 delay are unmeasured. If sync is off, first establish the current values; do not assume a deviation from the historical illustration proves what changed.
 
 ## Common Causes
 
@@ -37,7 +37,7 @@ If sync is off, something changed from these baseline values.
 ## Diagnostic Steps
 
 1. Verify the SE-3200 user delay control is 0 ms; this is not zero internal switcher delay
-2. Check Ableton plugin chain — does it still report 181 ms?
+2. Measure the current Ableton plugin-chain delay; 181 ms is a historical 2025 reading, not an expected current value
 3. Run VLC sync test: play test file, measure audio offset
 4. Test a +5 ms user-delay change and record whether audio moves earlier or later
 5. Apply the polarity-correct value and re-verify
@@ -55,7 +55,7 @@ If sync is off, something changed from these baseline values.
 
 - Re-measure and update offset values
 - Check Dante clock source alignment
-- Verify Ableton plugin chain matches documentation (181 ms expected)
+- Re-measure the Ableton plugin chain; compare with the historical 181 ms reference rather than assuming it is unchanged
 - Apply corrective delay: if audio late → decrease delay; if audio early → increase delay
 - Document new values in [Broadcast Sync](../systems/main-sanctuary/broadcast/sync.md)
 - Log the change in [Changelog](../systems/main-sanctuary/changelog.md)

@@ -19,7 +19,7 @@ Primary worship space with live IMAG and broadcast (livestream) feed. This is th
 DM7 Broadcast Bus → Dante → Ableton (processing) → Dante → DM7 → SE-3200 → Stream
 ```
 
-The 2026-12-06 Dante snapshot exposes 5 ms for DM7 receive, while MG-AVL-Ableton has no exported latency field. The user confirms the current SE-3200 path is DM7 Omni 1/2 analog XLR and its user delay control is 0 ms. The known audio subtotal is ≈197.7 ms plus unknown DVS receive latency and unknown SE-3200 internal processing; this is not an end-to-end result.
+The 2026-12-06 Dante snapshot exposes 5 ms for DM7 receive, while MG-AVL-Ableton has no exported latency field. The user confirms the current SE-3200 path is DM7 Omni 1/2 analog XLR and its user delay control is 0 ms. Retaining the 2025 Ableton readings gives an illustrative ≈197.7 ms subtotal plus unknown DVS receive latency and unknown SE-3200 internal processing; this is not a current baseline or end-to-end result.
 
 ### Video Path
 
@@ -57,7 +57,7 @@ The 2025 test historically established 46 ms, but the current user delay control
 
 | Path | Latency | Notes |
 |------|---------|-------|
-| Broadcast audio chain | ≈197.7 ms + unknown | Historical Ableton readings + configured DM7 receiver + estimated DM7 processing; excludes unknown DVS and SE-3200 internal delays |
+| Broadcast audio chain | ≈197.7 ms + unknown (illustrative only) | Historical Ableton readings + configured DM7 receiver + estimated DM7 processing; excludes unknown DVS and SE-3200 internal delays |
 | Video pipeline | ≈150–160 ms estimated | Camera → SE-3200 PGM; not a current direct measurement |
 | SE-3200 user audio delay | 0 ms current | User-confirmed 2026-12-06; internal processing delay/polarity pending |
 | Net sync error | <5 ms historically measured | 2025-01-15 cross-check; not a current remeasurement |

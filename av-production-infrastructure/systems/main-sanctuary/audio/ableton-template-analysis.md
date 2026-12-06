@@ -16,7 +16,7 @@
 
 The earlier `MG Default 2026.als` / `MG 2026 Default Template.als` pair remains useful comparison evidence from 2026-12-05. Those files were functionally equivalent copies with readable older preset metadata. The new file is the newer authoritative snapshot, so a saved preset-name claim is not carried forward unless it is also readable in the new XML.
 
-The new snapshot preserves 66 PluginDevice records and 133 PresetRef records, but the inspected preset-name fields are empty. Generated VST3 preset IDs and processor-state blobs are not treated as human-readable preset names.
+The new snapshot preserves 66 PluginDevice records and 133 PresetRef records. The Live XML's direct `Preset/Name` and `PresetRef` fields are empty, but each Waves `ProcessorState` blob decodes to an embedded `XPst` / `PresetChunkXMLTree` payload. Those payloads expose readable Waves preset names, plugin/version metadata, setup A/B, and a positional RealWorld numeric grid. The grid is useful state evidence but not a named-parameter export: its positions are unlabeled.
 
 ---
 
@@ -29,7 +29,7 @@ Compared with the prior `MG Default 2026.als` / `MG 2026 Default Template.als` a
 - `VOX Harmonics`, `Vox Reverb`, `LV`, `Pastor`, and `HDST 2` are serialized in the Vox group in the new file.
 - FL1–FL6 now show IDX LIVE Intelligent Dynamics Mono after Tune Real-Time and StudioVerse; FL7 and JD Vox remain the two-plugin chain.
 - IDX LIVE Intelligent Dynamics also appears on Kick Drum, Snare Drum, Toms, E Gtr 2, Keys, Acoustic, and FL1–FL6.
-- Broadcast Master retains the same three-device order, but current serialized display names are Abbey Road TG Mastering Live Stereo, L4 Ultramaximizer Stereo, and WLM Plus Stereo. Current preset names are unreadable.
+- Broadcast Master retains the same three-device order. The current display names are Abbey Road TG Mastering Live Stereo, L4 Ultramaximizer Stereo, and WLM Plus Stereo; decoded preset names are `MG Abbey Mastering Default`, `Smooth Impact`, and `YouTube`.
 - Earlier saved-off observations (FL1 Tune, Snare Bottom SSLChannel, Keys Curves AQ, Kick Drum CLA Drums) are not present in the new file's saved-state report. That does not prove a runtime state change; it proves the current serialized state differs.
 
 ---
@@ -68,6 +68,49 @@ In `MG-20261206.als`, the serialized plugin `On/Manual` state is false only for:
 - The serialized display names in the new snapshot are `TRACT` and `Feedback Hunter`
 
 All other listed plugins with recoverable saved state are true. This is project metadata, not proof that plugins load or remain unbypassed in a running Ableton process.
+
+## Decoded Waves Preset State
+
+Every decoded instance below contains a RealWorld numeric grid. Every instance is serialized on setup A (`SETUP_A`); a dash means the embedded preset-name field is empty.
+
+| Track(s) | Device / internal plugin | Readable preset | Saved state |
+|----------|---------------------------|-----------------|-------------|
+| Kick Drum group | IDX LIVE Intelligent Dynamics / IDX Intelligent Dynamics | `Kick Impact` | On |
+| Kick In / Kick Out | StudioVerse Audio Effects | `MercyGate Church Kick Out` | On |
+| Kick In | CLA Drums | `MG Kick In` | On |
+| Kick Out | CLA Drums | `MG Kick Out` | On |
+| Snare Drum group | StudioVerse Audio Effects | `Full Reset` | On |
+| Snare Drum group | IDX LIVE Intelligent Dynamics / IDX Intelligent Dynamics | `Drums Tension` | On |
+| Snare Drum group | CLA Drums | `Snare - Pop 2` | On |
+| Toms group | CLA Drums | `MG Toms Stereo Bus` | On |
+| Toms group | IDX LIVE Intelligent Dynamics / IDX Intelligent Dynamics | `Drums Tension` | On |
+| Tom 8 / Tom 10 / Tom 12 / Tom 16 | StudioVerse Audio Effects | `MercyGate Church Tom 8"` | On |
+| Overheads group / HiHat | Primary Source Expander | — | On |
+| Overheads group / HiHat | CLA Drums | `MG OH Stereo Bus` | On |
+| Bass | StudioVerse Audio Effects | `MercyGate Church DI Bass` | On |
+| E Gtr 2 | CLA Guitars | — | On |
+| E Gtr 2 | IDX Intelligent Dynamics | `Ac Guitar Set To Free` | On |
+| Keys | Key Detector | — | On |
+| Keys | IDX LIVE Intelligent Dynamics | `Open Up Pad` | On |
+| Keys | Greg Wells PianoCentric | `GW Modern Pop Piano` | On |
+| Acoustic / Pastor | Curves AQ Live | — | On |
+| Acoustic | CLA Guitars | `Acoustic - Strumbolina` | On |
+| Acoustic | IDX LIVE Intelligent Dynamics | `Ac Guitar Set To Free` | On |
+| FL1–FL7 / JD Vox | Waves Tune Real-Time | `Tight Correction C Major` | On |
+| FL1–FL7 / JD Vox | StudioVerse Audio Effects | `MercyGate Church Female Vox` | On |
+| FL1–FL6 | IDX LIVE Intelligent Dynamics | `Vocal To Front` | On |
+| VOX Harmonics | Waves Harmony | `Stereo Double Tracking` | On |
+| Choir group | Curves AQ Live | — | On |
+| Choir group | StudioVerse Audio Effects | `Angelic Choir` | On |
+| Crowd group | Q10 | — | On |
+| Crowd group | StudioVerse Audio Effects | `Male Choir` | On |
+| Broadcast Master | Abbey Road TG Mastering Chain | `MG Abbey Mastering Default` | On |
+| Broadcast Master | L4 Ultramaximizer | `Smooth Impact` | On |
+| Broadcast Master | WLM | `YouTube` | On |
+| Stereo A / Stagemon / Monitor A / Foyer | TRACT System Calibration | — | Off |
+| Stereo A / Stagemon / Monitor A / Foyer | Feedback Hunter | — | Off |
+
+`FL1–FL6` have the IDX `Vocal To Front` device; `FL7` and `JD Vox` do not. The embedded numeric grids are saved-state evidence, but each number lacks a parameter-name mapping. Use Waves preset export plus named-UI screenshots to document actual controls.
 
 ---
 
@@ -142,7 +185,7 @@ The saved external-port numbers are evidence of Ableton's configured I/O targets
 - Audio is currently passing
 - Plugin binaries, licenses, or all Waves preset assets are available on the processing Mac
 
-Saved preset-name fields are empty in `MG-20261206.als`; opaque processor-state blobs remain recoverable but are not decoded as authoritative parameter values here. Full plugin-specific numeric parameters, runtime loading, and actual audible/bypass behavior require opening the set on the matching Ableton/Waves system.
+The direct Live XML preset-name fields are empty, but the embedded Waves XPst payloads above provide readable preset names and positional numeric grids. They are not a named-parameter export and do not prove runtime loading or audible bypass behavior. Use the matching Ableton/Waves environment plus Waves `.xps` export and screenshots for authoritative named values.
 
 The current `dante-20261206.xml` establishes the current 48-slot Ableton RX map and 27 Ableton TX→DM7 subscriptions. It includes 20 DM7-sourced channels, 18 direct Rio channels, 1 ULXD channel, and 9 unassigned RX entries. See [Dante Routing](dante-routing.md) for the exact mappings.
 
@@ -152,7 +195,7 @@ The current `dante-20261206.xml` establishes the current 48-slot Ableton RX map 
 
 | Classification | Question |
 |----------------|----------|
-| **Outside static exports; live/onsite confirmation required** | Do the Waves plugin binaries/presets load identically at runtime, and what exact numeric values are active inside each opaque processor-state blob? |
+| **Outside static exports; live/onsite confirmation required** | Do the Waves plugins/presets load identically at runtime, and what named controls correspond to the positional numeric grid? |
 | **Outside static exports; live/onsite confirmation required** | Do serialized true/false plugin states match the currently running audible/bypass state? |
 
 There are **no questions blocking the BLU-100 line diagram**. The BLU-100 DSP chain and analog Rio-to-BLU-to-speaker path are confirmed independently of the Ableton files.

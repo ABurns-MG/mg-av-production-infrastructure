@@ -25,7 +25,7 @@ The authoritative `dante-20261206.xml` snapshot resolves the Ableton mapping. MG
 | Category | Channels | Signals |
 |----------|----------|---------|
 | Drums | TX 1-6, 42 | Kick, snare, toms L/R, overheads L/R, hi-hat |
-| Instruments | TX 7-8, 21-22 | Bass, acoustic, keys L/R |
+| Instruments | TX 7-8 | Bass and acoustic |
 | Vocals | TX 9-15, 23 | FL1-7 and processed pastor vocal |
 | FX | TX 19-20 | Vocal harmonics and reverb |
 | Ambient/Choir | TX 29-32 | Choir L/R and crowd L/R |
@@ -70,7 +70,7 @@ Selected vocals/instruments are sent to Ableton Live for plugin processing and r
 ```
 DM7 selected channels / pre-broadcast L-R
     → Dante Out → MG-AVL-Ableton (Ableton Live)
-        → Plugin processing (181 ms chain)
+        → Plugin processing (181 ms historical 2025 chain reading; current latency unmeasured)
     → Dante In → DM7 processed return channels
         → BROADCST matrix bus
         → DM7 Omni 1 / MT3 (Broadcast L)

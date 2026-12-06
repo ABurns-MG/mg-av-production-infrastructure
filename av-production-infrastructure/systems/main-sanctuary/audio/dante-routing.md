@@ -113,8 +113,6 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 | 7 | Bass Processed | 07 - Bass Processed | Instrument processing |
 | 8 | Acoustic Processed | 08 - Acoustic Processed | Instrument processing |
 | 9 | HiHat Processed | 42 - HiHat Processed | Drum processing |
-| 31 | Keys L Processed | 21 - Keys L Processed | Keys processing |
-| 32 | Keys R Processed | 22 - Keys R Processed | Keys processing |
 | 45 | Choir L Processed | 29 - Choir L | Choir processing |
 | 46 | Choir R Processed | 30 - Choir R | Choir processing |
 | 61 | EG2L Processed | 17 - EG2 L Processed | Electric Guitar 2 L |
@@ -157,6 +155,8 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 | 27 | Keys L | SB27 - Keys L | Keyboard L |
 | 28 | Keys R | SB28 - Keys R | Keyboard R |
 | 29 | MD Mic | SB29 - MD Mic | Music Director mic |
+| 31 | Keys L Processed (DM7 label) | SB27 - Keys L | Current source is raw Rio3224 Keys L despite DM7 input label |
+| 32 | Keys R Processed (DM7 label) | SB28 - Keys R | Current source is raw Rio3224 Keys R despite DM7 input label |
 | 44 | Click (duplicate) | SB25 - Click | Click (for processing) |
 
 #### From Rio1608 (Drum Stage Box)
@@ -326,8 +326,6 @@ The current export has 48 RX entries: 20 sourced from the DM7, 18 from the Rio s
 | 18 | EG2 R Processed | RX 62 | Processed Electric Guitar 2 R |
 | 19 | Vox Harmonics RT | RX 77 | Vocal harmonics effect |
 | 20 | Vox Reverb RT | RX 78 | Vocal reverb effect |
-| 21 | Keys L Processed | RX 31 | Processed keys L |
-| 22 | Keys R Processed | RX 32 | Processed keys R |
 | 23 | PD Vox Processed | RX 74 | Processed pastor vocal |
 | 29 | Choir L | RX 45 | Processed choir L |
 | 30 | Choir R | RX 46 | Processed choir R |

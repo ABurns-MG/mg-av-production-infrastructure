@@ -106,7 +106,7 @@ Read-only inspection of `MG-20261206.als` found 7 GroupTracks, 42 AudioTracks, 2
 - VOX Harmonics: Waves Harmony Mono/Stereo
 - Broadcast Master: Abbey Road TG Mastering Live Stereo → L4 Ultramaximizer Stereo → WLM Plus Stereo
 
-The new snapshot's preset-name fields are empty, so earlier readable preset labels are retained only as historical comparison evidence, not current project metadata. The only saved-off plugin states exposed in the new file are TRACT and Feedback Hunter on Stereo A, Stagemon, Monitor A, and Foyer; runtime loading and audible bypass still require Ableton/Waves verification. See [Ableton Processing Snapshot](ableton-template-analysis.md).
+Decoded Waves XPst payloads in the new snapshot confirm the current Broadcast presets as Abbey Road TG `MG Abbey Mastering Default`, L4 `Smooth Impact`, and WLM `YouTube`; vocal chains include Tune Real-Time `Tight Correction C Major`, StudioVerse `MercyGate Church Female Vox`, and IDX LIVE `Vocal To Front` on FL1–FL6. The embedded grids are positional rather than named-parameter exports. Only TRACT and Feedback Hunter on Stereo A, Stagemon, Monitor A, and Foyer are saved off; runtime loading and audible bypass still require Ableton/Waves verification. See [Ableton Processing Snapshot](ableton-template-analysis.md).
 
 ### FX Returns (Ch 115–124)
 
