@@ -123,7 +123,7 @@ Rio3224  Rio1608  KLANG   Shure   AVIO-DAO2s      Workstations
 | Choir Monitors | Rio3224 RX 3-4 | Mon A/B Stage (TX 143-144) | Analog XLR 3-4 → BLU-100 → 2× Alto TX410 |
 | IEM Processing | KLANG-IEM | 49+ channels | Personal monitor mixes |
 | Broadcast Output | DM7 Omni 1/2 (MT3/MT4) | 2 ch analog XLR | User-confirmed current SE-3200 path |
-| Ableton Processing | MG-AVL-Ableton | 48 RX entries: 39 subscribed (20 DM7, 18 Rio, 1 ULXD) and 9 unassigned; 27 active returns | Exact channel map from `dante-20261206.xml` is documented in `dante-routing.md` |
+| Ableton Processing | MG-AVL-Ableton | 48 RX entries: 39 subscribed (20 DM7 TX, 11 Rio1608 TX, 7 Rio3224 TX, 1 ULXD TX) and 9 unassigned; 27 active returns | Counts are by Dante transmitter, not physical origin; exact map in `dante-routing.md` |
 | Allen & Heath | AllenHth-2182fc | 40 channels | Secondary console/recording |
 
 ---

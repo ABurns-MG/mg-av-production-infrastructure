@@ -196,10 +196,10 @@ flowchart TD
 	RIO16 -->|"Dante / 16 TX + 8 RX"| DM7
 	DANTE --> DM7
 
-	DM7 -->|"20 DM7-sourced Ableton RX channels"| ABLETON
-	RIO32 -->|"7 direct Rio3224 RX subscriptions"| ABLETON
-	RIO16 -->|"11 direct Rio1608 RX subscriptions"| ABLETON
-	WIRELESS -->|"1 direct HDST-1 subscription"| ABLETON
+	DM7 -->|"Dante TX: 20 subscribed channels"| ABLETON
+	RIO32 -->|"Dante TX: 7 subscribed channels"| ABLETON
+	RIO16 -->|"Dante TX: 11 subscribed channels"| ABLETON
+	WIRELESS -->|"ULXD Dante TX: 1 HDST-1 channel"| ABLETON
 	ABLETON -->|"27 active TX-to-DM7 subscriptions"| DM7
 	DM7 -->|"Dante mixes"| KLANG
 	KLANG --> IEM_AVIO

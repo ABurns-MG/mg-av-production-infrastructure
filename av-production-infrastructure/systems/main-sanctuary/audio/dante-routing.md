@@ -250,7 +250,7 @@ Dante device names encode the **last 3 bytes of the Dante NIC MAC address** as a
 
 ### Ableton RX Channels (Current 2026-12-06 Subscriptions)
 
-The current export has 48 RX entries: 20 sourced from the DM7, 18 from the Rio stage boxes, 1 from ULXD, and 9 unassigned. Within RX 1–24, RX 20 is the unassigned slot; RX 10 is active Rio1608 OH L, not a spare.
+The current export has 48 RX entries: 20 whose Dante transmitter is DM7, 11 transmitted by Rio1608, 7 transmitted by Rio3224, 1 transmitted by ULXD4Q, and 9 unassigned. “Transmitter” means the subscribed-device value in the XML; it must not be confused with the physical source origin. Within RX 1–24, RX 20 is unassigned; RX 10 is actively transmitted by Rio1608 OH L.
 
 | RX Ch | Exact RX Label | Subscribed Device | Source TX / Label |
 |-------|----------------|-------------------|-------------------|

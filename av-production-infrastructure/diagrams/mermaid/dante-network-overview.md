@@ -43,10 +43,10 @@ flowchart TD
 	RIO16 -->|"Dante inputs"| DM7
 	ULXD -->|"Dante inputs"| DM7
 	PLAY -->|"Dante playback"| DM7
-	DM7 -->|"20 subscribed DM7 feeds"| ABL
-	RIO32 -->|"7 Rio3224 feeds"| ABL
-	RIO16 -->|"11 Rio1608 feeds"| ABL
-	ULXD -->|"1 wireless feed"| ABL
+	DM7 -->|"20 subscribed Dante TX channels"| ABL
+	RIO32 -->|"Dante TX: 7 subscribed channels"| ABL
+	RIO16 -->|"Dante TX: 11 subscribed channels"| ABL
+	ULXD -->|"Dante TX: 1 subscribed channel"| ABL
 	ABL -->|"27 active TX-to-DM7 subscriptions"| DM7
 
 	DM7 -->|"TX 135-136 / 143-144"| RIO32
@@ -67,13 +67,19 @@ flowchart TD
 	KLANG --> AVIO
 ```
 
-## Ableton Outboard Loop
+## Ableton Dante Ingress and Returns
 
 ```mermaid
 flowchart LR
 	subgraph DM7["DM7"]
-		DM7_TX["20 current DM7-sourced RX subscriptions"]
+		DM7_TX["20 subscriptions where DM7 is<br/>the Dante transmitter"]
 		DM7_RX["27 active Ableton TX→DM7 subscriptions"]
+	end
+
+	subgraph DIRECT["Direct Stage/Wireless Dante Transmitters"]
+		DIRECT_RIO16["Rio1608 TX<br/>11 subscriptions"]
+		DIRECT_RIO32["Rio3224 TX<br/>7 subscriptions"]
+		DIRECT_ULXD["ULXD4Q TX<br/>1 subscription"]
 	end
 
 	subgraph ABL["MG-AVL-Ableton"]
@@ -83,6 +89,9 @@ flowchart LR
 	end
 
 	DM7_TX -->|"Dante; MG-AVL receiver latency not exported"| ABL_RX
+	DIRECT_RIO16 --> ABL_RX
+	DIRECT_RIO32 --> ABL_RX
+	DIRECT_ULXD --> ABL_RX
 	ABL_RX --> ABL_PLUGIN
 	ABL_PLUGIN --> ABL_TX
 	ABL_TX -->|"Dante; DM7 receiver setting 5 ms"| DM7_RX
@@ -92,7 +101,8 @@ flowchart LR
 
 - The DM7 is the preferred Dante clock master at 48 kHz.
 - The BLU-100 is shown as an analog continuation, not a Dante endpoint.
-- Ableton RX 1–48 contains 20 DM7 feeds, 18 direct Rio feeds, 1 ULXD feed, and 9 unassigned slots.
+- The diagram arrows above use **Dante transmitter** semantics: Ableton is subscribed directly to Rio1608 TX for 11 channels, Rio3224 TX for 7, ULXD4Q TX for 1, and DM7 TX for 20.
+- “Signal origin” is separate. A signal may originally be created or patched at a Rio/ULXD stage device, but the subscription record names the transmitting device that actually supplies the Ableton RX channel.
 - RX 10 is subscribed to Rio1608 OH L. RX 20 is the unassigned slot in the 1–24 range.
 - The 27 MG-AVL-Ableton→DM7 return routes are confirmed by the 2026-12-06 Dante export.
 - The 5 ms value is a DM7 receiver/device field; MG-AVL-Ableton has no `<unicast_latency>` field in the export.
