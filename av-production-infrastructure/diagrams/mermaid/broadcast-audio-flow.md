@@ -4,17 +4,9 @@
 
 ```mermaid
 flowchart LR
-	subgraph STAGE["Stage Inputs"]
-		MIC[Microphones<br/>FL1-5, Pastor, MC1]
-		INST[Instruments<br/>Bass, EG1-2, Acoustic]
-		DRUMS[Drums<br/>Kick, Snare, Rack 1-2, Floor Tom]
-		KEYS[Keys<br/>Keys L/R, Keys 2 L/R]
-		CROWD[Crowd Mics<br/>Crowd 1-2]
-	end
-
 	subgraph DM7_OUT["Y001-Yamaha-DM7-c9a984<br/>(Clock Master)"]
-		DM7_MIX[DM7 Mixing Engine]
-		DM7_DOUT[Dante TX<br/>Direct Outs]
+		DM7_MIX["Pre-broadcast send source<br/>Dante TX 61/62"]
+		DM7_PRE["Dante TX 61/62<br/>Pre BCast Audio L/R"]
 	end
 
 	subgraph DANTE_NET["Dante snapshot 2026-12-06"]
@@ -23,15 +15,15 @@ flowchart LR
 	end
 
 	subgraph ABLETON["MG-AVL-Ableton<br/>Ableton Live (DVS macOS)"]
-		ABL_RX["39 subscribed RX<br/>20 DM7 + 18 Rio + 1 ULXD"]
-		ABL_PROC["Old plugin set<br/>181 ms — historical 2025-01-15"]
-		ABL_IO["Old runtime<br/>10.7 ms — historical 2025-01-15"]
-		ABL_TX[27 active TX-to-DM7 returns<br/>Confirmed by current export]
+		ABL_RX["DVS RX 47/48<br/>Broadcast L/R"]
+		ABL_PROC["Broadcast Master<br/>Current devices; runtime delay unmeasured"]
+		ABL_IO["Ableton I/O + buffers<br/>Current value unmeasured"]
+		ABL_TX["DVS TX 47/48<br/>Broad L/R Processed"]
 	end
 
 	subgraph DM7_IN["DM7 Return Path"]
-		DM7_RX[DM7 Dante RX<br/>Processed Returns]
-		DM7_BCAST["Broadcast Bus<br/>~1 ms specification-derived"]
+		DM7_RX["DM7 RX 81/82<br/>Broadcast L/R Processed"]
+		DM7_BCAST["BROADCST Matrix 3/4<br/>Double-patched output"]
 	end
 
 	subgraph SE3200["Datavideo SE-3200"]
@@ -51,13 +43,8 @@ flowchart LR
 		SE_VID --> SE_PGM
 	end
 
-	MIC --> DM7_MIX
-	INST --> DM7_MIX
-	DRUMS --> DM7_MIX
-	KEYS --> DM7_MIX
-	CROWD --> DM7_MIX
-	DM7_MIX --> DM7_DOUT
-	DM7_DOUT --> D_SEND
+	DM7_MIX --> DM7_PRE
+	DM7_PRE --> D_SEND
 	D_SEND --> ABL_RX
 	ABL_RX --> ABL_IO
 	ABL_IO --> ABL_PROC
@@ -116,6 +103,7 @@ flowchart LR
 	subgraph TX["Ableton TX (TO DM7)"]
 		TX_D[Drums: Kick, Snare,<br/>Toms, Overheads, HiHat<br/>TX 1-6, 42]
 		TX_I[Bass, Acoustic<br/>TX 7-8]
+		TX_EG2[EG2 L/R<br/>TX 17-18]
 		TX_V[Vocals: FL1-7<br/>TX 9-15]
 		TX_S[Pastor<br/>TX 23]
 		TX_A[Choir + Crowd L/R<br/>TX 29-32]
@@ -129,6 +117,7 @@ flowchart LR
 	RX_DM7 --> P
 	P --> TX_D
 	P --> TX_I
+	P --> TX_EG2
 	P --> TX_V
 	P --> TX_S
 	P --> TX_A

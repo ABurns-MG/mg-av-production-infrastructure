@@ -1,7 +1,7 @@
 # Main Sanctuary – Output Zones & Signal Flow
 
-> **Source:** DM7 Editor AppData + Dante Controller export + user clarifications  
-> **Last Updated:** 2026-12-05
+> **Source:** DM7 Editor AppData + `dante-20261206.xml` + `MG-20261206.audioarchitect` + user clarifications
+> **Last Updated:** 2026-12-06
 
 ---
 
@@ -40,11 +40,11 @@
 | **Dante TX** | DM7 TX 135 (ST A L), TX 136 (ST A R) |
 | **Dante RX** | Rio3224 RX 1, RX 2 |
 | **Physical Output** | Rio3224-D2 analog outputs 1–2 → BSS London BLU-100 Analog Input Card A |
-| **BLU-100 Processing** | Main L/R → -6 dB trims → Left/Right arrays; summed L+R → Center array and Subs |
+| **BLU-100 Processing (2026 export)** | Main L/R → -4 dB trims → Left/Right arrays; summed L+R → Center array and Subs; arrays 80 Hz/~20 kHz 24 dB/oct L-R, subs 30/80 Hz, compressors saved bypassed |
 | **Speakers** | JBL VRX932LAP triple-hung L/C/R arrays; 2× JBL VRX918SP flown behind center |
 | **Signal** | Full FOH mix — all sources summed via channel faders |
 
-> **Correction:** This supersedes the prior simplified path that showed Rio3224 analog outputs 1–2 going directly to the Main PA amplifiers. The confirmed path includes the BSS London BLU-100 between the Rio3224 and the JBL powered loudspeakers. See [BLU-100 Processing](blu100-processing.md) for the complete filter, EQ, dynamics, delay, and limiter settings.
+> **Correction:** This supersedes the prior simplified path that showed Rio3224 analog outputs 1–2 going directly to the Main PA amplifiers. The confirmed path includes the BSS London BLU-100 between the Rio3224 and the JBL powered loudspeakers. See [BLU-100 Processing](blu100-processing.md) for the current 2026-12-06 filter, EQ, dynamics, delay, and limiter extraction.
 
 ---
 
@@ -350,7 +350,7 @@ flowchart TD
 	DM7["DM7 Console"]
 
 	subgraph House["FOH House PA"]
-		STA["ST A L/R"] --> RIO_OUT["Rio3224 Analog Out 1-2"] --> BLU_MAIN["BLU-100<br/>L/C/R Arrays + Subs"]
+		STA["ST A L/R"] --> RIO_OUT["Rio3224 Analog Out 1-2"] --> BLU_MAIN["BLU-100<br/>L/C/R 80 Hz L-R<br/>Subs 30/80 Hz"]
 		BLU_MAIN --> JBL["JBL VRX932LAP Arrays<br/>2× JBL VRX918SP"]
 	end
 
@@ -395,7 +395,8 @@ flowchart TD
 ## Related Documents
 
 - [DM7 Channel Map](dm7-channel-map.md) — Full 144-channel list with sources
-- [BLU-100 Processing](blu100-processing.md) — Hardware layout, six-zone DSP parameters, and end-to-end diagram
+- [BLU-100 Processing](blu100-processing.md) — Current 2026-12-06 six-zone DSP extraction and end-to-end diagram
+- [BLU-100 2026 Snapshot](blu100-snapshot-20261206.md) — Sanitized provenance, wiring, raw fields, and decode summary
 - [Dante Routing](dante-routing.md) — Network-level subscriptions
 - [Broadcast Sync](../broadcast/sync.md) — Current 0 ms user setting, historical 46 ms test, and open polarity/internal-delay validation
 - [Dante Full Topology](../../../diagrams/mermaid/dante-full-topology.md) — Network diagram

@@ -1,6 +1,6 @@
 # Dante Full Topology – Main Sanctuary
 
-> Generated from `dante-20261206.xml` and refreshed with `MG-20261206.als`
+> Generated from `dante-20261206.xml`, `MG-20261206.als`, and `MG-20261206.audioarchitect`
 
 ## Complete Signal Flow
 
@@ -50,7 +50,7 @@ flowchart TD
 		HS7["Yamaha HS7<br/>Broadcast Room"]
 		SE["Datavideo SE-3200"]
 		AH["AllenHth-2182fc<br/>192.168.10.22<br/>Allen & Heath (Recorder)"]
-		BLU["BSS Soundweb London BLU-100<br/>Analog processing<br/>10.0.250.98"]
+		BLU["BSS Soundweb London BLU-100<br/>2026: 80/20 kHz L-R arrays<br/>30/80 kHz subs<br/>10.0.250.98"]
 		JBL["JBL VRX932LAP L/C/R<br/>+ 2× VRX918SP"]
 		ALTO["2× Alto TX410<br/>Choir monitors"]
 		MEYER["Active Meyer Speaker<br/>Model/connector pending"]

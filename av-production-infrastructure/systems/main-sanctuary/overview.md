@@ -48,7 +48,7 @@ The 2025 test historically established 46 ms, but the current user delay control
 | NovaStar | LED wall processor | 10.0.250.26 | IMAG display processing |
 | ATEM 2M/E | LED wall super source | 10.0.250.87 | Blackmagic compositing |
 | BCast-Audio (AVIO) | Broadcast Room monitoring | DHCP | MAC 00:1D:C1:54:69:92 → Apollo Twin → HS7; parallel to Omni/SE-3200 branch |
-| BSS Soundweb London BLU-100 | Main PA + choir DSP | 10.0.250.98 | Analog crossover, EQ, dynamics, delay, and limiting |
+| BSS Soundweb London BLU-100 | Main PA + choir DSP | 10.0.250.98 | Current 2026 export: 80 Hz/~20 kHz L-R arrays, 30/80 Hz subs, 50 Hz/~20 kHz Butterworth monitors |
 | Crown CDi 1000 | Foyer amplifier | — | 70V distributed |
 | Biamp Tesira | Hallway DSP | — | Zone routing from SDI de-embed |
 | Blackmagic 40×40 | SDI distribution | — | Program to hallways/rooms |

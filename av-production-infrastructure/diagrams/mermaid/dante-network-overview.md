@@ -1,6 +1,6 @@
 # Dante Network Topology – Main Sanctuary
 
-> **Current source:** `dante-20261206.xml` + `MG-20261206.als`
+> **Current source:** `dante-20261206.xml` + `MG-20261206.als` + `MG-20261206.audioarchitect`
 > **Latency scope:** DM7/Rio receiver field 5 ms; BCast-Audio 1 ms as inventory-only snapshot data; MG-AVL-Ableton has no exported latency field
 
 ## Device Topology
@@ -32,7 +32,7 @@ flowchart TD
 		APOLLO["Universal Audio<br/>Apollo Twin"]
 		HS7["Yamaha HS7<br/>Broadcast Room"]
 		SE["SE-3200<br/>User delay 0 ms"]
-		BLU["BLU-100 analog DSP"]
+		BLU["BLU-100 analog DSP<br/>2026 export"]
 		JBL["JBL VRX932LAP / VRX918SP"]
 		ALTO["2× Alto TX410"]
 		MEYER["Active Meyer Speaker<br/>Model/connector pending"]

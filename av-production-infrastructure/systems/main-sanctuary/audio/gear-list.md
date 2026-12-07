@@ -1,7 +1,7 @@
 # Main Sanctuary – Audio Gear List
 
 > **Source:** UniFi client inventory, Dante XML, DM7 Editor cache  
-> **Last Updated:** 2026-12-05
+> **Last Updated:** 2026-12-06
 
 ---
 
@@ -49,7 +49,7 @@
 
 | Item | Model | Location | IP | Notes |
 |------|-------|----------|-----|-------|
-| Zone Processor | BSS Soundweb London BLU-100 | AVL rack | 10.0.250.98 | Main PA crossover, EQ, dynamics, delay, and limiting; choir monitors |
+| Zone Processor | BSS Soundweb London BLU-100 | AVL rack | 10.0.250.98 | Main PA/choir DSP; six chains present in 2026-12-06 offline export (live load not proven) |
 
 ## Networking (Audio)
 

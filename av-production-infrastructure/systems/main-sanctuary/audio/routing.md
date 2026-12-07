@@ -94,6 +94,7 @@ DM7 selected channels / pre-broadcast L-R
 - [Audio Latency](latency.md) – Measured latency per segment
 - [Broadcast Sync](../broadcast/sync.md) – A/V sync compensation
 - [BLU-100 Processing](blu100-processing.md) – Six-zone DSP and complete line diagram
+- [BLU-100 2026 Snapshot](blu100-snapshot-20261206.md) – Source identity, wiring, current parameters, and raw-state limits
 - [Ableton Template Analysis](ableton-template-analysis.md) – Saved Waves chains and external-port labels
 - [Broadcast Audio Flow Diagram](../../../diagrams/mermaid/broadcast-audio-flow.md) – Mermaid diagrams
 - [Console Settings](console-settings.md) – DM7 configuration
