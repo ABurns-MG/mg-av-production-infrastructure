@@ -85,11 +85,11 @@ flowchart TD
 	DM7 -->|"STAGEMON TX 132"| RIO32
 	RIO32 -->|"RX/output 16"| MEYER
 
-	%% Processing loop
-	DM7 -->|"20 DM7-sourced channels<br/>Exact 2026-12-06 mapping"| ABL
-	RIO32 -->|"Rio3224: 7 direct channels"| ABL
-	RIO16 -->|"Rio1608: 11 direct channels"| ABL
-	ULXD2 -->|"HDST-1: 1 direct channel"| ABL
+	%% Ableton Dante ingress and returns
+	DM7 -->|"Dante TX: 20 subscriptions"| ABL
+	RIO32 -->|"Dante TX: 7 subscriptions"| ABL
+	RIO16 -->|"Dante TX: 11 subscriptions"| ABL
+	ULXD2 -->|"Dante TX: HDST-1, 1 subscription"| ABL
 	ABL -->|"27 TX-to-DM7 subscriptions<br/>Exact 2026-12-06 mapping"| DM7
 
 	%% Playback to DM7

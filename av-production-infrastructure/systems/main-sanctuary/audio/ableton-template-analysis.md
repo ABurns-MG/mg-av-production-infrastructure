@@ -187,7 +187,7 @@ The saved external-port numbers are evidence of Ableton's configured I/O targets
 
 The direct Live XML preset-name fields are empty, but the embedded Waves XPst payloads above provide readable preset names and positional numeric grids. They are not a named-parameter export and do not prove runtime loading or audible bypass behavior. Use the matching Ableton/Waves environment plus Waves `.xps` export and screenshots for authoritative named values.
 
-The current `dante-20261206.xml` establishes the current 48-slot Ableton RX map and 27 Ableton TX→DM7 subscriptions. It includes 20 DM7-sourced channels, 18 direct Rio channels, 1 ULXD channel, and 9 unassigned RX entries. See [Dante Routing](dante-routing.md) for the exact mappings.
+The current `dante-20261206.xml` establishes the current 48-slot Ableton RX map and 27 Ableton TX→DM7 subscriptions. Its transmitter counts are 20 DM7, 11 Rio1608, 7 Rio3224, 1 ULXD4Q, and 9 unassigned. “Transmitter” is the Dante subscription device; it is not necessarily the original physical sound source. The direct Rio arrows in topology diagrams are therefore correct. See [Dante Routing](dante-routing.md) for the exact mappings.
 
 ---
 

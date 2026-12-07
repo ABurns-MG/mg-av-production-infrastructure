@@ -8,16 +8,16 @@ All audio signal paths for the Main Sanctuary including Dante network audio, ana
 
 ### Summary
 
-The authoritative `dante-20261206.xml` snapshot resolves the Ableton mapping. MG-AVL-Ableton has 48 RX entries: 39 subscribed and 9 unassigned. Its subscriptions include 20 DM7-sourced channels, 18 Rio stage-box channels, and 1 ULXD channel. Ableton therefore does receive selected Rio and wireless channels directly as well as DM7 Outboard/group/direct outputs. Ableton TX returns 27 active channels to the DM7. The exact current subscriptions are in [Dante Routing](dante-routing.md).
+The authoritative `dante-20261206.xml` snapshot resolves the Ableton mapping. MG-AVL-Ableton has 48 RX entries: 39 subscribed and 9 unassigned. The **Dante transmitter** is Rio1608 for 11 subscriptions, Rio3224 for 7, ULXD4Q for 1, and DM7 for 20. Ableton therefore receives 19 channels directly from Rio/ULXD Dante transmitters; “source origin” and “Dante transmitter” must not be conflated. Ableton TX returns 27 active channels to the DM7. The exact current subscriptions are in [Dante Routing](dante-routing.md).
 
 ### Current Sources → Ableton
 
 | Source group | Ableton RX | Count | Notes |
 |--------------|-------------|-------|-------|
-| Rio1608 | 1–10, 42 | 11 | Drums and hi-hat subscribe directly from the stage box |
-| Rio3224 | 11–12, 31–33, 45–46 | 7 | Bass, acoustic, choir, and keys subscribe directly |
-| DM7 | 13–19, 21–24, 29–30, 35–36, 40, 43–44, 47–48 | 20 | Outboard vocals/guitars plus LV, groups, crowd, measurement, click/guide, and pre-broadcast |
-| ULXD4Q | 26 | 1 | Pastor headset |
+| Rio1608 Dante TX | 1–10, 42 | 11 | XML subscription device is Rio1608 |
+| Rio3224 Dante TX | 11–12, 31–33, 45–46 | 7 | XML subscription device is Rio3224 |
+| DM7 Dante TX | 13–19, 21–24, 29–30, 35–36, 40, 43–44, 47–48 | 20 | XML subscription device is DM7 |
+| ULXD4Q Dante TX | 26 | 1 | XML subscription device is ULXD4Q-eacb78 |
 | Unassigned | 20, 25, 27–28, 34, 37–39, 41 | 9 | RX 20 is the gap in the 1–24 range; RX 10 is active OH L, not spare |
 
 ### Ableton → DM7 (27 active channels in the 2026-12-06 Dante snapshot)
@@ -36,8 +36,8 @@ The authoritative `dante-20261206.xml` snapshot resolves the Ableton mapping. MG
 
 | Channel | Source | Destination | Notes |
 |---------|--------|-------------|-------|
-| DM7-sourced channels (20 subscriptions) | DM7 Outboard/group/direct outputs | MG-AVL-Ableton | Exact source channel mapping in `dante-20261206.xml` |
-| Rio/ULXD channels (19 subscriptions) | Rio1608, Rio3224, ULXD4Q | MG-AVL-Ableton | Direct stage-box/wireless subscriptions; not DM7 Outboard sends |
+| DM7 Dante TX channels (20 subscriptions) | DM7 Outboard/group/direct TX | MG-AVL-Ableton | Dante transmitter is DM7; physical origin may precede that TX |
+| Rio/ULXD Dante TX channels (19 subscriptions) | Rio1608, Rio3224, ULXD4Q TX | MG-AVL-Ableton | Direct Dante transmitters; not DM7 TX or DM7 Outboard sends |
 | Active processed/monitoring returns (27 subscriptions) | MG-AVL-Ableton | DM7 RX channels | Exact return mappings in `dante-20261206.xml` |
 | Broadcast program | DM7 BROADCST | Omni 1/2 (MT3/MT4) → SE-3200 | Direct analog XLR; current user delay 0 ms |
 | Broadcast Room monitor | DM7 BROADCST | Dante TX 63/64 → AVIO MAC 00:1D:C1:54:69:92 → Apollo Twin → HS7 | Parallel monitoring branch |
