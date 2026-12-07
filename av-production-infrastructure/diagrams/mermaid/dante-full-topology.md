@@ -1,6 +1,6 @@
 # Dante Full Topology – Main Sanctuary
 
-> Generated from `Dante-config-20260524.xml`
+> Generated from `dante-20261206.xml`, `MG-20261206.als`, and `MG-20261206.audioarchitect`
 
 ## Complete Signal Flow
 
@@ -45,8 +45,15 @@ flowchart TD
 	end
 
 	subgraph Outputs["Audio Outputs"]
-		BCAST["BCast-Audio<br/>AVIO-DAO2 → SE-3200"]
+		BCAST["BCast-Audio AVIO<br/>00:1D:C1:54:69:92"]
+		APOLLO["Universal Audio Apollo Twin"]
+		HS7["Yamaha HS7<br/>Broadcast Room"]
+		SE["Datavideo SE-3200"]
 		AH["AllenHth-2182fc<br/>192.168.10.22<br/>Allen & Heath (Recorder)"]
+		BLU["BSS Soundweb London BLU-100<br/>2026: 80/20 kHz L-R arrays<br/>30/80 kHz subs<br/>10.0.250.98"]
+		JBL["JBL VRX932LAP L/C/R<br/>+ 2× VRX918SP"]
+		ALTO["2× Alto TX410<br/>Choir monitors"]
+		MEYER["Active Meyer Speaker<br/>Model/connector pending"]
 	end
 
 	%% Stage inputs to DM7 and KLANG
@@ -64,12 +71,26 @@ flowchart TD
 	%% DM7 outputs
 	DM7 -->|"TX 135-136 (ST A L/R)"| RIO32
 	DM7 -->|"TX 143-144 (Mon A/B)"| RIO32
-	DM7 -->|"TX 63-64 (Post BCast)"| BCAST
+	DM7 -->|"TX 63-64<br/>Broadcast Room monitor"| BCAST
+	BCAST --> APOLLO --> HS7
+	DM7 -->|"Omni 1/2 MT3/MT4<br/>Broadcast L/R analog XLR"| SE
 	DM7 -->|"40 Direct Outs"| AH
 	DM7 -->|"49+ Channels"| KLANG
 
+	%% Rio analog continuation to BLU-100
+	RIO32 -->|"Analog XLR outputs 1-2<br/>Main L/R"| BLU
+	RIO32 -->|"Analog XLR outputs 3-4<br/>Choir Mon A/B"| BLU
+	BLU -->|"Analog outputs Card D"| JBL
+	BLU -->|"Analog outputs Card E"| ALTO
+	DM7 -->|"STAGEMON TX 132"| RIO32
+	RIO32 -->|"RX/output 16"| MEYER
+
 	%% Processing loop
-	DM7 <-->|"27+ Processed Returns"| ABL
+	DM7 -->|"20 DM7-sourced channels<br/>Exact 2026-12-06 mapping"| ABL
+	RIO32 -->|"Rio3224: 7 direct channels"| ABL
+	RIO16 -->|"Rio1608: 11 direct channels"| ABL
+	ULXD2 -->|"HDST-1: 1 direct channel"| ABL
+	ABL -->|"27 TX-to-DM7 subscriptions<br/>Exact 2026-12-06 mapping"| DM7
 
 	%% Playback to DM7
 	JD -->|"30ch Stems"| DM7
@@ -111,8 +132,7 @@ flowchart LR
 ```mermaid
 flowchart LR
 	Sources["Stage Inputs"] --> DM7["DM7<br/>Mix + Bus"]
-	DM7 -->|"TX 63-64<br/>Post BCast L/R"| BCAST["BCast-Audio<br/>AVIO-DAO2"]
-	BCAST -->|"Analog Out"| SE3200["SE-3200<br/>+46ms delay"]
+	DM7 -->|"Omni 1/2 (MT3/MT4)<br/>Broadcast L/R analog XLR"| SE3200["SE-3200<br/>User delay 0 ms<br/>Internal delay unknown"]
 	SE3200 --> Stream["Livestream"]
 
 	DM7 -->|"Pre BCast L/R<br/>(TX 61-62)"| ABL["Ableton"]

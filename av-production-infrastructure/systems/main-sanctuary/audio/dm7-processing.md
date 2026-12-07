@@ -97,6 +97,17 @@
 
 > **Note:** Processed returns from Ableton use default/flat console processing since the heavy lifting (EQ, compression, saturation, FX) is done in Ableton's plugin chain.
 
+### Ableton / Waves Template Evidence
+
+Read-only inspection of `MG-20261206.als` found 7 GroupTracks, 42 AudioTracks, 2 ReturnTracks, and 0 MidiTracks. The saved project exposes these serialized plugin chains:
+
+- FL1–FL6: Waves Tune Real-Time Mono → StudioVerse Audio Effects Mono/Stereo → IDX LIVE Intelligent Dynamics Mono
+- FL7 and JD Vox: Waves Tune Real-Time Mono → StudioVerse Audio Effects Mono/Stereo
+- VOX Harmonics: Waves Harmony Mono/Stereo
+- Broadcast Master: Abbey Road TG Mastering Live Stereo → L4 Ultramaximizer Stereo → WLM Plus Stereo
+
+Decoded Waves XPst payloads in the new snapshot confirm the current Broadcast presets as Abbey Road TG `MG Abbey Mastering Default`, L4 `Smooth Impact`, and WLM `YouTube`; vocal chains include Tune Real-Time `Tight Correction C Major`, StudioVerse `MercyGate Church Female Vox`, and IDX LIVE `Vocal To Front` on FL1–FL6. The embedded grids are positional rather than named-parameter exports. Only TRACT and Feedback Hunter on Stereo A, Stagemon, Monitor A, and Foyer are saved off; runtime loading and audible bypass still require Ableton/Waves verification. See [Ableton Processing Snapshot](ableton-template-analysis.md).
+
 ### FX Returns (Ch 115–124)
 
 | Ch | Name | EQ | Gate | Compressor | Notes |
@@ -157,3 +168,5 @@ Extracted from Setup file — these are the quick-access mix send views:
 - [DM7 Channel Map](dm7-channel-map.md) — Full channel inventory
 - [Output Zones](output-zones.md) — Physical output destinations
 - [Dante Routing](dante-routing.md) — Network subscriptions
+- [Ableton Template Analysis](ableton-template-analysis.md) — Saved track, plugin, preset, and port inventory
+- [BLU-100 Processing](blu100-processing.md) — House and choir analog DSP

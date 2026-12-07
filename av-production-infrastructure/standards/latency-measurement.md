@@ -47,6 +47,8 @@ Date: 2024-01-15
 Conditions: 1080p60, SDI input, PGM output
 ```
 
+This is an example of a dated historical result, not a statement that 46 ms is the current Main Sanctuary SE-3200 user setting.
+
 ## Re-measurement Triggers
 
 Re-measure latency whenever:

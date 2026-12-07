@@ -1,79 +1,98 @@
 # Dante Network Topology – Main Sanctuary
 
-## Device Topology (Known Devices)
+> **Current source:** `dante-20261206.xml` + `MG-20261206.als` + `MG-20261206.audioarchitect`
+> **Latency scope:** DM7/Rio receiver field 5 ms; BCast-Audio 1 ms as inventory-only snapshot data; MG-AVL-Ableton has no exported latency field
+
+## Device Topology
 
 ```mermaid
 flowchart TD
 	subgraph CLOCK["Clock Domain"]
-		DM7["Y001-Yamaha-DM7-c9a984<br/>Yamaha DM7<br/>★ CLOCK MASTER<br/>FOH + Broadcast Mixing"]
+		DM7["Y001-Yamaha-DM7-c9a984<br/>Yamaha DM7<br/>★ Clock master"]
 	end
 
-	subgraph WORKSTATIONS["Workstations"]
-		ABL["MGC-LC-L-AVL-001<br/>Dante Virtual Soundcard (macOS)<br/>Ableton Live<br/>32 TX / 32 RX"]
+	subgraph STAGE["Stage Inputs and Outputs"]
+		RIO32["Rio3224-D2<br/>32 TX / 24 RX"]
+		RIO16["Rio1608-D2<br/>16 TX / 8 RX"]
+		ULXD["2× Shure ULXD4Q"]
 	end
 
-	subgraph PENDING["Other Devices (20+ pending full export)"]
-		DEV1["Stage Box(es)?"]
-		DEV2["Monitor Console?"]
-		DEV3["Recording PC?"]
-		DEV4["Other I/O?"]
+	subgraph WORKSTATIONS["Dante Workstations"]
+		ABL["MG-AVL-Ableton<br/>Dante Virtual Soundcard<br/>Ableton Live"]
+		PLAY["Playback + Presentation Macs"]
 	end
 
-	subgraph NETWORK["Dante Network Infrastructure"]
-		SW["Network Switch(es)<br/>(Model TBD)"]
+	subgraph MONITOR["Monitoring"]
+		KLANG["KLANG-IEM<br/>Personal mix engine"]
+		AVIO["12× AVIO-DAO2"]
 	end
 
-	DM7 <-->|"Dante<br/>48kHz"| SW
-	ABL <-->|"Dante<br/>48kHz"| SW
-	DEV1 <-->|"Dante"| SW
-	DEV2 <-->|"Dante"| SW
-	DEV3 <-->|"Dante"| SW
-	DEV4 <-->|"Dante"| SW
+	subgraph OUTPUT["Physical Audio Destinations"]
+		BCAST["BCast-Audio AVIO<br/>MAC 00:1D:C1:54:69:92"]
+		APOLLO["Universal Audio<br/>Apollo Twin"]
+		HS7["Yamaha HS7<br/>Broadcast Room"]
+		SE["SE-3200<br/>User delay 0 ms"]
+		BLU["BLU-100 analog DSP<br/>2026 export"]
+		JBL["JBL VRX932LAP / VRX918SP"]
+		ALTO["2× Alto TX410"]
+		MEYER["Active Meyer Speaker<br/>Model/connector pending"]
+		RIO_MEYER["Rio3224 RX/output 16"]
+	end
 
-	style DM7 fill:#4dabf7,color:#fff
-	style ABL fill:#69db7c,color:#fff
-	style PENDING fill:#ffe066,color:#333
+	RIO32 -->|"Dante inputs"| DM7
+	RIO16 -->|"Dante inputs"| DM7
+	ULXD -->|"Dante inputs"| DM7
+	PLAY -->|"Dante playback"| DM7
+	DM7 -->|"20 subscribed DM7 feeds"| ABL
+	RIO32 -->|"7 Rio3224 feeds"| ABL
+	RIO16 -->|"11 Rio1608 feeds"| ABL
+	ULXD -->|"1 wireless feed"| ABL
+	ABL -->|"27 active TX-to-DM7 subscriptions"| DM7
+
+	DM7 -->|"TX 135-136 / 143-144"| RIO32
+	RIO32 -->|"Analog XLR 1-4"| BLU
+	BLU --> JBL
+	BLU --> ALTO
+	DM7 -->|"TX 63-64<br/>Broadcast Room monitor"| BCAST
+	BCAST --> APOLLO
+	APOLLO -->|"XLR"| HS7
+	DM7 -->|"Omni 1/2 MT3/MT4<br/>Broadcast L/R analog XLR"| SE
+	DM7 -->|"STAGEMON TX 132"| RIO_MEYER
+	RIO_MEYER --> MEYER
+
+	RIO32 --> KLANG
+	RIO16 --> KLANG
+	ULXD --> KLANG
+	DM7 --> KLANG
+	KLANG --> AVIO
 ```
 
-## Audio Flow Between Known Devices
+## Ableton Outboard Loop
 
 ```mermaid
 flowchart LR
-	subgraph DM7["DM7 (Clock Master)"]
-		DM7_TX["TX: 23+ channels<br/>(Direct outs to Ableton)"]
-		DM7_RX["RX: 25+ channels<br/>(Processed returns from Ableton)"]
+	subgraph DM7["DM7"]
+		DM7_TX["20 current DM7-sourced RX subscriptions"]
+		DM7_RX["27 active Ableton TX→DM7 subscriptions"]
 	end
 
-	subgraph ABL["Ableton DVS"]
-		ABL_RX["RX 1-24: Raw inputs<br/>Drums, Keys, Instruments,<br/>Vocals, Speech, Ambient, Click"]
-		ABL_TX["TX 1-25: Processed returns<br/>+ FX sends"]
+	subgraph ABL["MG-AVL-Ableton"]
+		ABL_RX["DVS RX 1-48<br/>39 subscribed; 9 unassigned"]
+		ABL_PLUGIN["Ableton + Waves processing"]
+		ABL_TX["DVS TX<br/>Monitoring returns"]
 	end
 
-	DM7_TX -->|"24 channels<br/>Direct outs + custom routes"| ABL_RX
-	ABL_TX -->|"25 channels<br/>Processed + FX + Broadcast"| DM7_RX
-```
-
-## Full Network Topology (To Be Completed)
-
-> This diagram will be expanded when the full Dante Controller export (with all 20+ devices and subscriptions) is provided.
-
-```mermaid
-flowchart TD
-	DM7["Y001-Yamaha-DM7-c9a984<br/>★ Clock Master"] --- SW1["Primary Switch"]
-	ABL["MGC-LC-L-AVL-001<br/>Ableton DVS"] --- SW1
-
-	SW1 --- D3["Device 3"]
-	SW1 --- D4["Device 4"]
-	SW1 --- D5["Device 5"]
-	SW1 --- DN["... (20+ devices)"]
-
-	style DM7 fill:#4dabf7,color:#fff
-	style ABL fill:#69db7c,color:#fff
+	DM7_TX -->|"Dante; MG-AVL receiver latency not exported"| ABL_RX
+	ABL_RX --> ABL_PLUGIN
+	ABL_PLUGIN --> ABL_TX
+	ABL_TX -->|"Dante; DM7 receiver setting 5 ms"| DM7_RX
 ```
 
 ## Notes
 
-- DM7 is the preferred clock master for the entire network
-- All devices operate at 48 kHz
-- Default Dante latency: 4 ms per network hop
-- Full topology will be documented once complete preset export is available
+- The DM7 is the preferred Dante clock master at 48 kHz.
+- The BLU-100 is shown as an analog continuation, not a Dante endpoint.
+- Ableton RX 1–48 contains 20 DM7 feeds, 18 direct Rio feeds, 1 ULXD feed, and 9 unassigned slots.
+- RX 10 is subscribed to Rio1608 OH L. RX 20 is the unassigned slot in the 1–24 range.
+- The 27 MG-AVL-Ableton→DM7 return routes are confirmed by the 2026-12-06 Dante export.
+- The 5 ms value is a DM7 receiver/device field; MG-AVL-Ableton has no `<unicast_latency>` field in the export.

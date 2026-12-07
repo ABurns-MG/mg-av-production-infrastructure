@@ -1,7 +1,7 @@
 # Main Sanctuary – Audio Gear List
 
 > **Source:** UniFi client inventory, Dante XML, DM7 Editor cache  
-> **Last Updated:** 2026-05-24
+> **Last Updated:** 2026-12-06
 
 ---
 
@@ -33,13 +33,13 @@
 |------|-------|----------|-----|-------|
 | IEM Processor | KLANG (DiGiCo DMI DANTE 64@96z) | AVL rack | DHCP (Dante), 10.10.20.232 (Mgmt) | 64 TX/RX, personalized stereo mixes |
 | IEM Adapters (×12) | Audinate AVIO-DAO2 | Stage / musician positions | DHCP | Stereo receive-only from KLANG |
-| Broadcast Output | Audinate AVIO-DAO2 | AVL rack | DHCP | Analog out to SE-3200 |
+| Broadcast Room Monitor Output | Audinate AVIO-DAO2 (BCast-Audio), MAC 00:1D:C1:54:69:92 | AVL room path | DHCP | DM7 Dante 63/64 → Universal Audio Apollo Twin → XLR → Yamaha HS7 monitors |
 
 ## Workstations (Dante Virtual Soundcard)
 
 | Item | Model | Location | IP | Role |
 |------|-------|----------|-----|------|
-| Broadcast Processing | Mac Mini (Ableton Live) | FOH booth | 192.168.10.10 | Broadcast audio processing (181 ms plugin chain) |
+| Broadcast Processing | Mac Mini, 32 GB (Ableton Live + Waves) | FOH booth | 192.168.10.10 | Outboard vocal/instrument processing and broadcast path (181 ms historical runtime reading) |
 | ProPresenter Audio | Mac Mini | FOH booth | 192.168.10.79 | Presentation audio (2ch) |
 | Resolume Audio | Mac Studio | FOH booth | DHCP | Video playback audio (2ch) |
 | Multitrack Playback | MacBook Pro (JD) | Stage / FOH | — | 30ch stems (worship leader) |
@@ -49,7 +49,7 @@
 
 | Item | Model | Location | IP | Notes |
 |------|-------|----------|-----|-------|
-| Zone Processor | BSS London | AVL rack | 10.0.250.98 | Zone DSP for lobbies/overflow |
+| Zone Processor | BSS Soundweb London BLU-100 | AVL rack | 10.0.250.98 | Main PA/choir DSP; six chains present in 2026-12-06 offline export (live load not proven) |
 
 ## Networking (Audio)
 

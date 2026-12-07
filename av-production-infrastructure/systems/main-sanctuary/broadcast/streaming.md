@@ -9,7 +9,7 @@
 ```
 SE-3200 PGM (SDI) ──→ Encoder ──RTMP──→ Streaming Platform(s)
                          ↑
-              Broadcast Audio (46 ms delayed, synced)
+              Broadcast Audio (SE-3200 user delay 0 ms; internal delay/polarity pending)
 ```
 
 ## Platform

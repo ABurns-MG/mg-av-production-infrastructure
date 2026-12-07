@@ -12,7 +12,7 @@
 | 2 | Remote Stream Camera 2 | SDI | 192.168.0.13 | PTZ via AW-RP150 |
 | 3 | Remote Stream Camera 3 | SDI | 192.168.0.14 | PTZ via AW-RP150 |
 | 4 | Camera 4 (Booth) | SDI | 192.168.0.15 | PTZ via AW-RP150 |
-| Audio | BCast-Audio (AVIO-DAO2) | Analog | — | DM7 TX 63-64 (Broadcast L/R) |
+| Audio | DM7 Omni 1/2 (MT3/MT4) | Analog XLR | — | Broadcast L/R directly to SE-3200 |
 
 ## Output Configuration
 
@@ -32,18 +32,18 @@
 
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| Audio Delay | **46 ms** | Compensates for audio-slower-than-video condition |
-| Acceptable range | 42–50 ms | Fine-tune based on transient test |
+| User Audio Delay | **0 ms** | User-confirmed 2026-12-06 |
+| Historical Audio Delay | 46 ms | Last measured 2025-01-15; not the current control setting |
 
-This delay exists because the broadcast audio chain (~200 ms total) is slower than the video pipeline (~150–160 ms). The SE-3200 holds audio by 46 ms so it aligns with video at the PGM output.
+The active feed is DM7 Omni 1/2 over analog XLR. The current Dante snapshot exposes 5 ms for DM7 receive but no MG-AVL-Ableton/DVS latency field. Retaining the historical 2025 Ableton readings produces an illustrative approximately 197.7 ms subtotal, not a current baseline; the 150–160 ms video path is also estimated. The user delay is 0 ms; measure current runtime delay, SE-3200 internal delay, and control polarity onsite.
 
-**⚠️ If plugin chain changes in Ableton, this value must be re-measured.** See [Broadcast Sync](../broadcast/sync.md).
+**⚠️ If the plugin chain or switcher setting changes, remeasure the full path and delay polarity.** See [Broadcast Sync](../broadcast/sync.md).
 
 ## Video Processing Latency
 
 | Measurement | Value | Method | Date |
 |-------------|-------|--------|------|
-| Camera → PGM output | 150–160 ms (estimated) | Calculated | 2025-01-15 |
+| Camera → PGM output | 150–160 ms | Estimated from repository model; not directly remeasured | 2025-01-15 model basis |
 
 ## Related Documents
 

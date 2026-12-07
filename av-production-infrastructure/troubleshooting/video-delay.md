@@ -25,14 +25,15 @@
 - Enable "game mode" or low-latency mode on displays
 - Minimize scalers in the signal path
 - Use hardware encoders over software where possible
-- Add compensating audio delay to match video pipeline
+- First identify delay-control polarity, then use the minimum measured correction
 - Document all new measured values
 
 ## Known Values
 
-| Device | Measured Delay | Date |
-|--------|---------------|------|
-| SE-3200 | 46 ms | |
+| Device/Control | Provenance | Date |
+|----------------|------------|------|
+| SE-3200 user audio delay | 0 ms current; internal delay/polarity unknown | 2026-12-06 |
+| SE-3200 historical setting | 46 ms from earlier empirical test | 2025-01-15 |
 
 ## Related Documents
 

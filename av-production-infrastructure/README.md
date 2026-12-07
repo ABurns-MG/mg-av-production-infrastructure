@@ -52,7 +52,7 @@ av-production-infrastructure/
 │       │   ├── dm7-processing.md     # Per-channel EQ/dynamics/compressors
 │       │   └── output-zones.md       # Physical signal flow (9 zones)
 │       ├── broadcast/
-│       │   └── sync.md              # Audio/video sync + 46ms compensation
+│       │   └── sync.md              # Audio/video sync provenance and validation
 │       ├── lighting/
 │       │   ├── console.md           # Onyx NX4 programming
 │       │   ├── patch.md             # Fixture inventory + DMX addressing
@@ -107,7 +107,7 @@ Full details: [UniFi Network](configs/network/unifi-network.md) | [AVL Clients](
 | KLANG-IEM | DHCP | — | IEM processor (12 musicians) |
 | Allen & Heath ME Card | 192.168.10.22 | — | Backup IEM (ME-1 system) |
 | Shure ULXD4Q | 192.168.10.59 | 10.0.250.174 | Wireless mic receivers |
-| BCast-Audio (AVIO) | DHCP | — | Broadcast DA → SE-3200 |
+| BCast-Audio (AVIO) | DHCP | — | Broadcast Room monitor: DM7 Dante 63/64 → MAC 00:1D:C1:54:69:92 → Apollo Twin → HS7; parallel to SE-3200 |
 
 ### Processing & Playback
 | Device | VLAN 130 IP | Role |
@@ -119,7 +119,7 @@ Full details: [UniFi Network](configs/network/unifi-network.md) | [AVL Clients](
 ### Video
 | Device | VLAN 110 IP | Role |
 |--------|-------------|------|
-| Datavideo SE-3200 | 192.168.0.101 | Video switcher (+46ms audio delay) |
+| Datavideo SE-3200 | 192.168.0.101 | Video switcher (0 ms current user delay; internal delay unknown) |
 | Panasonic AW-RP150 | 192.168.0.9 | PTZ controller |
 | PTZ Cameras (×4) | .12, .13, .14, .15 | Remote cameras |
 
@@ -134,7 +134,7 @@ Full details: [UniFi Network](configs/network/unifi-network.md) | [AVL Clients](
 ### DSP & Distribution
 | Device | IP | Role |
 |--------|-----|------|
-| BSS London DSP | 10.0.250.98 | Zone processing |
+| BSS Soundweb London BLU-100 | 10.0.250.98 | Main Sanctuary PA/choir DSP; current 2026-12-06 extraction documented |
 | DLive C3500 | 192.168.10.5 / 10.0.250.8 | Allen & Heath console (dual NIC) |
 | Blackmagic Cloud Store | 10.10.20.7 | 20TB media storage |
 

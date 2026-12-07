@@ -8,73 +8,77 @@ All audio signal paths for the Main Sanctuary including Dante network audio, ana
 
 ### Summary
 
-The Main Sanctuary Dante network carries 24 channels from DM7 → Ableton and 25 channels from Ableton → DM7. Full channel-level detail is in the [Dante Routing](dante-routing.md) document.
+The authoritative `dante-20261206.xml` snapshot resolves the Ableton mapping. MG-AVL-Ableton has 48 RX entries: 39 subscribed and 9 unassigned. Its subscriptions include 20 DM7-sourced channels, 18 Rio stage-box channels, and 1 ULXD channel. Ableton therefore does receive selected Rio and wireless channels directly as well as DM7 Outboard/group/direct outputs. Ableton TX returns 27 active channels to the DM7. The exact current subscriptions are in [Dante Routing](dante-routing.md).
 
-### DM7 → Ableton (24 active channels)
+### Current Sources → Ableton
 
-| Category | Channels | Signals |
-|----------|----------|---------|
-| Drums | RX 1-5 | Kick, Snare, Rack 1, Rack 2, Floor Tom |
-| Keys | RX 6-7, 13-14 | Keys 2 L/R, Keys L/R |
-| Instruments | RX 9, 11-12, 15 | Bass, EG 1, EG 2, Acoustic |
-| Vocals | RX 16-20 | FL1, FL2, FL3, FL4, FL5 |
-| Speech | RX 21-22 | MC1, Pastor |
-| Ambient | RX 23-24 | Crowd 1, Crowd 2 |
-| Utility | RX 8 | Click |
+| Source group | Ableton RX | Count | Notes |
+|--------------|-------------|-------|-------|
+| Rio1608 | 1–10, 42 | 11 | Drums and hi-hat subscribe directly from the stage box |
+| Rio3224 | 11–12, 31–33, 45–46 | 7 | Bass, acoustic, choir, and keys subscribe directly |
+| DM7 | 13–19, 21–24, 29–30, 35–36, 40, 43–44, 47–48 | 20 | Outboard vocals/guitars plus LV, groups, crowd, measurement, click/guide, and pre-broadcast |
+| ULXD4Q | 26 | 1 | Pastor headset |
+| Unassigned | 20, 25, 27–28, 34, 37–39, 41 | 9 | RX 20 is the gap in the 1–24 range; RX 10 is active OH L, not spare |
 
-### Ableton → DM7 (25 active channels)
+### Ableton → DM7 (27 active channels in the 2026-12-06 Dante snapshot)
 
 | Category | Channels | Signals |
 |----------|----------|---------|
-| Vocals | TX 1-5 | FL1-5 (processed) |
-| Speech | TX 6-7 | Pastor, MC1 (processed) |
-| Ambient | TX 8-9 | Crowd 1-2 (processed) |
-| Instruments | TX 10-13 | Bass, Acoustic, EG1, EG2 (processed) |
-| Drums | TX 14-17 | Kick, Snare, Rack 1, Rack 2 (processed) |
-| Keys | TX 18-21 | Keys L/R, Keys 2 L/R (processed) |
-| FX | TX 22-25 | FL1-4 FX returns |
+| Drums | TX 1-6, 42 | Kick, snare, toms L/R, overheads L/R, hi-hat |
+| Instruments | TX 7-8 | Bass and acoustic |
+| Vocals | TX 9-15, 23 | FL1-7 and processed pastor vocal |
+| FX | TX 19-20 | Vocal harmonics and reverb |
+| Ambient/Choir | TX 29-32 | Choir L/R and crowd L/R |
+| EG2 | TX 17-18 | Processed Electric Guitar 2 L/R |
+| Broadcast | TX 47-48 | Broad L/R processed |
 
 ### Broadcast Audio Path
 
 | Channel | Source | Destination | Notes |
 |---------|--------|-------------|-------|
-| DM7 Direct Outs (24ch) | DM7 | Broadcast PC (Ableton) | Dante send, 4 ms |
-| Ableton Returns (25ch) | Broadcast PC (Ableton) | DM7 | Dante return, 4 ms |
-| Broadcast Bus | DM7 | SE-3200 Audio Input | Final broadcast feed |
+| DM7-sourced channels (20 subscriptions) | DM7 Outboard/group/direct outputs | MG-AVL-Ableton | Exact source channel mapping in `dante-20261206.xml` |
+| Rio/ULXD channels (19 subscriptions) | Rio1608, Rio3224, ULXD4Q | MG-AVL-Ableton | Direct stage-box/wireless subscriptions; not DM7 Outboard sends |
+| Active processed/monitoring returns (27 subscriptions) | MG-AVL-Ableton | DM7 RX channels | Exact return mappings in `dante-20261206.xml` |
+| Broadcast program | DM7 BROADCST | Omni 1/2 (MT3/MT4) → SE-3200 | Direct analog XLR; current user delay 0 ms |
+| Broadcast Room monitor | DM7 BROADCST | Dante TX 63/64 → AVIO MAC 00:1D:C1:54:69:92 → Apollo Twin → HS7 | Parallel monitoring branch |
 
 ### FOH Audio Path
 
 | Channel | Source | Destination | Notes |
 |---------|--------|-------------|-------|
-| (To be documented) | | | |
+| ST A L/R | DM7 TX 135-136 → Rio3224 RX 1-2 | Rio3224 analog outputs 1-2 → BLU-100 Card A | Main L/R, combiner, L/C/R arrays, and subs |
 
 ### Monitor Audio Path
 
 | Channel | Source | Destination | Notes |
 |---------|--------|-------------|-------|
-| (To be documented) | | | |
+| Mon A / Mon B | DM7 TX 143-144 → Rio3224 RX 3-4 | Rio3224 analog outputs 3-4 → BLU-100 Card A → Card E | Independent Alto TX410 choir monitors |
 
 ## Analog Routing
 
 | Channel | Source | Destination | Notes |
 |---------|--------|-------------|-------|
-| (To be documented) | | | |
+| Main L/R | Rio3224 analog XLR outputs 1-2 | BLU-100 Card A inputs 1-2 | BLU-100 Main Left / Main Right |
+| Choir Mon A/B | Rio3224 analog XLR outputs 3-4 | BLU-100 Card A inputs 3-4 | Independent Mon. A / Mon. B chains |
 
 ## Insert Points
 
 ### Broadcast Insert Chain
 
-The broadcast bus is routed through Ableton Live for plugin processing before returning to the DM7 and feeding the SE-3200:
+Selected vocals/instruments are sent to Ableton Live for plugin processing and return to the DM7. The broadcast path separately uses pre-broadcast L/R sends, mixes Ableton's processed broadcast L/R returns into the DM7, and sends the post-broadcast bus to the SE-3200:
 
 ```
-DM7 Broadcast Bus
-    → Dante Out → Broadcast PC (Ableton Live)
-        → Plugin processing (181 ms chain)
-    → Dante In → DM7 Return Channel
-        → SE-3200 Audio Input
+DM7 selected channels / pre-broadcast L-R
+    → Dante Out → MG-AVL-Ableton (Ableton Live)
+        → Plugin processing (181 ms historical 2025 chain reading; current latency unmeasured)
+    → Dante In → DM7 processed return channels
+        → BROADCST matrix bus
+        → DM7 Omni 1 / MT3 (Broadcast L)
+        → DM7 Omni 2 / MT4 (Broadcast R)
+        → analog XLR → SE-3200 Audio Input
 ```
 
-**Total insert latency:** ≈200 ms (see [Audio Latency](latency.md))
+**Current end-to-end latency:** not fully calculable. DM7 has a 5 ms receiver field, but MG-AVL-Ableton has no exported latency value and SE-3200 internal delay is unknown. The active physical feed is DM7 Omni 1/2 analog XLR. See [Audio Latency](latency.md).
 
 ## Clock Source
 
@@ -86,8 +90,11 @@ DM7 Broadcast Bus
 ## Related Documents
 
 - [Dante Routing (Channel Detail)](dante-routing.md) – Full channel maps per device
-- [Dante Network Overview](../../configs/dante/README.md) – All devices and clock config
+- [Dante Network Overview](../../../configs/dante/README.md) – All devices and clock config
 - [Audio Latency](latency.md) – Measured latency per segment
 - [Broadcast Sync](../broadcast/sync.md) – A/V sync compensation
-- [Broadcast Audio Flow Diagram](../../diagrams/mermaid/broadcast-audio-flow.md) – Mermaid diagrams
+- [BLU-100 Processing](blu100-processing.md) – Six-zone DSP and complete line diagram
+- [BLU-100 2026 Snapshot](blu100-snapshot-20261206.md) – Source identity, wiring, current parameters, and raw-state limits
+- [Ableton Template Analysis](ableton-template-analysis.md) – Saved Waves chains and external-port labels
+- [Broadcast Audio Flow Diagram](../../../diagrams/mermaid/broadcast-audio-flow.md) – Mermaid diagrams
 - [Console Settings](console-settings.md) – DM7 configuration

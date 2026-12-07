@@ -4,54 +4,47 @@
 
 ```mermaid
 flowchart LR
-	subgraph STAGE["Stage Inputs"]
-		MIC[Microphones<br/>FL1-5, Pastor, MC1]
-		INST[Instruments<br/>Bass, EG1-2, Acoustic]
-		DRUMS[Drums<br/>Kick, Snare, Rack 1-2, Floor Tom]
-		KEYS[Keys<br/>Keys L/R, Keys 2 L/R]
-		CROWD[Crowd Mics<br/>Crowd 1-2]
-	end
-
 	subgraph DM7_OUT["Y001-Yamaha-DM7-c9a984<br/>(Clock Master)"]
-		DM7_MIX[DM7 Mixing Engine]
-		DM7_DOUT[Dante TX<br/>Direct Outs]
+		DM7_MIX["Pre-broadcast send source<br/>Dante TX 61/62"]
+		DM7_PRE["Dante TX 61/62<br/>Pre BCast Audio L/R"]
 	end
 
-	subgraph DANTE_NET["Dante Network (4 ms/hop)"]
-		D_SEND[Dante Send<br/>4 ms]
-		D_RETURN[Dante Return<br/>4 ms]
+	subgraph DANTE_NET["Dante snapshot 2026-12-06"]
+		D_SEND["MG-AVL receive latency<br/>not exported"]
+		D_RETURN["DM7 receive setting<br/>5 ms — configured"]
 	end
 
-	subgraph ABLETON["MGC-LC-L-AVL-001<br/>Ableton Live (DVS macOS)"]
-		ABL_RX[RX Channels 1-24<br/>Individual inputs]
-		ABL_PROC[Plugin Processing<br/>181 ms]
-		ABL_IO[I/O + Buffers<br/>10.7 ms]
-		ABL_TX[TX Channels 1-25<br/>Processed returns + FX]
+	subgraph ABLETON["MG-AVL-Ableton<br/>Ableton Live (DVS macOS)"]
+		ABL_RX["DVS RX 47/48<br/>Broadcast L/R"]
+		ABL_PROC["Broadcast Master<br/>Current devices; runtime delay unmeasured"]
+		ABL_IO["Ableton I/O + buffers<br/>Current value unmeasured"]
+		ABL_TX["DVS TX 47/48<br/>Broad L/R Processed"]
 	end
 
 	subgraph DM7_IN["DM7 Return Path"]
-		DM7_RX[DM7 Dante RX<br/>Processed Returns]
-		DM7_BCAST[Broadcast Bus<br/>~1 ms processing]
+		DM7_RX["DM7 RX 81/82<br/>Broadcast L/R Processed"]
+		DM7_BCAST["BROADCST Matrix 3/4<br/>Double-patched output"]
 	end
 
 	subgraph SE3200["Datavideo SE-3200"]
-		SE_AUD[Audio Input]
-		SE_DELAY[Audio Delay<br/>46 ms]
-		SE_PGM[PGM Output<br/>SYNCED]
+		SE_AUD["DM7 Omni 1/2<br/>MT3/MT4 analog XLR"] --> SE_INPUT[SE-3200 Analog Input]
+		SE_DELAY["User Audio Delay control<br/>0 ms — user confirmed 2026-12-06<br/>Internal processing delay unknown"]
+		SE_PGM[PGM Output<br/>Sync pending current measurement]
 	end
 
-	subgraph VIDEO_PATH["Video Pipeline (150-160 ms)"]
-		CAM[Cameras] --> SE_VID[SE-3200 Video Processing]
+	subgraph BROADCAST_ROOM["Broadcast Room Monitor Path"]
+		BR_AVIO["AVIO-DAO2<br/>00:1D:C1:54:69:92"]
+		BR_APOLLO["Universal Audio<br/>Apollo Twin"]
+		BR_HS7["Yamaha HS7<br/>Monitors"]
+	end
+
+	subgraph VIDEO_PATH["Video Pipeline (estimated 150-160 ms)"]
+		CAM[Cameras] --> SE_VID["SE-3200 Video Processing<br/>Estimated, not directly remeasured"]
 		SE_VID --> SE_PGM
 	end
 
-	MIC --> DM7_MIX
-	INST --> DM7_MIX
-	DRUMS --> DM7_MIX
-	KEYS --> DM7_MIX
-	CROWD --> DM7_MIX
-	DM7_MIX --> DM7_DOUT
-	DM7_DOUT --> D_SEND
+	DM7_MIX --> DM7_PRE
+	DM7_PRE --> D_SEND
 	D_SEND --> ABL_RX
 	ABL_RX --> ABL_IO
 	ABL_IO --> ABL_PROC
@@ -59,8 +52,10 @@ flowchart LR
 	ABL_TX --> D_RETURN
 	D_RETURN --> DM7_RX
 	DM7_RX --> DM7_BCAST
-	DM7_BCAST --> SE_AUD
-	SE_AUD --> SE_DELAY
+	DM7_BCAST -->|"Broadcast L/R"| SE_AUD
+	DM7_BCAST -->|"Dante TX 63/64"| BR_AVIO
+	BR_AVIO --> BR_APOLLO --> BR_HS7
+	SE_INPUT --> SE_DELAY
 	SE_DELAY --> SE_PGM
 ```
 
@@ -68,19 +63,19 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-	subgraph AUDIO["Audio Path (≈200 ms total)"]
-		A1["DM7 → Dante Send<br/>4 ms"] --> A2["Ableton I/O + Buffers<br/>10.7 ms"]
-		A2 --> A3["Ableton Plugin Chain<br/>181 ms ⚠️ DOMINANT"]
-		A3 --> A4["Dante Return<br/>4 ms"]
-		A4 --> A5["DM7 Processing<br/>~1 ms"]
+	subgraph AUDIO["Historical-components subtotal ≈197.7 ms + unknown"]
+		A1["MG-AVL receive latency<br/>not exported"] --> A2["Ableton I/O + Buffers<br/>10.7 ms — measured 2025-01-15"]
+		A2 --> A3["Ableton Plugin Chain<br/>181 ms — measured 2025-01-15"]
+		A3 --> A4["DM7 receive setting<br/>5 ms — configured"]
+		A4 --> A5["DM7 Processing<br/>~1 ms — specification-derived"]
 	end
 
-	subgraph VIDEO["Video Path (≈155 ms total)"]
-		V1["Camera Capture"] --> V2["SE-3200 Processing<br/>≈150-160 ms"]
+	subgraph VIDEO["Video Path (150-160 ms estimated)"]
+		V1["Camera Capture<br/>Estimated component"] --> V2["SE-3200 Processing<br/>Total estimate, not remeasured"]
 	end
 
 	subgraph SYNC["Sync Compensation"]
-		A5 --> COMP["SE-3200 Audio Delay<br/>46 ms"]
+		A5 --> COMP["DM7 Omni 1/2 XLR<br/>SE-3200 delay control 0 ms<br/>Internal delay unknown"]
 		V2 --> PGM["PGM Output"]
 		COMP --> PGM
 	end
@@ -93,52 +88,49 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-	subgraph RX["Ableton RX (FROM DM7)"]
-		RX_D[Drums: Kick, Snare,<br/>Rack 1-2, Floor Tom<br/>Ch 1-5]
-		RX_K[Keys: Key2 L/R,<br/>Keys L/R<br/>Ch 6-7, 13-14]
-		RX_I[Instruments: Bass,<br/>EG1-2, Acoustic<br/>Ch 9, 11-12, 15]
-		RX_V[Vocals: FL1-5<br/>Ch 16-20]
-		RX_S[Speech: MC1, Pastor<br/>Ch 21-22]
-		RX_A[Ambient: Crowd 1-2<br/>Ch 23-24]
-		RX_U[Utility: Click<br/>Ch 8]
+	subgraph RX["Ableton RX 1-48 from dante-20261206.xml"]
+	RX_D["Rio1608 direct<br/>RX 1-10, 42 = 11"]
+	RX_R["Rio3224 direct<br/>RX 11-12, 31-33, 45-46 = 7"]
+	RX_U["ULXD direct<br/>RX 26 = 1"]
+	RX_DM7["DM7-sourced<br/>20 subscriptions<br/>RX 13-19, 21-24, 29-30,<br/>35-36, 40, 43-44, 47-48"]
+	RX_EMPTY["Unassigned<br/>9 slots; RX 20 is gap in 1-24"]
 	end
 
-	subgraph PROC["Processing (181 ms)"]
-		P[Lookahead Limiters<br/>Linear-Phase EQ<br/>FX Processing]
+	subgraph PROC["Old-set processing reference (181 ms historical 2025-01-15)"]
+		P["Current saved device chains<br/>See MG-20261206.als"]
 	end
 
 	subgraph TX["Ableton TX (TO DM7)"]
-		TX_D[Drums: Kick, Snare,<br/>Rack 1-2<br/>Ch 14-17]
-		TX_K[Keys: Keys L/R,<br/>Keys 2 L/R<br/>Ch 18-21]
-		TX_I[Instruments: Bass,<br/>EG1-2, Acoustic<br/>Ch 10-13]
-		TX_V[Vocals: FL1-5<br/>Ch 1-5]
-		TX_S[Speech: Pastor, MC1<br/>Ch 6-7]
-		TX_A[Ambient: Crowd 1-2<br/>Ch 8-9]
-		TX_F[FX: FL1-4 FX<br/>Ch 22-25]
+		TX_D[Drums: Kick, Snare,<br/>Toms, Overheads, HiHat<br/>TX 1-6, 42]
+		TX_I[Bass, Acoustic<br/>TX 7-8]
+		TX_EG2[EG2 L/R<br/>TX 17-18]
+		TX_V[Vocals: FL1-7<br/>TX 9-15]
+		TX_S[Pastor<br/>TX 23]
+		TX_A[Choir + Crowd L/R<br/>TX 29-32]
+		TX_F[Harmonics + Reverb<br/>TX 19-20]
+		TX_B[Broadcast L/R<br/>TX 47-48]
 	end
 
 	RX_D --> P
-	RX_K --> P
-	RX_I --> P
-	RX_V --> P
-	RX_S --> P
-	RX_A --> P
+	RX_R --> P
 	RX_U --> P
+	RX_DM7 --> P
 	P --> TX_D
-	P --> TX_K
 	P --> TX_I
+	P --> TX_EG2
 	P --> TX_V
 	P --> TX_S
 	P --> TX_A
 	P --> TX_F
+	P --> TX_B
 ```
 
 ## Sync Decision Diagram
 
 ```mermaid
 flowchart TD
-	START["Sync Issue Detected"] --> CHECK1{"Is SE-3200 audio<br/>delay still 46 ms?"}
-	CHECK1 -->|No| FIX1["Reset to 46 ms"]
+	START["Sync Issue Detected"] --> CHECK1{"Is SE-3200 user<br/>audio delay at 0 ms?"}
+	CHECK1 -->|No| FIX1["Restore or record observed setting;<br/>do not assume historical 46 ms"]
 	CHECK1 -->|Yes| CHECK2{"Has Ableton plugin<br/>chain changed?"}
 	CHECK2 -->|Yes| MEASURE["Re-measure:<br/>Run VLC sync test"]
 	CHECK2 -->|No| CHECK3{"Clock drift?<br/>Check Dante Controller"}
@@ -155,5 +147,7 @@ flowchart TD
 ## Notes
 
 - Render these diagrams on GitHub (native Mermaid support) or with any Mermaid-compatible viewer
-- The broadcast audio path is the longest-latency audio chain due to the 181 ms plugin processing
-- All timing values are measured, not estimated (see [Broadcast Sync](../../systems/main-sanctuary/broadcast/sync.md))
+- The historical 2025 Ableton readings are 10.7 ms I/O/buffer latency and 181 ms plugin delay; these are runtime measurements, not current revalidation.
+- `dante-20261206.xml` supplies 5 ms for DM7/Rios, while MG-AVL-Ableton has no exported `<unicast_latency>` field. A BCast-Audio 1 ms field is inventory evidence only because the current SE-3200 path is direct DM7 Omni XLR.
+- The 10.7 + 181 + 5 + ~1 ≈197.7 ms subtotal uses historical 2025 Ableton readings and is illustrative, not a current baseline. MG-AVL receive and SE-3200 internal delay remain unknown; 0 ms is the current user control and 46 ms is historical.
+- The 150–160 ms video path is estimated, not measured in the available evidence. See [Broadcast Sync](../../systems/main-sanctuary/broadcast/sync.md) for provenance and the remeasurement procedure.

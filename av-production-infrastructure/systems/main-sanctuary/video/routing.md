@@ -36,6 +36,7 @@ PTZ Cameras (×4, VLAN 110) ──SDI/IP──→ Datavideo SE-3200 ──PGM─
 | 2 | Remote Stream Camera 2 | SDI | 192.168.0.13 | PTZ – controlled via AW-RP150 |
 | 3 | Remote Stream Camera 3 | SDI | 192.168.0.14 | PTZ – controlled via AW-RP150 |
 | 4 | Camera 4 | SDI | 192.168.0.15 | Booth camera – controlled via AW-RP150 |
+| Audio | DM7 Omni 1/2 (MT3/MT4), Broadcast L/R | Analog XLR | — | SE-3200 program audio input; user delay 0 ms, internal delay/polarity unmeasured |
 
 > **Note:** Additional non-IP inputs (graphics, playback) may occupy other SE-3200 inputs — document as discovered.
 
@@ -48,7 +49,6 @@ PTZ Cameras (×4, VLAN 110) ──SDI/IP──→ Datavideo SE-3200 ──PGM─
 | PGM | Livestream encoder | SDI | Primary program output |
 | PGM | LED Wall (NovaStar) | SDI/HDMI | IMAG feed to NovaStar processor |
 | AUX | Confidence monitors | SDI | Stage confidence / green room |
-| Audio embed | BCast-Audio (AVIO-DAO2) | Analog from DM7 TX 63-64 | 46 ms delay compensation applied in SE-3200 |
 
 ---
 
